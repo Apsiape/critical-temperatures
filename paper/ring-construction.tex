@@ -1,0 +1,64 @@
+\begin{proof}[Proof of the simultaneous realization]
+We use a larger family of computable centers than in Theorem~\ref{thm:bose-spectrum}. Let $\nu(r)=r^{-3/2}/\zeta(3/2)$ be a probability on positive distances, and let $\Phi$ be its row-$T$ band. Summing $r$ between $1/|k|$ and $2/|k|$ gives $\Phi(k)\ge c\sqrt{|k|}$ near zero. A center is a strictly positive hopping with known such a lower bound on an effective neighborhood of zero and a positive nearest-neighbour coefficient. Its $I$ and saturation point are computable, by this integrable bound near zero and the neighbour bound on the complement.
+
+There are centers below every rational target above the floor. Mix a small fraction of $\nu$ with geometric distance law $g_q(r)=(1-q)q^{r-1}$. The latter's normalized band is
+\[
+ \frac{(1+q)(1-\cos k)}{(1-q)^2+2q(1-\cos k)}\longrightarrow1
+ \quad(k\ne0,\ q\uparrow1).
+\]
+First keep a positive power fraction to justify domination, then let that fraction decrease to zero. At the selected inverse temperature $b$ the density tends to $f(bT)$, strictly below $\rho$. Strict search finds the initial center.
+
+In every ball about any center $J$, critical values of centers vary continuously along a path to infinity. For $0<u<1$, exponentially damp its positive-distance probability law and renormalize: $p_u(r)=u^rp(r)/\sum_nu^np(n)$. For rational $u$ sufficiently close to one this is as close to $p$ in row norm as required. Along $(1-t)p+tp_u$, $t<1$, the known residual $\sqrt{|k|}$ lower bound gives computable integrals and local continuity in $t$. At $t=1$ the second moment is finite, so the saturation integral diverges. Lower semicontinuity forces the finite saturation values to tend to infinity as $t\uparrow1$.
+
+The required effective lower semicontinuity holds on the fixed-row space: for rational $b$, $b<a$ exactly when some continuous capped integral of $f(bE)$ exceeds $\rho$. A strict capped-integral witness has a computable row-norm neighborhood, since the band depends uniformly on that norm. Given $l_s\uparrow a$ strictly from below, tune centers successively into $(l_s,l_{s+1})$ inside nested balls, then protect the witness at $l_s$ in a closed smaller ball of radius below $2^{-s}$. Preserve positivity of the first $s$ coefficients there. The centers converge effectively in $\ell^1$ to a strictly positive hopping. The protected lower witnesses give saturation at least $a$, while lower semicontinuity bounds it above by the liminf of the center values, namely $a$. This describes a fully effective calibration in any sufficiently small ball, using the path just constructed.
+
+We now add the grid requirements. Fix a computable schedule of positive rational $\Delta_s$ visiting every open subinterval of $(0,\infty)$ infinitely often. At a tuned center of stage $s$, write $A_R$ for its band through distance $R\ge1$ and $\tau$ for the fraction of row beyond $R$. Since the center is strictly positive, $\tau>0$. Consider
+\begin{equation}
+ E_{R,L,\xi}(k)=(1-\xi)[A_R(k)+\tau \Phi(Lk)]+\xi \Phi(k),
+ \qquad 0<\xi<1.\label{eq:aliased-band}
+\end{equation}
+It has row $T$ and changes the hopping norm by at most $2\tau T+2\xi T$. It is a center and is strictly positive by the last term. On its own $L$-grid it samples exactly
+$B_{R,\xi}=(1-\xi)A_R+\xi\Phi$, since $\Phi(2\pi j)=0$.
+
+We prove the continuum averaging used to preserve the strict crossing bracket. At fixed $R$,
+\begin{equation}
+ \int\frac{\dd k}{A_R(k)+\tau \Phi(Lk)}
+ \longrightarrow \iint\frac{\dd k\dd t}{A_R(k)+\tau \Phi(t)}
+ \quad(L\to\infty),\label{eq:averaging}
+\end{equation}
+with normalized measures. Cap the reciprocal at $M$. It is a continuous two-variable function, extending by $M$ at its only singular point. The averages of any continuous $F(k,Lk)$ converge to its product average: for Fourier monomials $e^{i(mk+nt)}$ the diagonal integral vanishes unless $m+nL=0$, and for a fixed nonconstant monomial this fails for all large $L$. Uniform trigonometric approximation proves the assertion. The cap error is uniform in $L$: it is at most the integral of $[\tau \Phi(Lk)]^{-1}$ where this exceeds $M$, whose distribution is independent of integer $L$. Its tail integral tends to zero by the integrable square-root bound. The same estimate applies to product measure, proving \eqref{eq:averaging}.
+
+As $R\to\infty$, the right side tends to the old $I$. Indeed
+\[
+ \int\frac{\dd t}{A_R(k)+\tau \Phi(t)}
+ \le\frac{C}{A_R(k)+\tau T},\qquad
+ C=\int\max(1,T/\Phi(t))\dd t<\infty.
+\]
+The old band obeys $E(k)\le A_R(k)+2\tau T$, so this is bounded by $2C/E(k)$, integrable at the center. Pointwise almost everywhere it tends to $1/E(k)$. Dominated convergence proves the successive limit.
+
+Choose a small rational $\xi_{\max}>0$. For all $0<\xi\le\xi_{\max}$ the reciprocal integral of \eqref{eq:aliased-band} is at most $(1-\xi_{\max})^{-1}$ times the left side of \eqref{eq:averaging}. Its band is uniformly close to the old band when $\xi_{\max},\tau$ are small. The regular part in \eqref{eq:nc-decompose} is uniformly continuous under this perturbation. Thus choosing $\xi_{\max}$ small, then $R$ large and $L$ large, preserves the strict upper test at $l_{s+1}$ uniformly over $0<\xi\le\xi_{\max}$. The protected ball preserves the lower test at $l_s$.
+
+Also choose $\xi_{\max}$ small enough that
+\[
+ \int[(1-\xi_{\max})E+\xi_{\max}\Phi]^{-1}<I_s+\Delta_s/4,
+\]
+where $I_s$ is the old center's reciprocal integral. This is possible by domination by $2/E$ as $\xi_{\max}\downarrow0$. For fixed $\xi_{\max}$, increasing $R$ makes $\int1/B_{R,\xi_{\max}}$ tend to this value, dominated by $1/(\xi_{\max}\Phi)$. In contrast, for fixed $R$, $\int1/B_{R,\xi}\to\infty$ as $\xi\downarrow0$, because $A_R(k)=O(k^2)$. On the positive $\xi$ interval the integral is computable and continuous. Rational $\xi\le\xi_{\max}$ can therefore make it arbitrarily close to $I_s+\Delta_s$. At that fixed $R,\xi$, the square-root bound gives convergence of its reciprocal grid sums and maximum reciprocal divided by $L$ tending to zero.
+
+Consequently one can find an arbitrarily large special integer grid $L_s$, and a center \eqref{eq:aliased-band}, inside the prescribed ball, with crossing in $(l_s,l_{s+1})$ and
+\begin{equation}
+ \left|\frac1{L_s}\sum_{j\ne0}\frac1{E_{R,L_s,\xi}(2\pi j/L_s)}
+       -(I_s+\Delta_s)\right|<2^{-s-1},\qquad
+ \max_{j\ne0}\frac1{L_sE_{R,L_s,\xi}(2\pi j/L_s)}<2^{-s-1}.
+ \label{eq:grid-requirements}
+\end{equation}
+All choices are effective without a rate for the successive limits: enumerate rational $\xi$, integers $R,L$ and center calibration parameters, and test the strict norm, crossing and finite-grid inequalities. Each candidate is a center with computable integrals; the preceding existence argument proves that the search terminates. Shrink the new closed ball so these finite tests persist with tolerance $2^{-s}$ against the same fixed computable number $I_s$. Include all earlier ball constraints. Take successive $L_s$ strictly increasing. This completes the effective construction of one hopping.
+
+The old and new center bands tend uniformly to the final band, and their crossings tend to $a$. Equation~\eqref{eq:degree-I} therefore gives $I_s\to I$ even without an effective rate. On any selected stages with $\Delta_s\to\Delta<\infty$, the final hopping's grid tests and the continuous regular part imply, at every fixed $\beta>a$,
+\[
+ \frac1{L_s}\sum_{j\ne0}f(\beta E_j)\to n+\Delta/\beta,
+ \qquad \max_{j\ne0}f(\beta E_j)/L_s\to0.
+\]
+The first term uses the protected reciprocal sum; the regular part has ordinary Riemann convergence. The canonical argument for slabs below applies to any finite limiting excited density and vanishing normalized maximum. Thus the zero-mode density is $(\rho-n-\Delta/\beta)_+$ and the vacancy is \eqref{eq:vacancy} at $n_* =\min(\rho,n+\Delta/\beta)$. The schedule realizes every $\Delta\ge0$, including zero as a limit of positive values. This fills \eqref{eq:ring-interval}; its bounds already exclude all other answers. The same reciprocal tests work simultaneously for every $\beta>a$.
+
+For computable $\beta>a$, $n$ and both endpoints are limit-computable by \eqref{eq:nc-decompose}. A desired limit-computable vacancy in the interval has a limit-computable $n_*\in[n,\rho]$, using the computable continuous inverse of \eqref{eq:vacancy}, and hence a nonnegative limit-computable $\Delta=\beta(n_*-n)$. Let computable rationals $d_j\to\Delta$ be given. Select successively later scheduled stages with $|\Delta_s-\max(0,d_j)|<2^{-j}$. The corresponding increasing grid subsequence is computable and has the desired limit. Conversely finite-ring expectations are uniformly computable from the hopping and $\beta$ by finite diagonalization or finite-sector partition sums. Every convergent computable real sequence has a limit computable relative to $0'$. This proves the exact effective subsequence classification.
+\end{proof}

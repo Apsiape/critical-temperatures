@@ -1,0 +1,136 @@
+\section{Saturation of the ideal Bose gas}\label{sec:bose-spectrum}
+
+Here the same one-sided spectrum comes from an improper integral.
+
+\begin{mainthm}[Bose saturation points]\label{thm:bose-spectrum}
+In the model \eqref{eq:bose-band}, with fixed rational $\rho,T>0$ and positive coordinate-neighbour hopping, the finite saturation inverse temperatures in $d=1,2$ are exactly the left-c.e. reals
+\[
+ a>T^{-1}\log(1+1/\rho).
+\]
+In $d=1$ every value has a strictly positive completely monotone hopping and a band increasing on $[0,\pi]$. The realizing hoppings constructed below for $d=1,2$ have canonical zero-mode density $(\rho-\nc(\beta))_+$ on periodized cubic lattices of volume $L^d$ at $N=\lfloor\rho L^d\rfloor$, in probability and mean.
+
+For $d\ge3$, saturation is finite and computable uniformly from the $\ell^1$ hopping data. Its possible values are exactly the computable reals in the same open interval, already with finite-range hopping. On cubic boxes these gases have the same canonical zero-mode conclusion.
+\end{mainthm}
+
+\subsection{Separating the singular and regular parts}
+
+Write brackets for normalized torus integration and put
+\begin{equation}
+ I=\av{1/E},\quad f(x)=\frac1{e^x-1},\quad
+ H(x)=f(x)-\frac1x,\quad H(0)=-\frac12.
+ \label{eq:regular}
+\end{equation}
+The Taylor series at zero makes $H$ computable and continuous on every bounded nonnegative interval, with $-1/2\le H\le0$. Consequently
+\begin{equation}
+ \nc(\beta)=I/\beta+\av{H(\beta E)}.\label{eq:nc-decompose}
+\end{equation}
+The second term is computable from the band. The nonnegative integral $I$ is left-c.e., using the continuous truncations $\min(M,1/E)$, with value $M$ at zero. If $I<\infty$, $\nc$ is continuous and strictly decreasing from infinity to zero by domination on compact positive $\beta$ intervals and monotone convergence at the endpoints. The test $\nc(q)>\rho$ enumerates its strict lower cut, so $a$ is left-c.e. An oracle for $I$ computes $a$ by strict root brackets; conversely
+\begin{equation}
+ I=a\,[\rho-\av{H(aE)}].\label{eq:degree-I}
+\end{equation}
+Thus $a\equiv_T I$. Strict Jensen applied to $f(\beta E)$, since $\av E=T$ and the band is nonconstant, gives $\nc(\beta)>f(\beta T)$ and the stated strict floor.
+
+\subsection{One-dimensional realization}
+
+For $0<v<1$ let
+\[
+ P_v(k)=\frac{1-v^2}{(1-v)^2+2v(1-\cos k)},\quad
+ v_i=1-2^{-i},\quad
+ G_0(k)=\sum_{i\ge1}\frac{P_{v_i}(k)}{i(i+1)}.
+\]
+The Poisson series gives $\av{P_v}=1$. Each atom is positive and decreases on $(0,\pi]$. The series converges effectively off zero. If $2^{-m-1}<|k|\le2^{-m}$, its $m$th term gives
+\[
+ G_0(k)\ge\frac{c}{|k|(1+\log(1/|k|))^2}.
+\]
+Also $P_v(k)\le C/|k|$ uniformly for $v\ge1/2$, by the quadratic lower bound on $1-\cos k$ and $2xy\le x^2+y^2$.
+
+At a finite stage use rational positive data in
+\begin{equation}
+ G=1+\epsilon G_0+\sum_{j=1}^s d_jP_{v_{i_j}},\quad
+ A=\av G=1+\epsilon+\sum_jd_j,\quad
+ W=G^{-1},\quad M=\av W,\quad E=TW/M,
+ \label{eq:poisson-construction}
+\end{equation}
+with $W(0)=0$. The bound on $G_0$ computes $W$ uniformly near zero; off zero the series is effective. Thus $M>0$ and $E$ are computable, $\av E=T$, and $I=MA/T$ is computable at each stage.
+
+The Fourier signs have a useful elementary proof. Truncate the mixtures and set $x=2(1-\cos k)$. Their denominator has the form $F(x)=1+\sum c_j/(x+t_j)$ with $c_j,t_j>0$. Its simple zeros are negative and interlace its negative poles. Since $F'<0$ between poles,
+\[
+ F(x)^{-1}=1-\sum_\ell\frac{a_\ell}{x+s_\ell},\qquad a_\ell,s_\ell>0.
+\]
+The Fourier coefficients of $(s+2-2\cos k)^{-1}$ are positive multiples of $v^{|r|}$, where $v+v^{-1}=s+2$. Hence $J(r)=-\widehat E(r)\ge0$ and every alternating finite difference is nonnegative. Bounded convergence passes these conclusions to the mixtures. Poisson integration at zero and positivity give $2\sum_{r\ge1}J(r)=\widehat E(0)=T$. Their values are computed by compact integration, and searching partial sums against the known total supplies an $\ell^1$ tail modulus.
+
+The final finite-mass mixture obeys
+\begin{equation}
+ c'|k|\le E(k)\le C'|k|(1+\log(1/|k|))^2.\label{eq:soft-band}
+\end{equation}
+The lower bound uses $G\le C''/|k|$ and the upper bound uses $G_0$. In particular the hopping has infinite range. Complete monotonicity then makes every $J(r)$ strictly positive: a zero coefficient would make all later coefficients zero; a vanishing first decrease would make all later decreases zero. Either possibility would give finite range, whose band is $O(k^2)$, contradicting \eqref{eq:soft-band}.
+
+Let $z_s\uparrow a$ be strictly increasing rationals above the floor. Initially choose $\epsilon>0$ so the crossing in \eqref{eq:poisson-construction} lies below $z_1$. As $\epsilon\downarrow0$, $M\to1$, $A\to1$, and the regular-part identity gives $\nc(z_1)\to f(z_1T)<\rho$, so this strict search terminates. Fix rational $m_0>0$ with $2m_0<M$ initially.
+
+At stage $s$ add mass $d\in[0,D]$ on one sufficiently narrow new atom. Choose rational $D$ with $m_0(A+D)/(Tz_{s+1})-1/2>\rho$. Its index can be made so large that the uniform change of $W$ is less than $m_0 2^{-s-1}$ for every $d\le D$: near zero use the old upper bound on $W$, and off zero use the effective vanishing of $DP_{v_i}$. Summing tolerances keeps $M\ge m_0$. The crossing at $d=0$ is below $z_s$ and at $d=D$ above $z_{s+1}$. It varies continuously, by \eqref{eq:nc-decompose}, so rational $d$ with crossing $a_s\in(z_s,z_{s+1})$ is found by strict search.
+
+The resulting $W_s,M_s,E_s$ converge effectively and uniformly. Moreover
+\[
+ M_sA_s/T=a_s[\rho-\av{H(a_sE_s)}]\le a(\rho+1/2),
+\]
+so $A_s\uparrow A<\infty$. Monotone convergence identifies $A$ with the final mixture's integral. Passing to the displayed identity by uniform continuity of $H$ gives \eqref{eq:degree-I} and hence exactly the target crossing $a$. The construction uses only its lower name. This proves the one-dimensional sufficiency.
+
+\subsection{Two and at least three dimensions}
+
+For $d=2$ put $x(k)=2\sum_{i=1}^2(1-\cos k_i)$ and replace the Poisson atoms by
+\[
+ Q_t(k)=\frac1{Z(t)(t+x(k))},\qquad Z(t)=\av{(t+x)^{-1}}.
+\]
+They have unit integral and $Z(t)\asymp1+\log(1/t)$ with effective constants, by comparison with disk integrals of $(t+c|k|^2)^{-1}$. Thus $Q_t$ tends effectively to zero away from zero. With $t_i=2^{-2^i}$ and weights $1/[i(i+1)]$, the least $i$ with $t_i\le x$ gives
+\[
+ G_0(k)\ge \frac{c}{x\log(1/x)[1+\log\log(1/x)]^2}.
+\]
+This is an effective bound tending to infinity at zero. The construction \eqref{eq:poisson-construction} and its uniform estimates therefore apply unchanged, and give the exact target.
+
+For the Fourier signs, partial fractions again reduce to $(s+x)^{-1}$. Its convergent resolvent expansion is a positive sum of characteristic functions of powers of the simple nearest-neighbour walk, so every coefficient is nonnegative. Positivity and Poisson approximation give the known total row and effective tail as before. The coordinate-neighbour hoppings are strictly positive: at fixed $k_2$ the band strictly increases in $|k_1|$ whereas $\cos k_1$ decreases and has zero mean. Integrating the product of their differences on two independent $k_1$ samples proves strictly negative covariance, hence a strictly negative band coefficient at $e_1$. Exchange coordinates for $e_2$.
+
+For $d\ge3$, the neighbour lower bound gives $E(k)\ge c|k|^2$. Dyadic shell integration bounds $\int_{|k|<\delta}E^{-1}$ by an effective constant times $\delta^{d-2}$. Ordinary quadrature off zero computes $I$, and hence $a$, uniformly. Strict Jensen still excludes the floor.
+
+All computable targets above the floor occur at finite range. To obtain $\nc(b)<\rho$ for a prescribed computable $b$ above it, mix a fixed small neighbour mass $\xi$ with uniform steps on larger and larger finite cubes. The latter characteristic functions tend to zero almost everywhere. The integrable neighbour majorant first permits that limit, and then $\xi\downarrow0$ gives $\nc(b)\to f(bT)<\rho$. For the opposite inequality, put almost all mass on $\pm e_1$ and a small positive fraction on every neighbour. As that fraction tends to zero, Fatou's lemma and the nonintegrable one-coordinate quadratic singularity give $\nc(b)\to\infty$. Strict searches find two finite-range examples. Their affine segment has a common positive quadratic lower bound, so $\nc(b)$ is computable and continuous along it. It is convex in the parameter; starting below and ending above $\rho$ gives one upward crossing, since the secant slope from the starting point is positive at every crossing. Rational strict brackets compute its parameter and retain finite range and row $T$.
+
+\subsection{Canonical condensation on the specified grids}
+
+For every finite periodic lattice the excited occupations at zero chemical potential are independent geometrics $X_j$ of means $g_j=f(\beta E_j)$, conditioned on $X=\sum_{j\ne0}X_j\le N$. The remaining $N-X$ particles occupy the unique zero mode. This follows directly from the Fock-basis weights.
+
+In the monotone one-dimensional realizations, right rectangles for the decreasing integrable $g(k)$ control the improper Riemann sums. Also $kg(k)\le\int_0^kg(u)\dd u\to0$. Hence
+\begin{equation}
+ \frac1V\sum_{j\ne0}g_j\to\nc(\beta),\qquad
+ \max_{j\ne0}g_j/V\to0,\qquad \Var(X)/V^2\to0.
+ \label{eq:spectral-condition}
+\end{equation}
+In the two-dimensional realizations $g(k)=F(x(k))$ with $F$ decreasing. A grid shell of maximum index $m$ has $O(m)$ points, $x\ge c(m/L)^2$, and its contribution is bounded by a constant times the integral of $rF(cr^2)$ on $((m-1)/L,m/L)$. Integrability gives \eqref{eq:spectral-condition}. For $d\ge3$ there are $O(m^{d-1})$ points per shell, each bounded by $C(L/m)^2$; the near-zero sum is $O(\delta^{d-2})$ and the largest mean divided by $V=L^d$ is $O(L^{2-d})$. This proves \eqref{eq:spectral-condition} there too.
+
+When $\nc(\beta)<\rho$, conditioning has probability tending to one, so $N_0/V\to\rho-\nc(\beta)$ in probability and mean. When $\rho\le\nc(\beta)$, tilt the geometric law by $e^{hX}$, $h<0$, to density $\rho-\delta/2$. Its total divided by $V$ concentrates. Undoing the tilt, configurations with $X\le N-\delta V$ are exponentially smaller than those with $|X/V-(\rho-\delta/2)|<\delta/8$, because $e^{-hX}$ increases with $X$. Thus $N_0/V\to0$, including equality. This completes Theorem~\ref{thm:bose-spectrum}.\qed
+
+\begin{mainthm}[A canonical one-site probability]\label{thm:vacancy}
+For the monotone one-dimensional realizing hoppings of Theorem~\ref{thm:bose-spectrum}, at any $\beta>a$ the canonical one-site law on $\Z/L\Z$ with periodized hopping and $N=\lfloor\rho L\rfloor$ converges as $L\to\infty$, along all ring sizes, and its limiting vacancy is
+\begin{equation}
+ v=\frac1{1+n}\exp\!\left(-\frac{\rho-n}{1+n}\right),\qquad n=\nc(\beta).
+ \label{eq:vacancy}
+\end{equation}
+At computable $\beta>a$ this real has the Turing degree of $a$. In particular for $T=\rho=1$ there is such long-range hopping with $a=2+\Omega$, where $\Omega\in(0,1)$ is a universal prefix-free halting probability; at $\beta=4$ its limiting vacancy has degree $0'$. The grand-canonical ideal vacancy at the same mean density is $1/(1+\rho)$, in particular $1/2$ at density one.
+\end{mainthm}
+
+\begin{proof}
+Write $C=\rho-n$. Under the canonical conditioned law, \eqref{eq:spectral-condition} also gives $\max_{j\ne0}N_j/V\to0$ in probability, since $\sum\E X_j^2=o(V^2)$. In a mode number vector the $m$th site factorial moment is exactly
+\[
+ \frac{(m!)^2}{V^m}\sum_{\sum k_j=m}\prod_j\frac{(N_j)_{k_j}}{(k_j!)^2}.
+\]
+It is at most $m!(N/V)^m$. For $k_0=l$, all terms with a repeated excited index have total bounded by a constant times $\max_{j\ne0}N_j/V$; choose a repeated pair and sum it using $\sum (N_j/V)^2\le\rho\max N_j/V$. The other terms give the limit
+\[
+ (m!)^2\sum_{l=0}^m\frac{C^l n^{m-l}}{(l!)^2(m-l)!}.
+\]
+The uniform factorial bound permits summation of the generating function near $z=1$, yielding
+\begin{equation}
+ [1-n(z-1)]^{-1}\exp\!\left(\frac{C(z-1)}{1-n(z-1)}\right).
+ \label{eq:pgf}
+\end{equation}
+Tightness follows from the fixed site mean $N/V$. Every limiting probability law has this generating function near one; analytic uniqueness on $|z|<1$ identifies it everywhere and gives \eqref{eq:vacancy} at zero. Equivalently the law is Poisson with random intensity $|Y+\sqrt C|^2$, for circular Gaussian $Y$ of variance $n$.
+
+At fixed $\rho$ the logarithmic derivative of the right side of \eqref{eq:vacancy} with respect to $n$ is $(\rho-n)/(1+n)^2$, strictly positive for $n<\rho$. Its inverse on the compact range is computable by strict bracketing and continuity. From $n$ recover $I=\beta[n-\av{H(\beta E)}]$ and then $a$; \eqref{eq:degree-I} proves the reverse reduction. The halting probability is left-c.e. and has degree $0'$: a precision oracle bounds the remaining Kraft mass and decides halting for programs of any fixed length. Thus Theorem~\ref{thm:bose-spectrum} supplies the stated example. Finally a grand-canonical ideal state is Gaussian; its one-site number law is geometric with its specified mean $\rho$, giving the stated computable vacancy.
+\end{proof}

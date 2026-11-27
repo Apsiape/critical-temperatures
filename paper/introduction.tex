@@ -1,0 +1,63 @@
+\section{Introduction}
+
+A computable interaction determines every finite partition function to arbitrary accuracy. It need not determine its infinite-volume critical point with a computable error bound. We identify exactly which critical inverse temperatures occur in two elementary classes, and examine the extra information that makes them computable.
+
+For one spin at each integer, translation-invariant ferromagnetic Ising pair interactions with an effective summable tail realize exactly the positive left-c.e. critical inverse temperatures (Theorem~\ref{thm:ising-spectrum}). At fixed positive rational row sum $T$, the range is the left-c.e. reals above $1/T$. In particular a critical point can have the degree of the halting problem. This answers the question posed by Spandl \cite[p.~893; see also p.~894 after Proposition~21]{spandl} in precisely this class of interactions.
+
+For the ideal-gas hopping class in Section~\ref{sec:setting}, the finite excited-state saturation points in dimensions one and two are exactly the left-c.e. reals above $T^{-1}\log(1+1/\rho)$ (Theorem~\ref{thm:bose-spectrum}). Each value is realized by a hopping whose onset of single-mode condensation, in the canonical ensemble on periodized cubic lattices, is that saturation point. Positive nearest-neighbour hopping in dimension at least three supplies effective control of the singularity and makes saturation computable. The one-dimensional examples can have completely monotone, strictly positive long-range hopping. At a computable inverse temperature, the infinite-volume limit of one canonical empty-site probability can have degree $0'$ (Theorem~\ref{thm:vacancy}).
+
+The distinction is one of error bounds in an infinite limit. For the computable realizations, every fixed finite-volume quantity is computable. The information in the exceptional Ising realizations is placed at successively larger interaction ranges; in the Bose realizations it is placed in successively softer momentum structure. The results give no procedure for extracting a noncomputable real from finitely many observations.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\draw[->] (0,0)--(6.2,0) node[right] {$\beta$};
+\draw[very thick,blue!60!black] (.3,0)--(3.5,0);
+\draw[dashed] (3.5,-.3)--(3.5,.65);
+\node[above] at (3.5,.65) {$\beta_{\mathrm c}$};
+\foreach \x in {.5,1.4,2.1,2.7,3.1}
+  {\draw[->,blue!60!black] (\x,-.7)--(\x,-.13);}
+\node[align=center,below] at (1.8,-.8) {enumerable certificates\\below the Ising onset};
+\draw[->,orange!80!black,thick] (5.4,.8)--(4.3,.12);
+\node[align=center,above] at (5.1,.85) {additional control\\on the ordered side};
+\begin{scope}[xshift=8cm]
+\draw[->] (0,0)--(3.7,0) node[right] {$|k|$};
+\draw[->] (0,0)--(0,1.9);
+\draw[thick,blue!60!black,domain=.12:3.3,samples=60] plot (\x,{.55/(\x+.17)});
+\node[align=center] at (2.1,1.55) {Bose singular integral\\$\nc(\beta)=\int (e^{\beta E}-1)^{-1}$};
+\draw[orange!80!black,thick] (.13,.04)--(.13,1.65);
+\end{scope}
+\end{tikzpicture}
+\caption{Two sources of one-sided approximation. Ising sharpness provides finite subcritical witnesses. The Bose saturation integral is approximated from below. Effective control of the complementary side is an additional mathematical property. The curves are schematic.}
+\label{fig:mechanism}
+\end{figure}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.44\textwidth}>{\raggedright\arraybackslash}p{.49\textwidth}@{}}
+\toprule
+Class and supplied data & Finite critical inverse temperatures\\
+\midrule
+Ising chain, effective $\ell^1$ tail, rational row $T>0$ & Exactly left-c.e. $a>1/T$\\
+Ising chain, $r^2J_r\to B>0$, lower tail certificates approaching $B$ & Computable; exact jump $2aBm(a)^2=1$\\
+Same asymptote, rational $T,B$, without effective approach & Every c.e. degree occurs\\
+Ising chain, $J_r\asymp r^{-p}$, $1<p<2$, a lower power bound & Computable; $m(a)=0$\\
+Finite-range periodic rational Ising pair model & Computable by Theorem~J; rank decides finiteness\\
+One-spin Ising on $\Z^d$, $d\ge2$, finite first moment and effective $\ell^1$ tail & Computable on the finite-onset promise\\
+Ideal gas, effective $\ell^1$ hopping, row $T$, density $\rho$, positive neighbours & In $d=1,2$, exactly left-c.e. $a>T^{-1}\log(1+1/\rho)$; in $d\ge3$, exactly computable values above that floor\\
+Fixed nearest-neighbour gas in $d=3$, computable slabs & Zero-mode onsets: exactly limit-computable $a'\ge a_0$\\
+\bottomrule
+\end{tabular}
+\caption{The effective classifications. Ising entries concern pair ferromagnets. The ideal-gas entry classifies saturation; canonical condensation at saturation is proved for the constructed realizations and for every gas in $d\ge3$. Slab onsets refer to macroscopic occupation of the zero mode.}
+\label{tab:landscape}
+\end{table}
+
+Finite range changes the Ising question. Theorem~J gives a terminating algorithm for every finite periodic decoration with rational ferromagnetic pair couplings. Its lower search uses subcritical sharpness on weighted quasi-transitive graphs (Proposition~\ref{prop:qt}). Duminil-Copin, Raoufi and Tassion state this extension of their Theorem~1.2 without proof \cite[p.~80]{drt}, and Appendix~\ref{app:qt} writes one. The ordered-side construction of Theorem~J, combined with transitive sharpness, gives the first-moment corollary for one spin per site.
+
+Theorem~J extends the known computability of critical points: H\"aggstr\"om proved it for Bernoulli percolation on $\Z^d$ \cite{haggstrom}; the planar periodic Ising case follows from Li \cite{li} and Cimasoni--Duminil-Copin \cite{cdc}. For one-spin finite-range models in $d\ge3$ the conclusion is folklore-level, following the slab arguments of Bodineau and Severo together with sharpness. Our ordered-side proof adapts Lebowitz--Pfister, Bodineau and Severo \cite{lp,bodineau,severo}; it treats inequivalent sites and nonplanar rank-two components explicitly.
+
+The inverse-square boundary is more delicate. We prove the equality asked for by Aizenman--Chayes--Chayes--Newman \cite[p.~7]{accn} and first claimed in Bhattacharya's preprint \cite[Theorem~S1.1]{bhattacharya}. The deletion response and boundary-record method follow that preprint. A correlation-weighted record bound and an exact hard-cutoff counting identity replace its interface estimates and its Imbrie--Newman input. The proof below uses only refereed external inputs. One named homogeneous-free-block lemma carries both the inverse-square results and the comparable powers below two. Knowing the numerical value of $B=\lim r^2J_r$ is weaker than having effective lower certificates approaching it: at fixed rational row and coefficient, every c.e. degree occurs in the critical point. The same free-block analysis shows that the half-line and full-line critical points coincide at inverse-square decay (Proposition~\ref{prop:half-line}). This answers Problem~1 of Berger--Johansson--\"Oberg \cite{bjo} and proves, for this class, the equality of uniqueness thresholds conjectured by Johansson--\"Oberg--Pollicott \cite[Remark~1]{jop}; we found no earlier solution. For $J_r=r^{-2}$, Appendix~\ref{app:bracket} proves the bracket $631/1000<\bc<11544/7225$; it is computer-assisted, verified by two independently written programs.
+
+Purcell--Li--Cubitt's quantum family with a transition at a halting probability \cite{plc} and Bausch--Cubitt--Watson's uncomputable quantum phase diagrams \cite{bcw} are the nearest uncomputability precedents. Here the parameter is the inverse temperature of one fixed classical Ising interaction, or the saturation inverse temperature of noninteracting bosons. The specially arranged tails are essential to the realizations. A further choice is the volume sequence: for one fixed nearest-neighbour gas in three dimensions, computable nested slabs can have any finite limit-computable zero-mode onset at or above the cubic one. The information then lies in the aspect sequence.
+
+Readers interested in the classifications can read Sections~\ref{sec:ising-spectrum} and~\ref{sec:bose-spectrum}. Section~\ref{sec:inverse} isolates the inverse-square argument. Sections~\ref{sec:periodic}--\ref{sec:first} give the finite-range and first-moment results; their statistical-mechanical inputs are stated in Section~\ref{sec:setting}. Section~\ref{sec:grids} explains which canonical limits depend on the volume sequence. Appendix~\ref{app:qt} proves Proposition~\ref{prop:qt}, and Appendix~\ref{sec:reproduce} gives exact finite checks and their reproduction commands.

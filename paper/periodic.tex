@@ -1,0 +1,201 @@
+\section{Finite-range periodic pair models}\label{sec:periodic}
+
+The finite-range result combines a lower search, made complete by subcritical sharpness on quasi-transitive graphs, with an upper search constructed in this section.
+
+\begin{proposition}[Subcritical sharpness on weighted quasi-transitive graphs]\label{prop:qt}
+Let $G=(V,E)$ be a connected, infinite, locally finite graph with weights $J:E\to(0,\infty)$, and let a group of weight-preserving graph automorphisms act on $V$ with finitely many orbits. For finite $\Lambda\subset V$ let $\phi^\wired_{\Lambda,\beta}$ be the FK measure of cluster weight $2$ and parameters $p_e=1-e^{-2\beta J_e}$ on the edges with both endpoints in $\Lambda$, in which all vertices of $\Lambda$ incident to an edge leaving $\Lambda$ are identified. Let $\phi^\wired_\beta$ be its infinite-volume limit and $\bc(G)=\inf\{\beta:\phi^\wired_\beta(x\leftrightarrow\infty)>0\}$, which does not depend on $x$. Write $\Lambda_n(x)$ and $S_n(x)$ for the graph-distance ball and sphere of radius $n$ about $x$. For every $\beta<\bc(G)$ there is $c_\beta>0$ such that, for all $x\in V$ and $n\ge1$,
+\[
+ \phi^\wired_{\Lambda_n(x),\beta}[x\text{ is joined to }S_n(x)\text{ by an open path}]\le e^{-c_\beta n}.
+\]
+\end{proposition}
+
+Duminil-Copin, Raoufi and Tassion prove this for vertex-transitive weighted graphs and state that their theorem extends to quasi-transitive weighted graphs \cite[Theorem~1.2 and the remark after it, p.~80]{drt}; Duminil-Copin's lecture notes state the same extension \cite[Section~2.3]{dclectures}. Neither gives a proof of the extension, and Appendix~\ref{app:qt} writes one. Their couplings are $2J$ in our normalization. The proposition is used only for completeness of the lower search below.
+
+\begin{theoremP}[Periodic rational pair models]
+The input is $d\ge2$, a nonempty finite type set $F$, a finite list of positive rational bond orbits $(i,j,v,J)$ on $\Z^d\times F$, and positive rational weights $w_i$ summing to one. Exclude $(i,i,0)$, identify $(i,j,v)$ with $(j,i,-v)$, and sum parallel orbits. There is one Ising spin per vertex and energy $-\sum_eJ_e\sigma_x\sigma_y$ per unordered pair. Put $M=\sum_iw_i\sigma_{(0,i)}$ and $\bc=\inf\{\beta:\mu^+_\beta(M)>0\}$.
+
+An algorithm decides by a rank test whether $\bc=\infty$, and reports that value exactly in this case. Otherwise, on input $k$, it returns rationals $\ell\le\bc\le u$ with $u-\ell<2^{-k}$. For $\beta<\bc$ there is exactly one Gibbs measure; for $\beta>\bc$, the distinct plus and minus states are invariant under cell translations, exchanged by spin flip, and have opposite nonzero means of $M$. The algorithm is claimed to terminate, with no running-time estimate.
+\end{theoremP}
+
+The ordered-side certificate is constructed directly. The method adapts Severo's architecture \cite{severo}: our surface arm estimate corresponds to his Lemma~2.1, the good-block lemma to Proposition~2.2, upper-certificate soundness to Proposition~2.4, and the domination lemma to Lemma~2.5. The interface step adapts his Appendix~A and the earlier arguments of Lebowitz--Pfister and Bodineau \cite{lp,bodineau}. An interior field sheet handles periodic decorations, and a closed-edge path cost handles rank two.
+
+\subsection{Connected components and regular temperatures}
+
+First work on a connected component with cell group $\Z^r$, $r\ge2$. After blocking, every edge moves at most one cell in maximum norm. Let $B_n(x)$ contain all types in its radius-$n$ cell cube. Its boundary layer means every vertex in its outermost cell shell, which contains every vertex incident to an exterior edge. All sheets below likewise contain every type. Call $t>0$ regular if the pressure per cell is differentiable there. Write $\mu^\free_t$ for the infinite-volume free spin law and $\phi^\free_t,\phi^\wired_t$ for the free and wired FK laws.
+
+\begin{lemma}[Regular temperatures]\label{lem:regular}
+All but countably many $t>0$ are regular. At a regular $t$,
+\begin{equation}
+ \mu^\free_t=(\mu^+_t+\mu^-_t)/2,\qquad
+ \phi^\free_t=\phi^\wired_t,\label{eq:regular-mixture}
+\end{equation}
+this common bond law has at most one infinite cluster, and it is mixing. If moreover $t>\bc$, the infinite cluster exists almost surely, and the probability that $B_k(x)$ meets it tends to one as $k\to\infty$, uniformly in $x$.
+\end{lemma}
+
+\begin{proof}
+Tiling and the finite-range surface bound give one convex pressure for plus and free boundaries, so the exceptional set is countable. At a regular $t$, their energy derivatives agree. Spatial averages of each bond moment converge: discard a fixed-width boundary strip, squeeze by the appropriate finite-box and infinite moments, then let that width grow. Plus pair moments dominate free pair moments, and every edge weight is positive. Equality of the finite energy sums therefore gives equality for each bond type.
+
+All even moments agree as well. Every finite even vertex set on a connected graph is a symmetric difference of positive-edge endpoint pairs. Write $u$ and $v$ for plus and free moments. If $u_A=v_A$ for an even set $A$ and $B$ is a positive edge, then \eqref{eq:duplicate} for the sets $A\triangle B$ and $B$ gives $0=u_A-v_A\ge u_B|u_{A\triangle B}-v_{A\triangle B}|$, since $u_B=v_B$; and $u_B>0$. Induction over the decomposition proves the claim. Spin-flip symmetry then gives the first identity in \eqref{eq:regular-mixture}. This recovers Lebowitz's phase-mixture argument \cite[Theorems~2--3, pp.~470--471]{lebowitz77} for a connected periodic component. The bond identity follows because each edge marginal is $p_e(1+\av{\sigma_x\sigma_y})/2$ and an ordered coupling with equal marginals agrees on all edges.
+
+The common bond law has at most one infinite cluster. The free two-point function is the physical connection probability, whereas the wired two-point function is the probability of physical connection or two infinite arms. These statements follow by the increasing free and decreasing wired box couplings. Equality rules out two distinct infinite clusters, first for each pair of vertices and then by countability. The free law is mixing: for an increasing cylinder event $A$, its conditional probability given any exterior of a larger box is bounded below by its finite free probability. The mean excess tends to zero, uniformly bounding covariance with exterior cylinder events. Approximation and linearity give mixing and ergodicity. If $t>\bc$, the infinite cluster consequently exists almost surely, and growing boxes meet it with probability tending to one, uniformly in their finitely many types.
+\end{proof}
+
+\subsection{Interior sheets and a surface-order arm estimate}
+
+Put a dimensionless field $s>0$ on the full sheet $P=\{z_r=0\}$. For free or plus boxes $B_k$ about a vertex $v$ denote its site means by $m_k^{\free,s}(v)$ and $m_k^{+,s}(v)$, and write $m_v^+$ for the zero-field plus mean.
+
+\begin{lemma}[Interior field sheet]\label{lem:sheet}
+At every regular $t$, every $s>0$ and every vertex $v$,
+\begin{equation}
+ m_k^{+,s}(v)-m_k^{\free,s}(v)\longrightarrow0\qquad(k\to\infty).
+ \label{eq:sheet}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Below the onset this follows from zero-field uniqueness and GHS monotonicity of the difference in $s$. Above it, choose $j$ distant sheet sites of one type whose plus mean is $m>0$, all far from $v$. The plus state clusters: the conditional mean at a site given the exterior of a radius-$k$ box is bounded by its finite plus mean and has expectation $m_v^+$. Its $L^1$ deviation from $m_v^+$ is at most twice the excess of that finite mean, which tends to zero. Apply this successively to separated spins. Tilt the free state by fields $s$ at the selected sites. Equation~\eqref{eq:regular-mixture} and clustering give the limiting mean
+\[
+ m_v^+\frac{(\cosh s+m\sinh s)^j-(\cosh s-m\sinh s)^j}
+ {(\cosh s+m\sinh s)^j+(\cosh s-m\sinh s)^j}.
+\]
+It is bounded by the free full-sheet mean. Letting $j\to\infty$ shows $m^{\free,s}(v)\ge m_v^+$. The plus-sheet mean tends to $m_v^+$ as $s\downarrow0$, by squeezing with every fixed plus box. At finite volume GHS makes $m_k^{+,s}-m_k^{\free,s}$ nonincreasing in $s$: its derivative is a sum of field derivatives of a magnetization, each decreasing when the nonnegative boundary fields are raised. Hard pins follow by limits. The nonnegative limiting gap tends to zero at $s=0+$, hence is zero for every $s>0$, proving \eqref{eq:sheet}.
+\end{proof}
+
+\begin{lemma}[Surface-order arm bound]\label{lem:surface}
+Let $t>\bc$ be regular. There are $a,b>0$ such that for all large $L$ and all integers $1\le l\le aL/2$,
+\begin{equation}
+ \phi^{\free}_{B_{5L},t}
+  [B_l(0)\text{ has no physical arm to cell distance }\lfloor aL\rfloor]
+ \le e^{-b l^{r-1}}.\label{eq:surface-arm}
+\end{equation}
+The same bound holds for the FK law at $t$ on any domain containing $B_{5L}$, with any boundary partition.
+\end{lemma}
+
+\begin{proof}
+Take $s_0\in(\bc,t)$, an aspect ratio $\kappa\in(0,1/4)$ fixed below, and the rectangle $\mathcal Q=[-L,L]^{r-1}\times[-\bar L,\bar L]$, $\bar L=\lfloor\kappa L\rfloor$. Pin its whole boundary first plus, then with opposite signs below and above height zero. Include physical edges between pinned spins. Write the partition sums $Z_+,Z_\pm$. Every plus mean at $\beta\in[s_0,t]$ is at least the positive minimum $m_*(s_0)$ over types. Equation~\eqref{eq:duplicate} gives each edge-energy difference at least
+$J_{xy}u_xu_y|v_x/u_x-v_y/u_y|$ for the plus and mixed means $u,v$.
+
+There are $c_0L^{r-1}$ edge-disjoint bottom-to-top paths, with $c_0$ independent of $\kappa$: concatenate a fixed path from one vertex to its one-cell vertical translate, trim it between faces, erase loops and translate it into disjoint spaced columns. Along each path the endpoint ratios are $-1,+1$. Integrating the resulting derivative of $\log(Z_+/Z_\pm)$ from $s_0$ to $t$ gives $Z_\pm/Z_+\le e^{-c_1L^{r-1}}$. Freeing one lateral pinned spin changes a partition sum by a factor between $1$ and $1+e^{2tD_J}$, where $D_J$ bounds its row. There are $O((\bar L+1)L^{r-2})$ such spins. Choose $\kappa$ sufficiently small. With only the end faces pinned plus, the probability of no physical end-to-end crossing is therefore at most $e^{-c_1L^{r-1}/2}$.
+
+Embed $\mathcal Q$ in the free cube $B_{2L}$. Let $\mathcal D$ be no crossing of its middle rectangle between heights $\pm\lfloor\bar L/2\rfloor$, omitting the end-plate edges from this event. With the two original plates hard pinned, its probability has that same exponential bound by volume comparison. Replace hard pins by field $s$ on the plate set $P_L$. For $p_s=1-e^{-2s}$, direct differentiation gives
+\[
+ \frac{\dd}{\dd s}\log\Prob_s(\mathcal D)
+ =\frac2{p_s}\sum_{v\in P_L}
+       [\Prob_s(e_{vg}=1\mid\mathcal D)-\Prob_s(e_{vg}=1)].
+\]
+For plate sites at least $\sqrt L$ from the rim, condition outside a radius-$\lfloor\sqrt L\rfloor$ cube. It sees a full field sheet, and $\mathcal D$ is measurable outside it. The term is bounded by the plus/free sheet gap of Lemma~\ref{lem:sheet}. The rim fraction vanishes. For every site the single-edge rule bounds the absolute term by $1-\tanh s$, which is integrable on $(0,\infty)$. Dominated convergence proves that removing the fields costs $o(L^{r-1})$ in log probability. Thus the middle crossing fails with probability at most $e^{-c_2L^{r-1}}$ under the free law.
+
+Cover its middle section by at most $C(L/l)^{r-1}$ radius-$l$ cubes. If all have no arm to height $\lfloor\bar L/2\rfloor$, no middle crossing occurs. These failures are decreasing, so FKG and the crossing estimate show that at least one cube's arm failure is at most $e^{-(c_2/C)l^{r-1}}$. Enlarge to the radius-$5L$ cube about that center and translate. Choosing $a<\kappa/2$ proves \eqref{eq:surface-arm}. The event in \eqref{eq:surface-arm} is decreasing, so domain and partition comparison give the last assertion.
+\end{proof}
+
+\subsection{Paths with few closed edges and good blocks}
+
+The cost of a path in a sampled FK configuration is its number of closed edges.
+
+\begin{lemma}[Paths with few closed edges]\label{lem:cost}
+Let $t>\bc$ be regular. For every $C\ge1$ and $\eta>0$ there are $c,C_1>0$ and $l_0$ such that the following holds for all $l\ge l_0$. Let $x,y$ be vertices whose cells are at distance at most $Cl$, and consider the FK law at $t$ on any domain containing $B_{(C+10)l}(x)$, with any boundary partition. The probability that no path from $x$ to $y$ inside $B_{(C+10)l}(x)$ has cost at most $\eta l$ is at most $C_1e^{-cl^2}$.
+\end{lemma}
+
+\begin{proof}
+\emph{Reference walks.} Fix a reference type. Using connectivity, choose finite paths that change type within a cell and that join reference vertices of adjacent cells, and translate them. This gives a constant $A$ such that each such move takes at most $A$ edges inside the $A$-neighbourhood of the move. Vertices whose cells are at distance $u$ are then joined by a deterministic walk of length at most $A(ru+2)$ near their coordinate rectangle. Fix $0<\zeta<\min(1,\eta/r)$, so that $r\zeta l+2A\le\eta l$ for large $l$. The route from $x$ to $y$ consists of two type changes and at most $r$ coordinate segments between reference vertices. By a union bound and loop erasure it therefore suffices to prove a segment estimate: a coordinate segment of length at most $Cl$ is crossed by a walk of cost less than $\zeta l$ within distance $2l$ of the segment, except with probability at most $e^{-c'l^2}$, under any boundary partition. All these walks lie in $B_{(C+10)l}(x)$ for large $l$.
+
+\emph{A fixed local estimate.} Put $C'=C+1$ and choose $0<\alpha<\min(1/2,\zeta/(16AC'))$ and $0<\rho<\alpha/4$. By Lemma~\ref{lem:regular} choose $k$ such that every radius-$k$ cube meets the unique infinite cluster with probability greater than $1-\rho/4$. Then choose $K$ with $2A(rk+2)/K<\zeta/(16C')$. For a coordinate segment of $K$ steps, both radius-$k$ cubes about its endpoints meet the infinite cluster with probability greater than $1-\rho/2$, and uniqueness then joins them by a finite open path. Free finite-volume laws increase to the infinite free law, and connection inside a box increases with the box. Hence there is $M$ such that, under the free law of the radius-$M$ box about the segment, the two endpoint cubes are joined inside that box with probability greater than $1-\rho$; enlarge $M$ to contain the deterministic access walks. This connection event is increasing, so its probability stays above $1-\rho$ under conditioning on all edges outside the box, with any partition. On this event the segment endpoints are joined inside the box at cost at most $2A(rk+2)$. Otherwise the deterministic walk of length at most $AK$ is used.
+
+\emph{One row.} Let a coordinate segment have length $T\le Cl$. If $T\le\zeta l/(4A)$, its deterministic walk costs less than $\zeta l/2$. Otherwise cut it into $N=\lfloor T/K\rfloor$ consecutive $K$-step pieces and a remainder costing at most $AK$. Split the pieces into a fixed number $q_0$ of residue classes so that test boxes in one class are disjoint with gaps of two cells. Within one class of $m$ pieces, condition successively on all edges outside each test box. Each failure then has conditional probability at most $\rho$, so the number $F$ of failures satisfies $\E e^{\lambda F}\le(1-\rho+\rho e^\lambda)^m$. Since $\rho<\alpha$, some $\lambda>0$ has $\log(1-\rho+\rho e^\lambda)<\lambda\alpha$, and then $\Prob(F\ge\alpha m)\le e^{-c''m}$. Every nonempty class has $m=N/q_0+O(1)$ pieces, and $N$ is of order $l$. Hence, outside an event of probability at most $e^{-c_0l}$, at most $\alpha N$ pieces fail, and the row costs at most
+\[
+ N\cdot2A(rk+2)+\alpha N\cdot AK+AK
+ <\frac{\zeta l}{16}+\frac{\zeta l}{16}+AK<\frac{\zeta l}2
+\]
+for large $l$, using $N\le Cl/K$ and the choices of $K$ and $\alpha$. This bound holds conditionally on all edges outside the union of the test boxes, which we call the tube of the row.
+
+\emph{Parallel tubes.} Since $r\ge2$, there is a coordinate direction transverse to the segment. Choose $0<b_0<\min(1,\zeta/(8A))$. Translates of the tube by transverse displacements at most $b_0l$, separated by gaps of two cells, give at least $c_1l$ disjoint tubes for large $l$, because the tube width is fixed. Conditioning on all edges outside one tube at a time, each tube fails with conditional probability at most $e^{-c_0l}$. All of them therefore fail with probability at most $e^{-c_0c_1l^2}$. A successful tube is reached from both ends of the original segment by deterministic walks of total cost at most $2Ab_0l+O(1)<\zeta l/4+O(1)$. This proves the segment estimate with cost less than $3\zeta l/4+O(1)<\zeta l$; all walks lie within $2l$ of the segment for large $l$.
+\end{proof}
+
+Independently sprinkle each physical edge with probability $\epsilon\in(0,1)$, writing $\gamma$ for the sprinkled edges and $\omega$ for FK at $t$.
+
+\begin{lemma}[Good blocks]\label{lem:good-block}
+Let $t>\bc$ be regular and $\epsilon\in(0,1)$. Define $G_n(x)$ by two finite conditions:
+\begin{enumerate}
+\item In $B_{8n}(x)$ an $\omega$-path joins $B_n(x)$ to the radius-$8n$ sphere.
+\item All $\omega$-clusters of the induced $B_{4n}(x)$ meeting $B_{2n}(x)$ and its radius-$4n$ sphere belong to one $\omega\cup\gamma$ component in $B_{4n}(x)$.
+\end{enumerate}
+There is a fixed integer $D>9$ for which
+\begin{equation}
+ \inf_\xi\Prob_{B_{Dn},t,\epsilon}^\xi(G_n(0))\longrightarrow1,
+ \label{eq:good-block}
+\end{equation}
+the infimum being over all boundary partitions $\xi$ of $B_{Dn}(0)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Two likely properties of $\omega$.} Let $a,b$ be as in Lemma~\ref{lem:surface}, and put $L=\lceil20n/a\rceil$ and $l=\lceil A_0\log n\rceil$ with $bA_0>r+3$. Choose $D>9$ so large that, for every cell $y\in B_{8n}(0)$, the cubes $B_{5L}(y)$ and $B_{16l}(y)$ lie in $B_{Dn}(0)$. Let $E_1$ be the event that for every cell $y\in B_{8n}(0)$ some vertex of $B_l(y)$ has an $\omega$-path to cell distance at least $19n$ from $y$. By Lemma~\ref{lem:surface}, translation, $l^{r-1}\ge l$ and a union bound over $O(n^r)$ cells, $\Prob(E_1^c)\le O(n^r)n^{-bA_0}\to0$, uniformly in $\xi$. Choose $\eta>0$ with $\eta A_0\log(1/\epsilon)\le1/4$, so that $\epsilon^{\eta l}\ge n^{-1/3}$ for large $n$. Let $E_2$ be the event that every pair of vertices at cell distance at most $5l$, the first in $B_{4n}(0)$, is joined by a path of cost at most $\eta l$ inside the radius-$16l$ cube about the first. Lemma~\ref{lem:cost} with $C=5$ and a union bound over $O(n^rl^r)$ pairs give $\Prob(E_2^c)\le O(n^rl^r)e^{-cl^2}\to0$, uniformly in $\xi$. On $E_1$, the case $y=0$ gives condition~1: stop the path at its first visit to the radius-$8n$ sphere, and note $l\le n$.
+
+\emph{Layers.} Fix $\omega\in E_1\cap E_2$; from now on only $\gamma$ is random. Call original clusters the $\omega$-clusters of the graph induced on $B_{4n}(0)$ that meet its radius-$4n$ sphere. Put $W=\lceil100l\rceil$, $R_i=3n-iW$ and $T=\lfloor n/W\rfloor$, so $R_T\ge2n$ and $T\asymp n/\log n$. Layer $i<T$ consists of the physical edges whose two endpoints have cell radius strictly between $R_{i+1}$ and $R_i$; its sprinkles are exposed at step $i$. Before step $i$, two original clusters are equivalent if they are joined inside $B_{4n}(0)$ by $\omega$ together with the sprinkles of the earlier layers. A class is active at step $i$ if it contains an original cluster meeting $B_{R_i}(0)$; let $N_i$ be the number of active classes, so $N_0\le|B_{4n}|$.
+
+\emph{Participants and links.} Let $R'_i=\lfloor(R_i+R_{i+1})/2\rfloor$. A class participates at step $i$ if it contains an original cluster with a vertex within cell distance $l$ of a cell of the radius-$R'_i$ sphere. An original cluster meeting $B_{R_{i+1}}$ also reaches the radius-$4n$ sphere, and an edge changes cell radius by at most one, so it has a vertex on the radius-$R'_i$ sphere. Thus every class active at step $i+1$ comes from a participant. For each cell $y$ of the radius-$R'_i$ sphere, $E_1$ supplies a vertex within $l$ of $y$ with an $\omega$-path leaving $B_{4n}$; stopping that path at its first visit to the radius-$4n$ sphere shows that the vertex lies in an original cluster. Select one such vertex for each sphere cell. For $r\ge2$ the cell sphere is connected by coordinate steps, since each face is a grid and adjacent faces meet. Selected vertices of adjacent sphere cells are within cell distance $2l+1$, and each participant has a vertex within $2l$ of a selected vertex. These pairs form a connected graph on the $k$ participants. Fix a spanning tree by a deterministic rule. For each of its $k-1$ edges, $E_2$ provides a path of cost at most $\eta l$ inside the radius-$16l$ cube about one endpoint, again chosen by a fixed rule. All these paths lie strictly inside layer $i$, since their vertices are within $17l+1<W/2$ of the radius-$R'_i$ sphere.
+
+\emph{Expected number of classes.} A tree edge succeeds if $\gamma$ opens every closed edge of its path. Given $\omega$ and the earlier layers, this has probability at least $\epsilon^{\eta l}\ge p:=n^{-1/3}$; the successes may be dependent. A set of $S_i$ successful tree edges is a forest, so it merges the $k$ participant classes into at most $k-S_i$ classes. Hence $N_{i+1}\le k-S_i$. Since $\E[S_i\mid\omega,\text{earlier layers}]\ge p(k-1)_+$ and $k\le N_i$,
+\[
+ \E[(N_{i+1}-1)_+\mid\omega,\text{earlier layers}]
+       \le(1-p)(k-1)_+\le(1-p)(N_i-1)_+.
+\]
+Iterating, $\Prob(N_T\ge2)\le\E(N_T-1)_+\le|B_{4n}|(1-n^{-1/3})^T\to0$. Every original cluster meeting $B_{2n}$ meets $B_{R_T}$, so it is active at the end. With probability tending to one all of them therefore lie in a single $\omega\cup\gamma$ component of $B_{4n}(0)$, which is condition~2. Together with the bounds on $E_1$ and $E_2$ this proves \eqref{eq:good-block}.
+\end{proof}
+
+\begin{lemma}[Sprinkling domination]\label{lem:domination}
+Let $0<t<u$ and
+\begin{equation}
+ 0<\epsilon<\tfrac12\min_e[p_e(u)-p_e(t)].\label{eq:sprinkle-dom}
+\end{equation}
+On every finite graph with any boundary partition, FK at $t$ joined with independent Bernoulli($\epsilon$) sprinkles is stochastically dominated by FK at $u$ with the same partition.
+\end{lemma}
+
+\begin{proof}
+For an edge marginal $a$ conditional on a prefix, its derivative in its own parameter is $a(1-a)/[p(1-p)]\ge1/2$, since $p/(2-p)\le a\le p$. Other parameter increases and ordered prefixes increase this marginal. Sequentially sample the lower edge and an independent $\operatorname{Bernoulli}(\epsilon)$ mark; their union probability is $a+(1-a)\epsilon\le a+\epsilon$, within the higher conditional marginal. Complete it with a further uniform draw. Induction proves domination with independent sprinkles. This argument applies to arbitrary partitions and unequal edge weights.
+\end{proof}
+
+\subsection{The two finite certificates}
+
+At a candidate upper bound $u>0$, enumerate $0<t<u$, $\epsilon>0$, integers $D>9,n\ge1$, and accept if \eqref{eq:sprinkle-dom} and
+\begin{equation}
+ \min_\xi\Prob_{B_{Dn},t,\epsilon}^\xi(G_n(0))
+       >1-2^{-40(2D+3)^2}\label{eq:upper-cert}
+\end{equation}
+hold. The minimum is over every partition of the full outermost cell shell.
+
+Soundness uses an elementary percolation bound.
+
+\begin{lemma}[A planar counting bound]\label{lem:planar}
+Let $q\ge1$ and $\delta=2^{-40q^2}$. Suppose each site of $\Z^2$ is bad with conditional probability at most $\delta$ given any statuses of the other sites in its residue class modulo $q$. Then with probability greater than $1/2$ the origin is good and lies in an infinite nearest-neighbour good cluster.
+\end{lemma}
+
+\begin{proof}
+Any specified $j$ sites contain at least $j/q^2$ sites of one residue class, so they are all bad with probability at most $\delta^{j/q^2}$, by iterating the conditional bound. Suppose the origin is good but its cluster is finite. Orient the unit squares centred on the cluster counterclockwise and cancel common edges. The remaining edges split into edge-disjoint simple cycles, and since their total winding number about the origin is one, some edge-simple dual cycle of length $m\ge4$ surrounds the origin. Each of its edges has a bad neighbour outside the cluster, and at least $m/4$ of these neighbours are distinct. Such a cycle has a vertex within distance $m+1$ of the origin, so there are at most $2(2m+5)^24^m$ oriented candidates. The failure probability is therefore at most
+\[
+ \delta+2\sum_{m\ge4}(2m+5)^2[4\delta^{1/(4q^2)}]^m<\frac12,
+\]
+using $4\delta^{1/(4q^2)}=1/256$ and $(2m+5)^2\le16^m$ for $m\ge4$.
+\end{proof}
+
+For soundness put coarse sites at $n(i,j,0,\ldots,0)$, call a coarse site $x$ good if $G_n(x)$ holds, and put $q=2D+3$. Large cubes of distinct sites in one residue class modulo $q$ are disjoint. Conditional on all other statuses of that class, the bad probability is at most $\delta=2^{-40q^2}$ by \eqref{eq:upper-cert}: condition first on the exterior edges and sprinkles of the chosen cube, which induces some FK partition and independent interior marks. Lemma~\ref{lem:planar} gives an infinite good cluster with positive probability. Neighbouring good sites glue their condition-1 paths by condition~2 in the shared radius-$4n$ box. It follows that $\omega\cup\gamma$ has an unbounded physical cluster. Lemma~\ref{lem:domination} gives order at $u$, so $\bc\le u$.
+
+For completeness take a regular $t_0\in(\bc,u)$, then $\epsilon$ strictly satisfying \eqref{eq:sprinkle-dom}. Lemma~\ref{lem:good-block} fixes $D$ and then gives $n$ passing \eqref{eq:upper-cert}. Its finite minimum is continuous, so a nearby parameter on any dense computable temperature grid also passes. This proves upper-certificate completeness. It also proves finiteness for a rank-$r\ge2$ component: choose a fixed large finite box in which the all-open configuration satisfies $G_n$ by the reference paths, then take $t$ large. Uniformly over partitions the all-open probability tends to one. Small $\beta$ is disordered by bounded-degree path counting and $p_{\max}(\beta)\to0$.
+
+For a candidate lower bound $s\ge0$ let $\mathcal A_n$ mean that some vertex of $B_n(0)$ is joined by an open path inside $B_{3n}$ to the radius-$3n$ sphere. Accept if
+\begin{equation}
+ \phi^{\wired}_{B_{4n},s}(\mathcal A_n)<(2\cdot3^r)^{-10^r}=:\delta_-.
+ \label{eq:lower-cert}
+\end{equation}
+Tile by side-$n$ cells. Any visited tile of an infinite physical cluster has its translated $\mathcal A_n$. Conditioning outside the radius-$4n$ cube bounds its probability by the wired value. Along a self-avoiding maximum-norm-neighbour path of $j$ tiles, select a residue class modulo $10$ with at least $j/10^r$ indices. Exterior conditioning bounds the joint probability by $\delta_-^{j/10^r}$. There are at most $(3^r)^j$ such paths. The product tends to zero, so acceptance excludes wired infinite arms and implies $s\le\bc$.
+
+Completeness of this lower test uses Proposition~\ref{prop:qt}. The component is a connected, infinite, locally finite graph on which the cell translations act with finitely many orbits. By the ghost representation of Section~\ref{sec:setting}, the plus mean of a vertex is the probability under the wired law that it lies in an infinite cluster, so the onset $\bc$ of the component is its wired FK onset $\bc(G)$. Let $s<\bc$. Since one edge moves at most one cell, an open path from a vertex $v\in B_n(0)$ to cell distance $3n$ reaches the graph sphere $S_n(v)$, and the graph ball $\Lambda_n(v)$ lies in $B_{2n}\subset B_{4n}$. Wired domain comparison, Proposition~\ref{prop:qt} and a union bound over the $O(n^r)$ vertices of $B_n(0)$ give $\phi^{\wired}_{B_{4n},s}(\mathcal A_n)\le O(n^r)e^{-c_sn}\to0$.
+
+Every test is finite. If $Q$ is a common denominator of $J_e=k_e/Q$, use rational $y=e^{-2\beta/Q}\in(0,1)$, so $p_e=1-y^{k_e}$. With rational $y,\epsilon$, both finite probabilities and the minimum over partitions are rational; clearing denominators verifies their strict tests exactly. The grid is dense and the preceding continuity arguments apply. Dovetail accepted lower and upper bounds and convert their $y$ endpoints to outward rational $\beta$ enclosures. Their strict-open-side completeness yields a closed bracket of every requested width, including at rational critical points.
+
+\subsection{Rank reduction and the Gibbs conclusions}
+
+In each connected type quotient choose a spanning tree with displacement $a_i$ from a root to type $i$. The subgroup $H\le\Z^d$ generated by $a_i+v-a_j$ over the listed bonds is exactly the displacement group of root-to-root walks: the generators have those tree-bond-tree realizations, and conversely displacements telescope along any walk. A lifted component is $\{(a_i+h,i):h\in H\}$; all components of that type are translates. Integer row and column operations compute a basis and rank $r$ of $H$. In that basis, and after finite blocking, the component has the presentation used above.
+
+Rank zero is finite. In rank one there are at most $A$ bonds crossing any layer cut, so its conditional all-closed probability is at least $(1-p_{\max})^A>0$ at every finite $\beta$. Iterating over spaced disjoint cuts makes an infinite physical arm impossible even in the wired limit. Thus these ranks never order. If all component types have rank at most one, report infinity; otherwise compute the finite values of the remaining finitely many types and take their minimum. Positive readout weights make that exactly the onset of $M$.
+
+Every Gibbs measure is sandwiched between $\mu^-$ and $\mu^+$. Below the minimum onset their one-site means all agree at zero, so an ordered coupling has zero disagreement probability at each vertex and their full laws coincide. Above it one component orders and $\mu^+(M)>0$. Translation invariance, spin flip and strict positivity of the weights give the stated opposite periodic states. This completes the proof of Theorem~J.\qed

@@ -1,0 +1,1 @@
+{"success": true, "upper_records": 1, "exact_log_terms": 100, "bootstrap_and_tile_weights": true}

@@ -1,0 +1,84 @@
+\pdfoutput=1
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{microtype,array,booktabs,longtable,enumitem,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem*{theoremP}{Theorem J}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\nc}{n_{\mathrm c}}
+\newcommand{\bc}{\beta_{\mathrm c}}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\free}{\mathrm f}
+\newcommand{\wired}{\mathrm w}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\arctanh}{arctanh}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Tr}{Tr}
+\numberwithin{equation}{section}
+\setlist{nosep,leftmargin=1.7em}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section[2]{\addvspace{.15em}\@dottedtocline{1}{0pt}{2.4em}{\bfseries #1}{\bfseries #2}}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\hypersetup{pdftitle={Which critical temperatures are computable? Ising pair ferromagnets and ideal Bose gases},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
+\title{\vspace{-1cm}\LARGE Which critical temperatures are computable?\\Ising pair ferromagnets and ideal Bose gases}
+\author{Seth Douglas \and Nidhal Mghirbi}
+\date{\small Version 1.0.0, November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Which critical inverse temperatures can a computable interaction have? For translation-invariant Ising pair ferromagnets on the integer line, with an effective summable tail, the finite values are exactly the positive left-c.e. reals. This answers Spandl's 2008 question. For ideal Bose gases with the same effective hopping data, positive coordinate-neighbour hopping and fixed positive rational total hopping and density, saturation points in dimensions one and two are exactly the left-c.e. reals above an explicit floor, and each value is realized by a hopping whose canonical condensation onset is that value. In dimensions at least three, saturation is computable. For finite-range periodic Ising pair ferromagnets with positive rational couplings in dimension at least two, a terminating algorithm computes the critical point; its lower search uses a proof, given here, of the quasi-transitive sharpness extension stated by Duminil-Copin, Raoufi and Tassion. A finite first moment gives a one-spin corollary. At inverse-square decay we prove saturation of the magnetization jump inequality, an open problem of Aizenman, Chayes, Chayes and Newman first claimed in a 2026 preprint by Bhattacharya. We also prove that the half-line and full-line critical points coincide there, answering a question of Berger, Johansson and Öberg. For couplings 1/r², a computer-assisted bracket, verified by two independently written programs, is 0.631 to 1.598. Lower tail certificates approaching the asymptotic coefficient make the critical point computable, while every c.e. degree can occur in the approach to a fixed coefficient. For long-range hopping, the infinite-volume limit of a canonical empty-site probability can have the degree of the halting problem. For one fixed three-dimensional nearest-neighbour gas, computable nested slabs realize every finite limit-computable zero-mode onset at or above the cubic onset.
+\end{abstract}
+\begin{center}
+\resizebox{\textwidth}{!}{\small Claude Opus 5.5, GPT-6.1 Sol, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work; the authors take responsibility for every claim (see ``How this work was done'').}
+
+Archive and programs: \url{https://github.com/Apsiape/critical-temperatures}.
+\end{center}
+{\small\tableofcontents}
+\clearpage
+\input{introduction}
+\input{setting}
+\input{ising-spectrum}
+\input{bose-spectrum}
+\input{inverse-square}
+\input{tail-information}
+\input{periodic}
+\input{first-moment}
+\input{bose-grids}
+\input{discussion}
+\appendix
+\input{quasi-transitive}
+\input{bracket-appendix}
+\input{reproducibility}
+\input{references}
+\end{document}

@@ -1,0 +1,92 @@
+\section{Canonical observables and volume sequences}\label{sec:grids}
+
+The saturation integral specifies the continuum excited density. A periodic grid can sample its singularity differently. We first give an exact finite identity, then describe this dependence.
+
+\begin{proposition}[Return-time identity]\label{prop:return}
+Let $h$ be any finite symmetric hopping Laplacian with nonnegative hopping, and $A=e^{-\beta h}$. Let $D_N$ have the canonical occupation law of a chosen constant zero mode at particle number $N$. Independently run the discrete-time stochastic $A$-chain from site $x$, and let $S_k$ be its $k$th strictly positive return time, with $S_0=0$. Then
+\begin{equation}
+ \Prob_N(n_x=k)=\Prob(S_k\le D_N<S_{k+1}).\label{eq:return-identity}
+\end{equation}
+Translation invariance is unnecessary for this identity.
+\end{proposition}
+
+\begin{proof}
+Let $Z_N=\Tr\Gamma_N(A)$ and $\mathcal Z(z)=\sum_NZ_Nz^N=\det(I-zA)^{-1}$. Removing $j$ particles from the chosen zero mode gives $\Prob(D_N\ge j)=Z_{N-j}/Z_N$, with $Z_k=0$ for $k<0$. The local multiplier $t^{n_x}$ is $\Gamma_N(I-(1-t)|x\rangle\langle x|)$. The symmetric-power trace identity and the rank-one determinant formula give
+\[
+ \sum_Nz^NZ_N\E_Nt^{n_x}
+ =\frac{\mathcal Z(z)}{1+(1-t)[G(z)-1]},\qquad
+ G(z)=\langle x,(I-zA)^{-1}x\rangle.
+\]
+It follows first for positive factors by similarity with $A^{1/2}$ and diagonalization, then at zero factors by continuity. The matrix $A$ is stochastic since $-h$ is a jump generator, and symmetric by hypothesis. If $F(z)$ is the first-positive-return generating function, renewal gives $G=1+FG$. The ratio is therefore $(1-F)/(1-tF)$. The coefficient of $t^k$ is $F^k-F^{k+1}$; the coefficient of $z^N$ in $\mathcal Z F^k$, divided by $Z_N$, is $\Prob(S_k\le D_N)$. Subtract to prove \eqref{eq:return-identity}.
+\end{proof}
+
+For example take two sites with heat matrix $A=\frac14\bigl(\begin{smallmatrix}3&1\\1&3\end{smallmatrix}\bigr)$ and $N=2$. The canonical vacancy is exactly $9/28$. Appendix~\ref{sec:reproduce} reproduces it in rational arithmetic by both sides of \eqref{eq:return-identity}.
+
+\begin{mainthm}[All ring subsequences]\label{thm:rings}
+Let $d=1$ and let the hopping satisfy Section~\ref{sec:setting}, with finite saturation $a$. Fix $\beta>a$ and put $n=\nc(\beta)$, $C=\rho-n>0$. On periodized rings of size $L$, in the canonical state at $N=\lfloor\rho L\rfloor$, every subsequential vacancy limit belongs to
+\begin{equation}
+ \left[\frac{e^{-C/(1+n)}}{1+n},\frac1{1+\rho}\right].
+ \label{eq:ring-interval}
+\end{equation}
+The lower endpoint occurs along a subsequence exactly when $N_0/L\to C$ and $\max_{j\ne0}N_j/L\to0$ in probability. The upper endpoint occurs exactly when $\max_jN_j/L\to0$ in probability.
+
+For every left-c.e. $a>T^{-1}\log(1+1/\rho)$ there is one strictly positive computable hopping, of row $T$ with an effective $\ell^1$ tail and saturation $a$, for which the vacancy cluster set is the entire interval \eqref{eq:ring-interval}, simultaneously at every $\beta>a$. For that hopping and computable $\beta>a$, the limits along computable increasing ring subsequences are exactly the limit-computable reals in that interval.
+\end{mainthm}
+
+\begin{proof}[Proof of the bounds and endpoint characterizations]
+The finite partition coefficients $Z_N$ are log-concave. To verify this inductively when adjoining a geometric sequence of weight $t$, let $U_n=tU_{n-1}+u_n$ be the convolution. Log-concavity of $u$ implies $u_nU_n\ge u_{n+1}U_{n-1}$ by summing $u_nu_{n-i}\ge u_{n+1}u_{n-i-1}$. Substitution in the recurrence proves log-concavity of $U$.
+
+Thus $Q(l)=Z_{N-l}/Z_N$ has decreasing successive ratios and $Q(i+j)\le Q(i)Q(j)$. By \eqref{eq:return-identity} and independent return increments, the site tails $p_k=\Prob(n_x\ge k)=\E Q(S_k)$ satisfy $p_{i+j}\le p_ip_j$. Since $p_1=1-v_L$,
+\[
+ \frac NV=\sum_{k\ge1}p_k\le\frac{1-v_L}{v_L},\qquad
+ v_L\le(1+N/V)^{-1},\quad V=L.
+\]
+The mean equality uses translation invariance, and so does the finite lower bound $v_L\ge(1-1/V)^N$, which holds on these periodized rings: in each mode number vector project all creation vectors onto the complement of site $x$. Each plane wave retains squared norm $1-1/V$, and successive creation operators satisfy $\|(a^\dagger(b))^l\psi\|^2\ge l!\|b\|^{2l}\|\psi\|^2$.
+
+We need the diffuse thermal mass on arbitrary rings. For fixed $\delta>0$, the occupation outside $|k|<\delta$, divided by $V$, converges in probability to
+$n_\delta=\int_{|k|\ge\delta}f(\beta E(k))\dd k/(2\pi)$, and its maximum fraction tends to zero. Here are the large-deviation details. Tilt the independent grand-canonical modes by $z_V=e^{-1/V}$ and condition their total to equal $N$. The shell probability is $\exp[-o(V)]$. Indeed the quadratic neighbour lower bound controls the logarithmic singularity uniformly in both grids and integrals, so $V^{-1}\log\mathcal Z(z_V)\to p(1)=\int-\log(1-e^{-\beta E})$. Conversely, for fixed $z<1$, the independent excited total concentrates at density $n(z)<\rho$ with bounded geometric moments. Restrict to that typical total and fill the zero mode; undoing the tilt gives $\liminf V^{-1}\log Z_N\ge p(z)$ (the extra nonnegative term $-n(z)\log z$ can be discarded). Send $z\uparrow1$. The coefficient upper bound gives the reverse inequality, proving the shell estimate. Outside the fixed arc the parameters are uniformly bounded below one; exponential Markov bounds give probability $e^{-cV}$ for a fixed density deviation, or for a mode exceeding $\eps V$. Dividing by the shell preserves convergence. Finally $n_\delta\uparrow n$.
+
+Sort all mode fractions decreasingly. On a further subsequence they converge in distribution in the compact product space to $(a_i)_{i\ge1}$, with $\sum_i a_i\le\rho$. The preceding thermal bound gives diffuse remainder $d=\rho-\sum_i a_i\ge n$ almost surely. Conditional on these fractions, take independent uniform phases $\zeta_i$ and a circular Gaussian $Y_d$ of variance $d$. The limiting site law is mixed Poisson with intensity
+\begin{equation}
+ \left|Y_d+\sum_i\sqrt{a_i}\zeta_i\right|^2.\label{eq:phase-law}
+\end{equation}
+For a direct verification, the one-site Weyl characteristic in a mode number vector is $e^{-t/2}\prod_jL_{N_j}(t/V)$, $t\ge0$. Replacing each Laguerre factor by $J_0(2\sqrt{tN_j/V})$ costs $O_{\rho,t}(N_j/V^2)$, using
+$0\le N_j^l-(N_j)_l\le \binom{l}{2}N_j^{l-1}$. Summing gives $O_{\rho,t}(1/V)$; other factors are bounded by $e^{t/(2V)}$ by Weyl unitarity and Bessel factors by one. After the largest $k$ fractions, the maximum is at most $\rho/(k+1)$. The remaining product differs from its Gaussian limit by $O_{\rho,t}(1/k)$, since $J_0(2\sqrt{ta})=1-ta+O_t(a^2)$. Pass to the distributional limit, then $k\to\infty$. This proves \eqref{eq:phase-law}; tightness follows from the site mean. The phase series converges in mean square.
+
+Separate a Gaussian of variance $n$ and call the remaining amplitude $X$. Conditional on the fractions, $\E|X|^2=C$ and $\Var(|X|^2)=C^2-\sum_i a_i^2$. Integrating the variance-$n$ Gaussian gives vacancy $(1+n)^{-1}\E e^{-|X|^2/(1+n)}$. Jensen yields the lower endpoint. Strict convexity gives equality exactly when $|X|^2=C$ almost surely; then $\sum_i a_i^2=C^2$ with $\sum_i a_i\le C$, forcing one fraction $C$, the rest zero and $d=n$.
+
+That unique macroscopic fraction must be the zero mode. Otherwise on an event of positive limiting probability an excited mode exceeds $7CV/8$ and every other mode is below $CV/8$. Move $\lfloor CV/3\rfloor$ particles from it to the zero mode. The weight cannot decrease; the map is injective, because the image's unique macroscopic excited mode identifies the source. Its image has two macroscopic fractions, an event of vanishing probability. This contradiction proves the lower characterization and its converse through \eqref{eq:phase-law}.
+
+If the finite upper bound is approached, then
+$\sum_{k\ge1}[(1-v_L)^k-p_k]=(1-v_L)/v_L-N/V\to0$. The site law tends to the geometric law of mean $\rho$ with uniformly geometric tails. In a number vector its second factorial moment is $[2N^2-N-\sum_jN_j^2]/V^2$. Hence $\E\sum_jN_j^2/V^2\to0$, implying $\max_jN_j/V\to0$ in probability. Conversely vanishing maximum makes every $a_i=0$ in \eqref{eq:phase-law}, giving that same geometric law. This proves the bounds and equivalences.
+\end{proof}
+
+\input{ring-construction}
+
+\begin{mainthm}[Slab onsets for one fixed gas]\label{thm:slabs}
+Fix rational nearest-neighbour hopping $J>0$ on $\Z^3$ and rational density $\rho>0$. In periodic boxes $(L,L,H)$, assume $L\ge H\to\infty$ and $\log L/H\to\ell\in[0,\infty)$. At $N=\lfloor\rho L^2H\rfloor$, put
+\[
+ n_* =\min\left(\rho,\nc(\beta)+\frac{\ell}{2\pi\beta J}\right).
+\]
+The zero-mode density tends in probability and mean to $\rho-n_*$, and the canonical vacancy tends to $(1+n_*)^{-1}e^{-(\rho-n_*)/(1+n_*)}$. Among computable nested exhaustions of this form, the finite inverse temperatures of macroscopic zero-mode onset are exactly the limit-computable reals $a'\ge a_0$, where $\nc(a_0)=\rho$ is the computable cubic onset of this fixed gas.
+\end{mainthm}
+
+\begin{proof}
+The band is $E(k)=2J\sum_{i=1}^3(1-\cos k_i)$. In the plane $k_3=0$,
+$f(\beta E(k',0))=(\beta J|k'|^2)^{-1}+O_{\beta,J}(1)$ uniformly off the origin. Comparing unit squares about nonzero integer points with radial integration gives
+$\sum_{0<|j|_\infty\le L/2}|j|^{-2}=2\pi\log L+O(1)$: the local errors are $O(|j|^{-3})$, summable in dimension two, and changing circular to square cutoffs costs a bounded amount. The plane contributes, per volume,
+\[
+ \frac{\log L}{2\pi\beta JH}+O(1/H).
+\]
+For $k_3\ne0$ the grid sum tends to the ordinary three-dimensional $\nc(\beta)$. To check uniform integrability, points with three active coordinates are bounded by the adjacent inward rectangular cell integral of $C|k|^{-2}$, giving $O(\delta)$ near zero. The two-active-coordinate planes containing the short axis cost $O((1+\log H)/L)=o(1)$ by summing first along the longer coordinate. Its isolated line costs $O(H/L^2)=o(1)$. These cover all points outside the zero plane. The largest nonzero mean is $O(L^2)=o(L^2H)$. Thus the excited mean density tends to $d_\ell=\nc(\beta)+\ell/(2\pi\beta J)$ and its normalized variance vanishes.
+
+For $\rho>d_\ell$, conditioning has probability tending to one, proving the ground fraction. At every density, the excited maximum remains submacroscopic after conditioning on the decreasing event that their total is at most $N$: the product law associates an increasing event negatively with that decreasing event. Its unconditional probability tends to zero by the second-moment bound. For $\rho\le d_\ell$, the zero occupation increases stochastically with total particle number. Indeed $\Prob_N(N_0\ge k)=Z_{N-k}/Z_N$ increases with $N$ by log-concavity of $Z$. Compare with density $d_\ell+\eps$, whose zero fraction tends to $\eps$, and let $\eps\downarrow0$. The factorial-moment calculation for \eqref{eq:pgf} now gives the stated vacancy on both sides, with $n_*$ as its diffuse density.
+
+The onset $a_\ell$ is the unique root of $\nc(a_\ell)+\ell/(2\pi a_\ell J)=\rho$; it is at least $a_0$. A computable exhaustion makes $\ell$ limit-computable, and strict root bracketing computes $a_\ell$ from it. Conversely, for a finite limit-computable target $a'\ge a_0$, set
+\[
+ \ell=2\pi J a'[\rho-\nc(a')].
+\]
+This is nonnegative and limit-computable, since $\nc$ is a computable continuous function in three dimensions. Choose computable rational $e_s\to\ell$, clip it at zero, choose $H_s\ge L_{s-1}$ increasing fast enough that $\log H_s/H_s\to0$, and let $L_s=H_s2^{m_s}$ with a nonnegative integer $m_s$ within two of $H_se_s/\log2$. Fixed absolute-precision approximation finds such an integer without deciding equality. Then the boxes are nested and $\log L_s/H_s\to\ell$. They realize exactly $a'$.
+
+The distinction between ordinary saturation and a second zero-mode onset in exponentially anisotropic boxes has classical precedents, including Beau--Zagrebnov \cite{beau}. The coefficient and canonical law here use the periodic lattice normalization just computed.
+\end{proof}

@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "checks": [
+    {
+      "certificate": "upper_refine_d88_b11544_7225_g17_20_h91_100_certificate.json",
+      "certificate_sha256": "8cd9600279928805023b17659e96dc109b3e89fd7576e3c8ec795a169b07e0d2",
+      "beta": "11544/7225",
+      "scalar_acceptance_rederived": true,
+      "tile_weights_certified_by_exact_logs": true
+    }
+  ],
+  "program_sha256": "543366b309297c56c78b3113bfe949f2b56b87e83dc3e6b3a31f098f53c0b632",
+  "scope": "Independent exact scalar/bootstrap/tile-weight/log check. Matrix Collatz enclosures are supplied by each outward engine and checked separately by source/trial provenance; no claim to rerun those matrix actions here."
+}

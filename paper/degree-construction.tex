@@ -1,0 +1,63 @@
+\begin{proof}
+We give the rational moment construction directly. Choose rational $z\in(1/2,1)$ with $2B(1-z)<T/2$, and a rational interval $I\subset(0,1/2)$. Start with density $f=B$ on $(z,1)$ and a positive rational constant $P_0$ on $I$, zero elsewhere, chosen so $2\int f=T$. Define
+\begin{equation}
+ J_r=\int_0^1u^{r-1}(1-u)f(u)\dd u.
+ \label{eq:moment-kernel}
+\end{equation}
+At every finite stage $f$ is piecewise rational polynomial, equals $B$ on a known interval adjacent to $1$, and stays between $P_0/2$ and $3P_0/2$ on $I$. Its other alterations are disjoint intervals in $(z,1)$ on which $f=B(1-\eta)$, $0<\eta\le1/2$. We call this finite object a center.
+
+Each center has a uniformly computable critical point by Theorem~\ref{thm:inverse}, hence ultimately by Lemma~\ref{lem:homogeneous}. Indeed if $f=B$ on $(y,1)$, then
+\[
+ r^2J_r\ge B\frac r{r+1}-Br y^r,
+\]
+which supplies lower certificates approaching $B$. The remaining bounded density below $y<1$ also gives an explicit two-sided convergence rate. The ordinary row tail has the uniform bound
+\begin{equation}
+ 2\sum_{r>R}J_r=2\int_0^1u^Rf(u)\dd u
+ \le\frac{2B}{R+1}+3P_0|I|(\sup I)^R.
+ \label{eq:moment-tail}
+\end{equation}
+All centers dominate the fixed kernel with density $(B/2)\one_{(z,1)}$. It dominates some computable positive multiple of $r^{-2}$, by its explicit asymptote and the minimum over the remaining finite initial segment. Thus the centers' critical points have one computable finite upper bound, using \eqref{eq:pure-bracket}.
+
+At stage $s$ a cut of depth $\eta$ on a rational interval $D\subset(z,1)$ will preserve the row and the first $s$ moments by a compensator on $I$. Use the rational polynomial basis
+$b_0=1$, $b_j=(1-u)u^{j-1}$ for $1\le j\le s$. It spans all polynomials of degree at most $s$, by the nonzero successive leading coefficients. Solve for $P=\sum_{i=0}^sc_i b_i$ in
+\begin{equation}
+ \int_I b_jP\dd u=B\eta\int_D b_j\dd u,
+       \qquad0\le j\le s.\label{eq:compensator}
+\end{equation}
+The rational Gram matrix is positive definite: a nonzero polynomial has strictly positive square integral on $I$. Its inverse is computable and bounds $\|P\|_\infty\le C_sB|D|$ for a computable rational $C_s$. The map from the cut indicator to $P$ is linear. Since the bilateral kernel norm change is at most $2\int|\delta f|$, both it and the compensator's sup norm can be made arbitrarily small by moving the eligible window close to $1$. This also applies to a temporary interval ending at $1$ and its later restoration.
+
+Here is the marker action. At a center $C$ and allotted rational depth $\eta$, the jump equality and right continuity give rationals
+\[
+ a_C<l<t<h<v
+\]
+and a finite plus box with $2v(1-\eta)B[M^+_\Lambda(C,v)]^2<1$. They are found by strict search: as $v\downarrow a_C$, the corresponding infinite expression tends to $1-\eta$, and plus boxes decrease to that mean. Store these parameters and rational $0<\xi<1/2$ with $a_C/(1-\xi)<l$. Compute a row-norm radius $d>0$ preserving the strict plus-box test. Such radii are effective: in an $n$-spin plus box a row perturbation $\delta$ changes configuration exponents by at most $vn\delta$, so likelihood ratios are bounded by $e^{2vn\delta}$. Finite-set disorder tests have the same effective continuity, with their outgoing sums bounded using $\tanh$'s Lipschitz constant.
+
+If this marker's index enters $H$, choose an untouched interval $(x,1)$ small enough for all current budgets, temporarily put $f=B(1-\eta)$ there, and apply \eqref{eq:compensator}. The coefficient is now $(1-\eta)B$. The protected finite plus mean and the necessary ACCN inequality exclude order at $v$, so $h<v$ has a strict finite-set witness by Proposition~\ref{prop:dct}. Find it by enumeration. Restore $f=B$ on $(y,1)$ for rational $y>x$ sufficiently close to $1$, using the compensator for $(x,y)$ instead. Linearity makes the restoration norm arbitrarily small, so the witness at $h$ persists. Commit only the cut $(x,y)$ and record a radius preserving this new witness under all future changes. The marker's action therefore forces the final critical point above $h>t$.
+
+We specify the simultaneous budgets. Every strict witness ever committed remains in a permanent list with an effective radius $d_i>0$. At stage $s$, require both the temporary and committed change from the entry center to have row norm below
+\[
+ 2^{-s-6}\min(1,d_1,\ldots,d_j),
+\]
+where the list includes the plus tests of all currently retained markers, including any initialized that stage. Require its reservoir compensator to have sup norm below $P_0 2^{-s-6}$ and, for each retained marker $i$, below $\xi_iP_0 2^{-s-6}$. These finitely many strict requirements are possible by \eqref{eq:compensator}. Within the action, choose the restoration endpoint so its newly found witness survives, then add its radius to the permanent list. The geometric sums of later budgets are smaller than each stored radius. Consequently all permanent witnesses and all retained marker tests survive even during a later temporary change. The unconditional reservoir budgets keep its density within the asserted bounds. Erasing a marker removes only its future no-action budget, never a permanent disorder witness or a committed cut.
+
+At global stage $s$, inspect the first $s$ steps of an enumeration of $H$. Initialize missing markers in increasing order through index $s$. Give a newly initialized index $e$ a depth $\eta_e\le2^{-e-2}$ and below every retained smaller index's $\xi_i$. Act on the least entered index with an unacted current marker, if any; mark it acted and erase larger markers. There is at most one action per stage. After each stage move the future eligible window beyond every committed cut and into $(1-2^{-s},1)$. Each finite search terminates as just proved. Induction on the index shows finite injury: once all smaller markers are stable, an entered index acts once and a nonmember retains its unacted marker.
+
+On the final untouched or altered tail, $f(u)\to B$ as $u\uparrow1$. For any fixed $e$, only finitely many cuts belong to indices at most $e$, while the depths of all others are at most $2^{-e-2}$. The density is bounded and nonnegative. Equation~\eqref{eq:moment-kernel} gives
+\[
+ (-1)^k\Delta^kJ_r=\int_0^1u^{r-1}(1-u)^{k+1}f(u)\dd u.
+\]
+Compare on a neighborhood of $1$ with the constant density $B$, and use exponential decay on its complement. The beta integral
+$\int_0^1u^{r-1}(1-u)^{k+1}\dd u=(k+1)!/[r(r+1)\cdots(r+k+1)]$
+proves every stated asymptote. Positive density adjacent to $1$ makes every difference strict. At each action of stage $s$, \eqref{eq:compensator} preserves $J_r$ for $r\le s$. To compute the exact rational $J_r$, simulate through stage $r$ and integrate its finite rational polynomial density. No later action changes it. The preserved row is $T$, and \eqref{eq:moment-tail} supplies the computable ordinary tail without stabilization information.
+
+We verify the two oracle reductions. For a final unacted marker $e$, every later action has depth at most $\xi_e$ on an interval untouched at initialization. On the reservoir the total possible decrease is less than $\xi_eP_0/8$, whereas its initial density was at least $P_0/2$. Thus the final density, and hence the kernel, dominates $(1-\xi_e)C_e$ pointwise. Its critical point is below $l_e<t_e$. If the final marker acts, its permanently protected witness gives $\bc>h_e>t_e$.
+
+Given $\bc$ as a real oracle, decide membership in increasing index order. Once membership below $e$ is known, simulate until all those members have acted on their current markers and all smaller markers and marker $e$ are present. There can be no further smaller injury. If $e$ has already entered, answer yes. Otherwise compare $\bc$ with $t_e$: if it never enters the no-action bound gives $\bc<t_e$; if it enters later the action gives $\bc>t_e$. The comparison always terminates, proving $H\le_T\bc$.
+
+Conversely an $H$ oracle finds a stage $s\ge n+3$ stable through index $n$. All future cuts have depth at most $\eps_n=2^{-n-2}$, and the unconditional compensator budgets give relative reservoir change less than $2^{-s}$. For its finite center $C$,
+\[
+ (1-\eps_n)C_r\le J_r\le(1+2^{-s})C_r,
+ \qquad \frac{a_C}{1+2^{-s}}\le\bc\le\frac{a_C}{1-\eps_n}.
+\]
+The uniform upper bound on $a_C$ makes these effective Cauchy brackets, so $\bc\le_TH$. The same pointwise bounds, together with the center's explicit rate to $B$, give an $H$-computable modulus for $r^2J_r\to B$. Either such a modulus or a certificate enumeration approaching $B$ computes $\bc$ by Theorem~\ref{thm:inverse}, hence computes $H$. A modulus supplies lower certificates since $B$ is rational. This proves both least-degree assertions.
+\end{proof}

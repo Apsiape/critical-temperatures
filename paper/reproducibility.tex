@@ -1,0 +1,29 @@
+\section{Reproducibility}\label{sec:reproduce}
+
+The finite verifications use only the standard library of Python~3, version 3.2 or later. From the source directory run
+\begin{verbatim}
+python3 programs/verify.py
+\end{verbatim}
+It finishes in well under a second.
+
+The program uses rational arithmetic throughout. For the endpoint, take $z=94113/100000$. A positive partial series for $\arctanh z$ and the integral-test upper bound $\zeta(2)\le\sum_{r=1}^{10000}r^{-2}+1/10000$ prove $z\arctanh z>\zeta(2)$. Thus $z_*<z$ and $(2z^2)^{-1}>0.5645$. For the coarse chain it checks every numerical choice in the proof of \eqref{eq:pure-bracket}. In particular, with $s=512/25>20$,
+\[
+ \frac{4\,128^s511^{1-s}}{s-1}
+ <\frac{4\cdot511}{s-1}\left(\frac{128}{511}\right)^{20}<\frac1{1000}.
+\]
+A positive partial series for $e^{32}$ proves the strict seed bound; rational inequalities check the density loss and the induction. The contour bound in the periodic upper certificate is also checked by its geometric majorant.
+
+For the two-site heat matrix, one computation extracts the local generating polynomial from its determinant. An independent recurrence computes first-return probabilities and averages over the exact zero-mode occupation law. They agree on every site probability for $N=1,\ldots,8$, including vacancy $9/28$ at $N=2$. The grand-canonical density-one vacancy is $1/2$.
+
+Expected output ends with
+\begin{verbatim}
+PASS: all finite arithmetic verifications
+\end{verbatim}
+These calculations verify the finite displayed constants and identities. The infinite-volume classifications, including the constructions in Theorems~\ref{thm:degrees} and~\ref{thm:rings}, are proved by the arguments in the text. The analytic inverse-square bracket \eqref{eq:pure-bracket} uses the rational endpoint estimate and the explicit coarse chain. The certified bracket of Corollary~\ref{cor:pure-bracket} uses the separate programs of Appendix~\ref{app:bracket}; Section~\ref{sec:br-reproduce} gives their commands, requirements and running times.
+
+The source builds with three pdfLaTeX passes, without a bibliography processor or shell escape:
+\begin{verbatim}
+pdflatex -no-shell-escape -interaction=nonstopmode \
+  -halt-on-error main.tex
+\end{verbatim}
+Repeat that command three times. MiKTeX users may add \texttt{-disable-installer}. All figures are generated within the source.

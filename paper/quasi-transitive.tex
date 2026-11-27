@@ -1,0 +1,65 @@
+\section{Proof of Proposition~\ref{prop:qt}}\label{app:qt}
+
+The proof follows Duminil-Copin--Raoufi--Tassion's proof for transitive graphs \cite[Section~3]{drt}. Two of their results hold on arbitrary finite sets and are used as stated.
+\begin{enumerate}
+\item \emph{OSSS inequality for monotonic measures} \cite[Theorem~1.1]{drt}. Let $\mu$ be a monotonic measure on $\{0,1\}^E$, $E$ finite, let $f:\{0,1\}^E\to[0,1]$ be increasing, and let $T$ be a decision tree. Then $\Var_\mu(f)\le\sum_{e\in E}\delta_e(f,T)\Cov_\mu(f,\omega_e)$, where the revealment $\delta_e(f,T)$ is the probability that $T$ queries $e$ no later than the first time at which the queried values determine $f$. Finite FK measures of cluster weight $2$ with parameters in $(0,1)$, free or wired, are monotonic.
+\item \emph{Analytic lemma} \cite[Lemma~3.1]{drt}. Let $f_n:[0,\beta_0]\to[0,M]$ be nondecreasing differentiable functions converging pointwise to $f$, with $f_0>0$ and $f'_n\ge nf_n/\sum_{k<n}f_k$ for $n\ge1$. Then there is $\beta_1\in[0,\beta_0]$ such that, for each $\beta<\beta_1$, $f_n(\beta)\le e^{-c_\beta n}$ for some $c_\beta>0$ and all large $n$, and $f(\beta)\ge\beta-\beta_1$ for $\beta>\beta_1$.
+\end{enumerate}
+We also use the FK facts of Section~\ref{sec:setting}: comparison of boundary conditions, monotonicity in the parameters, and conditional opening probabilities between $p_e/(2-p_e)$ and $p_e$. Distances are those of $G$, connections use open edges, and the event that $u$ is joined to $S_l(u)$ depends only on edges with both endpoints in $\Lambda_l(u)$, by stopping a path at its first visit to $S_l(u)$. Since the vertex orbits are finitely many and $G$ is locally finite, $W=\max_x\sum_{e\ni x}J_e$ is finite.
+
+\begin{lemma}[Exploration]\label{lem:explore}
+Let $o\in V$ and $n\ge1$. Let $\mu$ be a monotonic measure on the edges of a finite subgraph of $G$ containing every edge with both endpoints in $\Lambda_n(o)$, and let $f$ be the indicator that $o$ is joined to $S_n(o)$ by an open path with all edges in $\Lambda_n(o)$. If $\mu$ satisfies the FKG inequality, then
+\[
+ \sum_e\Cov_\mu(f,\omega_e)\ge\frac{n\,\mu(f)(1-\mu(f))}{4\Theta},\qquad
+ \Theta=\max_{u\in\Lambda_n(o)}\sum_{l=0}^{n-1}\mu(u\leftrightarrow S_l(u)),
+\]
+where the $l=0$ term equals $1$.
+\end{lemma}
+
+\begin{proof}
+For $0\le k\le n-1$ define a decision tree $T_k$. Fix an ordering of the edges with both endpoints in $\Lambda_n(o)$ and start with the set $\mathcal D=S_k(o)$. While some unqueried edge of $\Lambda_n(o)$ has at least one endpoint in $\mathcal D$, query the first such edge; if it is open, add both endpoints to $\mathcal D$. Then query the remaining edges in a fixed order. At the end of the first stage, $\mathcal D$ is the union of the open clusters of $\Lambda_n(o)$ that meet $S_k(o)$, and every edge of $\Lambda_n(o)$ with an endpoint in $\mathcal D$ has been queried, including the edges with both endpoints in $\mathcal D$. The decision trees printed in \cite[p.~90]{drt} and \cite[proof of Lemma~2.11]{dclectures} need this standard modification: their first stage queries only edges with exactly one endpoint in the discovered set. Along an edge the distance to $o$ changes by at most one, so every path from $o$ to $S_n(o)$ meets $S_k(o)$. Hence $f=0$ if $o\notin\mathcal D$, and otherwise $f$ is read from the known open subgraph on $\mathcal D$: the first stage determines $f$. Every vertex of $\mathcal D$ is joined to $S_k(o)$ by queried open edges, so an edge $uv$ queried before $f$ is determined has an endpoint joined to $S_k(o)$, and
+\[
+ \delta_{uv}(f,T_k)\le\mu(u\leftrightarrow S_k(o))+\mu(v\leftrightarrow S_k(o)).
+\]
+Let $d=d(o,u)\le n$. A path from $u$ to $S_k(o)$ reaches distance at least $|k-d|$ from $u$, so it joins $u$ to $S_{|k-d|}(u)$. As $k$ runs over $0,\ldots,n-1$, each value $l\ge1$ of $|k-d|$ occurs at most twice. If $d\le n-1$ all values lie in $\{0,\ldots,n-1\}$. If $d=n$ they are $1,\ldots,n$, and since $\mu(u\leftrightarrow S_l(u))$ is nonincreasing in $l$ their sum is at most the sum over $0,\ldots,n-1$. Thus $\sum_k\mu(u\leftrightarrow S_k(o))\le2\Theta$ and $\sum_k\delta_e(f,T_k)\le4\Theta$ for every edge $e$. The covariances are nonnegative by FKG. Summing the OSSS inequality over $k$ gives $n\mu(f)(1-\mu(f))\le4\Theta\sum_e\Cov_\mu(f,\omega_e)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:qt}]
+\emph{The critical point does not depend on the vertex.} If a path $\pi$ joins $x$ to $y$, FKG and the conditional opening probabilities give $\phi^\wired_\beta(x\leftrightarrow\infty)\ge\prod_{e\in\pi}[p_e/(2-p_e)]\,\phi^\wired_\beta(y\leftrightarrow\infty)$.
+
+\emph{Orbit sums.} Choose representatives $o_1,\ldots,o_s$ of the vertex orbits. For $n\ge1$ put
+\[
+ \theta_n^a(\beta)=\phi^\wired_{\Lambda_{2n}(o_a),\beta}[o_a\leftrightarrow S_n(o_a)],\qquad
+ \theta_0^a=1,\qquad H_n=\sum_{a=1}^s\theta_n^a,\qquad A_n=\sum_{k<n}H_k.
+\]
+Each $\theta_n^a$ is a ratio of finite sums, hence differentiable, and nondecreasing in $\beta$.
+
+\emph{Comparison across orbits.} Fix $\beta_0>0$ and $0<\beta\le\beta_0$, and apply Lemma~\ref{lem:explore} to $\mu=\phi^\wired_{\Lambda_{2n}(o_a),\beta}$ and $o=o_a$, so that $\mu(f)=\theta_n^a$. Let $u\in\Lambda_n(o_a)$. Since $l\mapsto\mu(u\leftrightarrow S_l(u))$ is nonincreasing, pairing $l$ with $\lfloor l/2\rfloor$ gives $\sum_{l<n}\mu(u\leftrightarrow S_l(u))\le2\sum_{l\le(n-1)/2}\mu(u\leftrightarrow S_l(u))$. For $l\le(n-1)/2$ the ball $\Lambda_{2l}(u)$ lies in $\Lambda_{2n-1}(o_a)$. The event $u\leftrightarrow S_l(u)$ is increasing and depends only on edges of $\Lambda_l(u)$, so comparison of boundary conditions bounds its $\mu$-probability by its probability under $\phi^\wired_{\Lambda_{2l}(u),\beta}$. A weight-preserving automorphism carrying $u$ to the representative $o_b$ of its orbit preserves distances, so this probability is $\theta_l^b\le H_l$. Hence $\Theta\le2A_n$, and Lemma~\ref{lem:explore} gives
+\[
+ \sum_e\Cov(f,\omega_e)\ge\frac{n\,\theta_n^a(1-\theta_n^a)}{8A_n}.
+\]
+
+\emph{Differential inequality.} The finite FK weight is proportional to $2^{k(\omega)}\prod_e(e^{2\beta J_e}-1)^{\omega_e}$, where $k$ counts clusters after the boundary identification. Differentiation gives
+\[
+ (\theta_n^a)'
+ =\sum_e\frac{2J_e}{1-e^{-2\beta J_e}}\Cov(f,\omega_e)
+ \ge\frac1{\beta_0}\sum_e\Cov(f,\omega_e),
+\]
+since $1-e^{-y}\le y$. For $n\ge1$, closing every edge at $o_a$ prevents $o_a$ from reaching $S_n(o_a)$; each such edge is closed with conditional probability at least $1-p_e=e^{-2\beta J_e}$, so $1-\theta_n^a\ge\kappa:=e^{-2\beta_0W}$. Combining and summing over $a$, with the same $A_n$ in every term,
+\[
+ H'_n\ge c\,\frac{nH_n}{A_n},\qquad c=\frac{\kappa}{8\beta_0},\qquad n\ge1,
+\]
+on $(0,\beta_0]$. It also holds at $\beta=0$, where $H_n=0$ and $H'_n\ge0$ for $n\ge1$.
+
+\emph{Limits.} Comparison of boundary conditions shows that $\theta_n^a$ is nonincreasing in $n$ and at least $\theta^a=\phi^\wired_\beta(o_a\leftrightarrow\infty)$. For fixed $k\le n$, $\theta_n^a\le\phi^\wired_{\Lambda_{2n}(o_a),\beta}[o_a\leftrightarrow S_k(o_a)]$, which tends to $\phi^\wired_\beta[o_a\leftrightarrow S_k(o_a)]$ as $n\to\infty$; this decreases to $\theta^a$ as $k\to\infty$. Hence $H_n\to H=\sum_a\theta^a$.
+
+\emph{Conclusion.} Let $\beta<\bc(G)$ and choose $\beta_0\in(\beta,\bc(G))$, or any $\beta_0>\beta$ if $\bc(G)=\infty$. Apply the analytic lemma to $f_n=H_n/c$ on $[0,\beta_0]$, with $f_0=s/c$ and $M=s/c$. Since $H=0$ on $[0,\beta_0]$, its second conclusion forces $\beta_1=\beta_0$. Thus $H_n(\beta)\le e^{-c'n}$ for some $c'>0$ and all large $n$, and $\theta_n^a(\beta)\le H_n(\beta)$ for each $a$. For $x$ in the orbit of $o_a$ and $N\ge2$ put $n=\lfloor N/2\rfloor$. Then $\Lambda_{2n}(x)\subset\Lambda_N(x)$, joining $x$ to $S_N(x)$ requires joining it to $S_n(x)$, and comparison of boundary conditions and the automorphism give
+\[
+ \phi^\wired_{\Lambda_N(x),\beta}[x\leftrightarrow S_N(x)]
+ \le\phi^\wired_{\Lambda_{2n}(x),\beta}[x\leftrightarrow S_n(x)]
+ =\theta_n^a(\beta).
+\]
+For the finitely many remaining radii the probability is at most $1-\kappa<1$, by the closed-edge bound. Decreasing the constant proves the proposition, uniformly in $x$.
+\end{proof}
+
+If $\beta_0>\bc(G)$, then $\beta_1=\bc(G)$: exponential decay below $\beta_1$ forces $\beta_1\le\bc(G)$, and $H=0$ below $\bc(G)$ forces $\beta_1\ge\bc(G)$. The analytic lemma then yields $\sum_a\phi^\wired_\beta(o_a\leftrightarrow\infty)\ge c(\beta-\bc(G))$ for $\beta\in(\bc(G),\beta_0]$, the quasi-transitive form of the mean-field lower bound in \cite[Theorem~1.2]{drt}. Theorem~J does not use it.

@@ -1,0 +1,1 @@
+{"success": true, "N": 497156, "m": 22373, "lambda_upper": 1.000034089043876, "lambda_denominator_lower": 1.0000276637506973, "seed_log_upper": -18.3824140579456, "required_log_lower": -18.37967076784768, "margin": 0.00274329009791924, "D": 121, "A0": 3268, "ratio": "7/5"}

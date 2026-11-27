@@ -1,0 +1,73 @@
+\section{Models and effective data}\label{sec:setting}
+
+\begin{definition}
+A real is computable if a program gives rational error-$2^{-n}$ approximations on input $n$. It is left-c.e. if it is the limit of a computable increasing rational sequence, and limit-computable if it is the limit of a computable rational sequence with no prescribed rate. A nonnegative kernel is computable in $\ell^1$ if its entries are uniformly computable and a computable function $R(n)$ bounds its omitted row sum by $2^{-n}$. A statement uniform in the kernel takes both these programs as input.
+\end{definition}
+
+On the Ising chain the energy is $-\sum_{\{x,y\}}J(|x-y|)\sigma_x\sigma_y$, each unordered pair counted once. The dimensionless field in the exponent is $h\sum_x\sigma_x$. We set
+\[
+ m(\beta)=\lim_{h\downarrow0}\lim_{\Lambda\uparrow\Z}
+ \av{\sigma_0}_{\Lambda,\beta,h}=\mu^+_\beta(\sigma_0),
+ \qquad \bc=\inf\{\beta>0:m(\beta)>0\}.
+\]
+Here $\av{\cdot}_{\Lambda,\beta,h}$ has free boundary conditions, $\mu^+_\beta$ is the zero-field plus-boundary state, and the second equality is Lemma~\ref{lem:field-limit} below. The row sum is $T=2\sum_{r\ge1}J(r)$. On $\Z^d$ the corresponding row is $\sum_zJ(z)$, with $J(z)=J(-z)$ and $J(0)=0$.
+
+\begin{proposition}[Refereed sharpness import]\label{prop:dct}
+For a nonnegative summable translation-invariant pair kernel on $\Z^d$,
+\begin{align}
+ \varphi^J_\beta(S)&=
+ \sum_{x\in S}\av{\sigma_0\sigma_x}_{S,\beta,0}^{\free}
+       \sum_{y\notin S}\tanh(\beta J(y-x)),\label{eq:phi}\\
+ \bc&=\sup\{\beta:\exists\,S\ni0\text{ finite},\ \varphi^J_\beta(S)<1\}.
+ \label{eq:dct}
+\end{align}
+The plus susceptibility is finite for $\beta<\bc$. For $\beta>\bc$,
+$m(\beta)\ge\sqrt{1-(\bc/\beta)^2}$.
+\end{proposition}
+
+This is Duminil-Copin--Tassion \cite[Theorem~2.1(1),(2), and the identity following (2.1) in Section~2.1]{dct}, with its 2018 correction \cite{dct-correction}. The underlying graph is the locally finite transitive lattice; couplings may join arbitrary pairs. Summability, implicit in their estimates, is supplied here. Their current weights $(\beta J_{xy})^n/n!$ on unordered pairs and the factor $\tanh(\beta J)$ fix our normalization despite the ambiguous ordered-pair notation in their displayed Hamiltonian. The finite-range restriction in their item~(3) is unnecessary for the statements imported above.
+
+We use GKS, FKG and GHS for pair ferromagnets with nonnegative fields \cite[(1.5)--(1.8)]{lebowitz74}. In particular spin-product covariances are nonnegative, and third field derivatives of the pressure are nonpositive. We also use the duplicate-spin inequality \cite[Section~2, (5)--(7c)]{lebowitz77}. If two finite systems have coefficients $K_A\ge|K'_A|$ and moments $u_A,v_A$, then
+\begin{equation}
+ u_{A\triangle B}-v_{A\triangle B}\ge |u_Av_B-v_Au_B|.
+ \label{eq:duplicate}
+\end{equation}
+It includes arbitrary signed smaller fields and hard pins by limits. One verification conditions two independent copies on $z_i=\sigma_i\sigma'_i$: the remaining coefficients are $K_A+K'_Az_A\ge0$, and one averages $1-z_Az_B\ge\pm(z_B-z_A)$ times a nonnegative spin moment.
+
+\begin{lemma}[Field limit and plus state]\label{lem:field-limit}
+Let $J\ge0$ be a summable translation-invariant pair kernel on $\Z^d$ and $\beta\ge0$. For $h\ge0$ let $\mu^{\free,h}$ and $\mu^{+,h}$ be the limits of the free and plus-boundary finite-volume states with dimensionless field $h$. Then $\mu^{\free,h}(\sigma_0)=\mu^{+,h}(\sigma_0)=p'(h)$ at every $h>0$ where the pressure $p$ is differentiable, which is all but countably many $h$, and
+\[
+ \lim_{h\downarrow0}\mu^{\free,h}(\sigma_0)
+ =\lim_{h\downarrow0}\mu^{+,h}(\sigma_0)=\mu^+_\beta(\sigma_0).
+\]
+\end{lemma}
+
+\begin{proof}
+A plus box keeps every exterior spin at $+1$; summability makes the induced exterior fields finite. By GKS and FKG with nonnegative fields, free-box means of $\sigma_x$ increase with the box and plus-box means decrease. Hence both limits exist, do not depend on the exhausting sequence, are translation invariant, and satisfy $\mu^{\free,h}(\sigma_0)\le\mu^{+,h}(\sigma_0)$.
+
+Let $\Lambda_n=\{0,\ldots,n-1\}^d$ and $p^{\free}_n(h)=|\Lambda_n|^{-1}\log Z^{\free}_{\Lambda_n}(h)$, and define $p^+_n$ in the same way. Removing the couplings between the $2^d$ translates of $\Lambda_n$ in $\Lambda_{2n}$ lowers $\log Z^\free$, since its coupling derivatives are nonnegative pair means. Thus $p^\free_{2^k}(h)$ is nondecreasing in $k$; it is at most $\log2+h+\beta\sum_zJ(z)$, so it has a limit $p(h)$. Moreover
+\[
+ |\log Z^+_{\Lambda_n}(h)-\log Z^\free_{\Lambda_n}(h)|
+ \le\beta\sum_{x\in\Lambda_n,\,y\notin\Lambda_n}J(y-x)
+ \le\beta|\Lambda_n|\sum_zJ(z)\min(1,d|z|_\infty/n),
+\]
+because at most $d|z|_\infty n^{d-1}$ sites $x\in\Lambda_n$ have $x+z\notin\Lambda_n$. Dominated convergence makes the right side $o(|\Lambda_n|)$, so $p^+_{2^k}\to p$ as well.
+
+All these functions are convex in $h$, and their derivatives are the spatial averages $M^\free_n(h)$ and $M^+_n(h)$ of the box means. At every $h$ where the convex limit $p$ is differentiable, both derivative sequences converge to $p'(h)$ along $n=2^k$. Each free-box mean is at most $\mu^{\free,h}(\sigma_0)$ and each plus-box mean is at least $\mu^{+,h}(\sigma_0)$, so
+\[
+ \mu^{+,h}(\sigma_0)\le p'(h)\le\mu^{\free,h}(\sigma_0)\le\mu^{+,h}(\sigma_0).
+\]
+This proves equality at every differentiability point; a convex function has at most countably many others. Both sides are nondecreasing in $h$, so their limits as $h\downarrow0$ coincide. Finally $\mu^{+,h}(\sigma_0)\ge\mu^{+,0}(\sigma_0)$ for $h\ge0$, while $\mu^{+,h}(\sigma_0)$ is at most the mean of any fixed plus box at field $h$, which is continuous in $h$. Letting $h\downarrow0$ and then taking the infimum over boxes gives $\lim_{h\downarrow0}\mu^{+,h}(\sigma_0)=\mu^{+,0}(\sigma_0)=\mu^+_\beta(\sigma_0)$.
+\end{proof}
+
+The same proof applies to periodic graphs with finitely many vertex types, using cell cubes: the averaged identity and the typewise inequalities $\mu^{\free,h}\le\mu^{+,h}$ give equality for each type.
+
+The FK representation used below has cluster weight $2$ and edge parameter $p_e=1-e^{-2\beta J_e}$. Expanding the pair Boltzmann factors and assigning independent fair signs to free clusters gives the free two-point function as a connection probability; wiring to a plus ghost gives the magnetization. The conditional opening probability is $p_e$ or $p_e/(2-p_e)$ according as the endpoints are already joined or separate. Coupled edge updates prove comparison in parameters and boundary partitions. Conditioning off a subgraph induces a partition of its boundary; free interiors are dominated by every such partition. These finite facts also give the monotone infinite-volume limits.
+
+For bosons there is one orbital at each lattice site. Fix rational $T,\rho>0$ and an inversion-symmetric, nonnegative, $\ell^1$-computable hopping $J$ on $\Z^d\setminus\{0\}$ with row $T$ and $J(\pm e_i)>0$. The one-particle Laplacian has band
+\begin{equation}
+ E(k)=\sum_xJ(x)(1-\cos(k\cdot x)),\qquad
+ \nc(\beta)=\int_{[-\pi,\pi]^d}\frac{1}{e^{\beta E(k)}-1}\frac{\dd k}{(2\pi)^d}.
+ \label{eq:bose-band}
+\end{equation}
+Its sole zero on the torus is $0$. A positive rational lower bound on the finitely many neighbour hoppings is found by search. It gives an effective quadratic lower bound for $E$. Saturation is the unique root $a$ of $\nc(a)=\rho$, or $a=\infty$ if this integral is always infinite. Finite rings and boxes use periodized hopping, hence sample this same band at their momenta. Whenever a canonical observable is stated, the particle number is $N=\lfloor\rho V\rfloor$, with $V$ the number of sites. A mode occupation is denoted $N_j$ and a site occupation $n_x$.

@@ -1,0 +1,23 @@
+{
+  "theorem": "Finite individual ratio peaks certify every distance; bracket appendix",
+  "program_sha256": "66815b10c530c7893264b61a13eda86f6c79ab7ab054901807aa4db57f1b3b64",
+  "checks": [
+    {
+      "certificate": "lower_two_R16_p20_q10_b631_1000_s20000_certificate.json",
+      "certificate_sha256": "2730b992c5495b497a5830b25c0c7d468de28c9222c352b04943b12b7e33de67",
+      "R": 16,
+      "tail_count": 2,
+      "individual_peaks": [
+        63,
+        17
+      ],
+      "last_checked": 63,
+      "maximum_at": 40,
+      "pointwise_gap_lower": "64267739752385863805633241410114712347887248268445/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+      "all_distances_certified": true,
+      "parameters_and_acceptance_rederived": true,
+      "success": true
+    }
+  ],
+  "success": true
+}

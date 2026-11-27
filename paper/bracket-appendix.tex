@@ -1,0 +1,446 @@
+\section{A certified bracket for the pure inverse-square chain}\label{app:bracket}
+
+This appendix proves the following bracket for $J_r=r^{-2}$, in the conventions of Section~\ref{sec:setting}: energy $-\sum_{\{x,y\}}J(|x-y|)\sigma_x\sigma_y$ with each unordered pair counted once, dimensionless field $h\sum_x\sigma_x$, and $\bc=\inf\{\beta>0:m(\beta)>0\}$.
+
+\begin{theorem}[Certified bracket; computer-assisted, verified by two independently written programs]\label{thm:bracket}
+For $J_r=r^{-2}$,
+\begin{equation}
+ \frac{631}{1000}<\bc<\frac{11544}{7225}=1.59778\ldots,
+ \qquad m\Big(\frac{11544}{7225}\Big)\ge\frac{17}{20}.
+ \label{eq:br-bracket}
+\end{equation}
+\end{theorem}
+
+The lower number certifies the absence of order, and the upper number certifies order. Both reduce to finitely many strict inequalities between explicit rationals. Two programs, written independently and using different arithmetic models, check each of them (Section~\ref{sec:br-arith}). Every other step is proved below. Throughout, $\beta_-=631/1000$ and $\beta_+=11544/7225$.
+
+\subsection{Imported results}\label{sec:br-imports}
+
+Two external theorems enter, stated as imports with exact locators. The remaining inputs are recalled or proved in the text.
+
+\begin{proposition}[Refereed jump import]\label{prop:br-jump}
+For FK percolation on $\Z$ with cluster weight $q\ge1$, edge probabilities $p_{ij}=1-\exp(-\beta'|i-j|^{-2})$ for $|i-j|\ge2$ and $p_{i,i+1}=1-e^{-\lambda}$, and percolation density $\theta(q,\beta',\lambda)$ of the wired infinite-volume measure: if $\theta>0$ then $\beta'\theta^2\ge1$.
+\end{proposition}
+
+This is Duminil-Copin--Garban--Tassion \cite[arXiv v2, Theorem~4(ii)]{dgt}, which they attribute to Aizenman--Chayes--Chayes--Newman \cite[Theorem~3.1, (1.6), Section~1.1.2(c)]{accn}. By the FK representation recalled in Section~\ref{sec:setting}, the Ising chain at $\beta$ is the case $q=2$, with edge parameter $1-e^{-2\beta J_e}$, so $\beta'=\lambda=2\beta$. The wired density is $m(\beta)$. Hence
+\begin{equation}
+ m(\beta)>0\ \Longrightarrow\ 2\beta\,m(\beta)^2\ge1,\label{eq:br-jump}
+\end{equation}
+which is the case $B=1$ of the import used in Theorem~\ref{thm:inverse}. The convention-free form is $\lim_r r^2p_{0r}\cdot\theta^2\ge1$; here $r^2p_{0r}\to2\beta$.
+
+\begin{proposition}[Refereed GHS import]\label{prop:br-ghs}
+For a finite Ising system with nonnegative pair couplings and nonnegative fields, $\Cov(\sigma_z,\sigma_i\sigma_j)\le\av{\sigma_i}\Cov(\sigma_z,\sigma_j)+\av{\sigma_j}\Cov(\sigma_z,\sigma_i)$. Also $\Cov(\sigma_z,\sigma_i)\ge0$ and $\av{\sigma_i}\ge0$. These are Lebowitz \cite[(1.5)--(1.8)]{lebowitz74}; the displayed inequality is the expanded third-cumulant inequality.
+\end{proposition}
+
+We also use the finite Edwards--Sokal and FK comparison facts recalled at the end of Section~\ref{sec:setting}, and two results proved in the text:
+\begin{itemize}
+ \item Lemma~\ref{lem:field-limit};
+ \item the positive-field ceiling proved at the end of the proof of Lemma~\ref{lem:homogeneous}: for the free measure on an interval $I$ and the average $X_I$ of its spins, $\limsup_{|I|\to\infty}\E X_I^2\le m(\beta)^2$.
+\end{itemize}
+
+\subsection{The lower bound: absence of order at \texorpdfstring{$\beta_-$}{beta-}}\label{sec:br-lower}
+
+For a translation-invariant kernel $G\ge0$, write $p_G(h)$ for its pressure at the fixed $\beta$ as a function of the field.
+
+\begin{lemma}[GHS comparison]\label{lem:br-ghs}
+Let $0\le G\le J$ be summable and translation invariant. Let $\tau\ge2\beta\sum_{r\ge1}(J_r-G_r)$ and $0<u<1$. If
+\[
+ [p_G(\tau u+s_0)-p_G(\tau u)]/s_0<u
+\]
+for some $s_0>0$, then $m(\beta)\le u$. If moreover $2\beta u^2<1$, then $m(\beta)=0$.
+\end{lemma}
+
+\begin{proof}
+This is the comparison in the proof of Theorem~\ref{thm:endpoint}; here are the details we need.
+
+\emph{Choice of $\eps$.} By convexity, for $0<\eps<s_0$ at which $p_G$ is differentiable at $\tau u+\eps$,
+\[
+ p_G'(\tau u+\eps)\le[p_G(\tau u+s_0)-p_G(\tau u+\eps)]/(s_0-\eps).
+\]
+The right side tends to the assumed secant as $\eps\downarrow0$. So for all small $\eps$ outside a countable set, $p_G'(\tau u+\eps)<u$ and $p_J$ is differentiable at $\eps$.
+
+\emph{Torus setup.} On the torus $\Z/L\Z$ use the periodized couplings $G^{(L)}(x)=\sum_{n\in\Z}G_{|x+nL|}$ and similarly $J^{(L)}$. The self-images at $x\equiv0$ are constants. Comparing with free boxes changes $\log Z$ by at most $\beta\sum_{x\in[0,L)}\sum_{z\notin[0,L)}J(|z-x|)=o(L)$, as in the proof of Lemma~\ref{lem:field-limit}. So the torus pressures converge to $p_G$ and $p_J$. By translation invariance the torus mean is the derivative of the torus pressure, hence converges at differentiability points.
+
+\emph{Interpolation.} Interpolate $G_s=G^{(L)}+s(J^{(L)}-G^{(L)})$ and $h_s=\eps+(1-s)\tau u$, and let $M_s$ be the common mean and $\chi_s=\sum_i\Cov(\sigma_z,\sigma_i)\ge0$. Then
+\[
+ M_s'=\sum_{\{i,j\}}\beta(J^{(L)}-G^{(L)})_{ij}\Cov(\sigma_z,\sigma_i\sigma_j)-\tau u\chi_s.
+\]
+Apply Proposition~\ref{prop:br-ghs}. Every row of $J^{(L)}-G^{(L)}$ off the diagonal sums to at most $2\sum_r(J_r-G_r)$. Hence
+\[
+ M_s'\le\tau(M_s-u)\chi_s,
+\]
+At $s=0$ the torus system is $G$ at field $\tau u+\eps$, so $M_0\to p_G'(\tau u+\eps)<u$, and $M_0<u$ for large $L$. With $\Phi(s)=\tau\int_0^s\chi_t\dd t$, the function $(M_s-u)e^{-\Phi(s)}$ is nonincreasing, so $M_1-u\le(M_0-u)e^{\Phi(1)}<0$. At $s=1$ the torus system is $J$ at field $\eps$, so Lemma~\ref{lem:field-limit} gives $\mu^{+,\eps}(\sigma_0)=p_J'(\eps)\le u$. Letting $\eps\downarrow0$ gives $m(\beta)\le u$. Finally, if $2\beta u^2<1$, then \eqref{eq:br-jump} excludes $m(\beta)>0$.
+\end{proof}
+
+\begin{lemma}[A two-exponential minorant]\label{lem:br-minorant}
+Let $x_{1,2}=3\mp\sqrt3$, $w_{1,2}=(1\pm1/\sqrt3)/2$ and $\kappa>0$. For every $r>0$,
+\begin{equation}
+ \sum_{i=1}^2\frac{w_i}{\kappa^2}e^{x_i}e^{-rx_i/\kappa}\le\frac1{r^2}.\label{eq:br-quadrature}
+\end{equation}
+Consequently, take $R\ge1$ and numbers $0<q_i\le e^{-x_i/\kappa}$ and $0<a_i\le w_ie^{x_i}q_i^{R+1}/\kappa^2$. Then the kernel
+\[
+ G_r=r^{-2}\ (r\le R),\qquad G_r=a_1q_1^{r-R-1}+a_2q_2^{r-R-1}\ (r>R)
+\]
+satisfies $0\le G\le J$ at every distance.
+\end{lemma}
+
+\begin{proof}
+\emph{The two-node rule.} The weights are positive and integrate the moments of orders $0$ to $3$ of $x e^{-x}\dd x$ on $[0,\infty)$, namely $1,2,6,24$. The mass is $w_1+w_2=1$ and the mean is $3-\sqrt3(w_1-w_2)=2$. The identity $x_i^2=6x_i-6$ gives the second and third moments.
+
+\emph{Interpolation error.} Let $f(x)=e^{(1-r/\kappa)x}$ and let $P$ be its cubic Hermite interpolant, matching $f$ and $f'$ at both nodes. For $x$ off the nodes, apply Rolle's theorem repeatedly to $f-P-c\,(x-x_1)^2(x-x_2)^2$. This gives
+\[
+ f(x)-P(x)=f''''(\xi)(x-x_1)^2(x-x_2)^2/24\ge0,
+\]
+because $f''''=(1-r/\kappa)^4f\ge0$.
+
+\emph{Conclusion.} Integrating against $xe^{-x}$ and using exactness on cubics gives
+\[
+ \sum_iw_if(x_i)\le\int_0^\infty xe^{-rx/\kappa}\dd x=\kappa^2/r^2,
+\]
+which is \eqref{eq:br-quadrature}. For $r>R$ the hypotheses give $a_iq_i^{r-R-1}\le w_ie^{x_i}q_i^r/\kappa^2\le w_ie^{x_i}e^{-rx_i/\kappa}/\kappa^2$. Summing over $i$ proves $G_r\le r^{-2}$.
+\end{proof}
+
+\paragraph{Transfer representation of the reference pressure.}
+Fix $G$ as in Lemma~\ref{lem:br-minorant} and put
+\[
+ b_i=\frac{\beta a_i}{1-q_i},\qquad B=b_1+b_2,\qquad A_i=\frac{4b_i}{1-q_i},\qquad H_R=\sum_{r\le R}r^{-2}.
+\]
+A state is a pair $(\eta,y)$. Here $\eta\in\{0,1\}^R$ records the last $R$ spins as $\sigma_r=2\eta_r-1$, with $r=1$ the newest. The pair $y=(y_1,y_2)\in[0,1]^2$ is defined by $y_i=(1+x_i)/2$, where $x_i=(1-q_i)\sum_{k\ge0}q_i^k\sigma_{R+1+k}$ is the weighted older history.
+
+\emph{One step.} Appending a spin $e=\pm1$ drops the oldest bit $d=\eta_R$ into the history and gives $y_i'=q_iy_i+(1-q_i)d$. The tail contributes $\beta e\sum_{r>R}G_r\sigma_r=\sum_ib_ie(2y_i-1)$ to the exponent. Conjugating by the bounded gauge $\prod_i\exp(2b_iy_i/(1-q_i))$ turns the factor $\exp(b_ie(2y_i-1))$ into $\exp(-b_ie-2b_id)\,e^{s_{i,e}y_i}$, with $s_{i,+}=4b_i$ and $s_{i,-}=0$; this is direct algebra. Subtract the field-independent constant $\beta H_R$ per step.
+
+\emph{The operator.} Define the positive operator
+\[
+ (T_hf)(\eta,y)=\sum_{e=\pm1}W_h(\eta,e)\,e^{s_{1,e}y_1+s_{2,e}y_2}\,f\big(\eta',\,q_1y_1+(1-q_1)d,\,q_2y_2+(1-q_2)d\big),
+\]
+\[
+ W_h(\eta,e)=\exp\Big(eh+\beta e\sum_{r\le R}r^{-2}\sigma_r-\beta H_R-eB-2Bd\Big),
+\]
+where $\eta'$ is $\eta$ shifted by one with the new bit $(1+e)/2$ in front.
+
+\emph{Relation to the pressure.} Start from the all-plus history. The interaction of $n$ new spins with a fixed history is at most $\beta\sum_rrG_r<\infty$, and the gauge ratio is bounded. Hence $(T_h^n1)^{1/n}\to\rho_T(h)$ with $\log\rho_T(h)=p_G(h)-\beta H_R$. The constant cancels in pressure differences.
+
+\begin{lemma}[Finite matrix]\label{lem:br-cone}
+Let $\mathcal K$ be the cone of power series $f(\eta,\cdot)$ with nonnegative coefficients satisfying $\partial_if\le A_if$ coefficientwise. Let $\Pi$ delete the monomials $y_1^jy_2^k$ with $j>P_1$ or $k>P_2$, and suppose $A_i<P_i+2$. Put
+\[
+ \delta=\sum_{i=1}^2\frac{A_i^{P_i+1}}{(P_i+1)!\,(1-A_i/(P_i+2))}<1,\qquad S_h=\Pi T_h.
+\]
+Then $\rho(S_h)\le\rho_T(h)\le\rho(S_h)/(1-\delta)$, where $\rho(S_h)$ is the Perron root of the finite nonnegative matrix $S_h$. In the basis $y_1^jy_2^k\,A_1^jA_2^k/(j!k!)$ the entries of $S_h$ are $W_h(\eta,e)C^{(1)}_{j'j}C^{(2)}_{k'k}$, with
+\begin{equation}
+ C_{ij}=\frac{i!}{j!}A^{j-i}\,[y^i]\,e^{sy}\big(qy+(1-q)d\big)^j\ge0.\label{eq:br-cmatrix}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{$T_h$ preserves $\mathcal K$.} The substitution $y_i\mapsto q_iy_i+c$ with $c\ge0$ maps the coefficientwise bound $A_i$ to $q_iA_i$. Multiplication by $e^{s_{i,e}y_i}$ adds at most $4b_i=A_i(1-q_i)$. Positive sums preserve the cone.
+
+\emph{Truncation error.} Deletion preserves $\mathcal K$. For $f\in\mathcal K$ the coefficients satisfy $a_{jk}\le a_{0k}A_1^j/j!$, so on $[0,1]^2$ the deleted $y_1$-tail is at most the $i=1$ term of $\delta$ times $\sum_ka_{0k}y_2^k\le f$. The second coordinate is symmetric. Hence
+\[
+ (1-\delta)T_hf\le S_hf\le T_hf\quad\text{for }f\in\mathcal K,
+\]
+and by induction $(1-\delta)^nT_h^n1\le S_h^n1\le T_h^n1$.
+
+\emph{Primitivity.} For $(d,e)=(1,+)$ the matrix \eqref{eq:br-cmatrix} is the product of the lower-triangular matrix of multiplication by $e^{sy}$, with entries $\binom ik(1-q)^{i-k}$, and the upper-triangular matrix of the substitution, with entries $q^i(A(1-q))^{j-i}/(j-i)!$. The leftmost column of the former and the top row of the latter are positive, so the product is strictly positive. All the matrices have positive diagonals. So $S_h^{2R+1}$ is strictly positive, $(S_h^n1)^{1/n}\to\rho(S_h)$ at every point of $[0,1]^2$, and the two bounds follow.
+\end{proof}
+
+\emph{The test.} For any positive vector $v$,
+\[
+ \min_x(S_hv)_x/v_x\le\rho(S_h)\le\max_x(S_hv)_x/v_x.
+\]
+If $L_0\le\rho(S_H)$ and $U_1\ge\rho(S_{H+s_0})$, then by Lemma~\ref{lem:br-cone},
+\begin{equation}
+ \frac{p_G(H+s_0)-p_G(H)}{s_0}\le\frac1{s_0}\log\frac{U_1}{(1-\delta)L_0}.
+ \label{eq:br-secant}
+\end{equation}
+
+\begin{proposition}[Lower certificate]\label{prop:br-lower}
+At $\beta=\beta_-$ the hypotheses of Lemma~\ref{lem:br-ghs} hold with $u=222541/250000$. Hence $m(\beta_-)=0$ and $\bc>\beta_-$.
+\end{proposition}
+
+\begin{proof}
+\emph{Data.} Take $R=16$, $\kappa=40$, $(P_1,P_2)=(20,10)$, $s_0=1/20000$ and
+\[
+\begin{aligned}
+ q_1&=1228097883651702591426350836421\cdot2^{-100},\\
+ q_2&=1126216737872706791997351418833\cdot2^{-100},\\
+ a_1&=1295415685649271739820531165\cdot2^{-100},\\
+ a_2&=1271993032925557280189949689\cdot2^{-99}.
+\end{aligned}
+\]
+
+\emph{Minorant.} Both programs verify the hypotheses of Lemma~\ref{lem:br-minorant} with outward enclosures of $\sqrt3$, $e^{x_i}$ and $e^{-x_i/\kappa}$. Implementation~A also checks $G_r\le r^{-2}$ exactly from $r=17$ to the largest individual peak $r=63$, beyond which every term is nonincreasing; Implementation~B checks it to $r=400$.
+
+\emph{Field.} Put $\bar\zeta=\sum_{r\le8192}\lceil2^{90}r^{-2}\rceil2^{-90}+1/8192\ge\zeta(2)$, by the integral test. Set $\bar M=\bar\zeta-H_{16}-\sum_ia_i/(1-q_i)$, $\tau=2\beta\bar M$ and $H=\tau u$. Then $\tau\ge2\beta\sum_r(J_r-G_r)$.
+
+\emph{Truncation.} The exact truncation constant satisfies $\delta<1.85\cdot10^{-11}$.
+
+\emph{Collatz bounds.} With trial vectors that carry no proof burden, the outward Collatz bounds give
+\[
+\begin{aligned}
+ L_0&=4810294620658127\cdot2^{-52}=1.0680999686170\ldots,\\
+ U_1&=2405254308990383\cdot2^{-51}=1.0681474855679\ldots.
+\end{aligned}
+\]
+
+\emph{Comparison.} The exact comparison
+\[
+ \frac{U_1}{(1-\delta)L_0}=1.00004448738137\ldots<\sum_{k=0}^{24}\frac{(us_0)^k}{k!}=1.00004450919050\ldots
+\]
+holds, and the right side is at most $e^{us_0}$. So the secant \eqref{eq:br-secant} is below $u$; it is $0.88973\ldots$. The margin is $2.18\cdot10^{-8}$. Moreover
+\[
+ 1-2\beta u^2=42594289/31250000000000>0.
+\]
+
+\emph{Strictness.} All these inequalities are strict and continuous in $\beta$ at fixed $a_i,q_i$ and trial vectors. They therefore persist at some $\beta>\beta_-$, and Lemma~\ref{lem:br-ghs} gives $\bc>\beta_-$.
+\end{proof}
+
+\subsection{The upper bound: order at \texorpdfstring{$\beta_+$}{beta+}}\label{sec:br-upper}
+
+We work in the FK representation with cluster weight $2$ and $p_{xy}=1-e^{-2\beta|x-y|^{-2}}$. A block of $2K$ consecutive sites is \emph{good at density $\gamma'$} if its internal FK graph has a cluster with at least $2K\gamma'$ sites. Let $p(K,\gamma')$ be the probability that a block is not good, under its free measure. Free interiors are dominated by every induced boundary partition (Section~\ref{sec:setting}), so the same bound holds conditionally on anything outside the block.
+
+\begin{lemma}[Overlap recursion]\label{lem:br-recursion}
+Let $3/4<\gamma\le\gamma'\le\gamma_0<1$ and $s=2\beta\gamma^2>1$. Let $K\ge K_{\min}=4096$, and let $D\ge n_{\min}=100$, $C\ge2$ and $R_*$ be integers with
+\[
+ R_*\ge\max\big(2\gamma_0,\ \gamma_0(D+1)/2\big).
+\]
+Put
+\begin{equation}
+ F=\frac{2[\gamma(6-4\gamma)+5/K_{\min}]}{\gamma(1-4/n_{\min})-1/(K_{\min}n_{\min})},\qquad
+ \eps>\frac{4F^s(D-1)^{1-s}}{s-1}.\label{eq:br-eps}
+\end{equation}
+Then
+\begin{equation}
+ p(CK,\gamma'-R_*/C)\le\eps\,p(K,\gamma')+2C^2p(K,\gamma')^2.\label{eq:br-recursion}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The parent is $[-CK,CK)\cap\Z$. Its children are $B_i=[K(i-1),K(i+1))$ for $|i|\le C-1$, so neighbouring children overlap in $K$ sites. Write $p=p(K,\gamma')$. The parent is good at density $\gamma'-R_*/C$ as soon as it has a cluster of at least $2CK\gamma'-2KR_*$ sites.
+
+\emph{Joining.} The large cluster of a good child misses at most $2K(1-\gamma')$ of its sites. So it meets the $K$-site overlap with a neighbour in at least $K-2K(1-\gamma')$ sites. Two such sets in the overlap intersect because $2[K-2K(1-\gamma')]>K$, that is, $\gamma'>3/4$. Hence along any run of consecutive good children, the large clusters lie in one cluster of the parent. Its size is at least $2K\gamma'$ times the number of pairwise disjoint children in the run.
+
+\emph{Cases.} If all children are good, the $C$ disjoint children $-C+1,-C+3,\ldots,C-1$ give a cluster of at least $2CK\gamma'$ sites. If two disjoint children ($|i-j|\ge2$) are bad, condition on all edges except the internal edges of one of them. The conditional law of those edges dominates the free law, and badness is decreasing, so the probability is at most $p^2$. There are fewer than $2C^2$ such pairs.
+
+Otherwise there are bad children, and they all lie in some $\{i,i+1\}$. Then the event $E_i$ holds: $B_i$ is bad and every $B_j$ with $|j-i|\ge2$ is good. Its probability is at most $p$. By reflection take $i\ge0$ and put $n=C-i$. The left run $\{-C+1,\ldots,i-2\}$ has $n_L=C+i-2\ge n-2$ children and the right run $\{i+2,\ldots,C-1\}$ has $n_R=n-2$. Let $U_L,U_R$ be the unions of their large clusters. They are determined by edges of length less than $2K$. Every edge joining $U_L\subset[-CK,K(i-1))$ to $U_R\subset[K(i+1),CK)$ is longer than $2K$ and is internal to no child.
+
+\emph{Short distance to the end, $n\le D-1$.} The alternate children $-C+1,-C+3,\ldots$ of the left run number $\lceil n_L/2\rceil\ge n_L/2$. They give
+\[
+ |U_L|\ge K\gamma'n_L=2CK\gamma'-K\gamma'(n+2)\ge2CK\gamma'-2KR_*,
+\]
+because $R_*\ge\gamma_0(D+1)/2\ge\gamma'(n+2)/2$. So the parent is good, and $E_i$ contributes nothing.
+
+\emph{Long distance, $n\ge D$.} If some edge joining $U_L$ to $U_R$ is open, the joined cluster has at least $K\gamma'(n_L+n_R)=2CK\gamma'-4K\gamma'$ sites. This suffices since $R_*\ge2\gamma_0$. Hence the parent can fail on $E_i$ only if every such edge is closed.
+
+\emph{No bridge.} Fix possible values $U_L=\mathcal A$, $U_R=\mathcal B$, and put
+\[
+ W=\sum_{x\in\mathcal A,\,y\in\mathcal B}2\beta|x-y|^{-2}.
+\]
+The event $E_i\cap\{U_L=\mathcal A,U_R=\mathcal B\}$ depends only on internal edges of children. Condition on all edges not joining $\mathcal A$ to $\mathcal B$; both sets are internally connected. If they are already joined, all joining edges are closed with probability $e^{-W}$. If not, opening any nonempty set of them merges two clusters, and the probability is $2e^{-W}/(1+e^{-W})\le2e^{-W}$.
+
+\emph{Lower bound on $W$.} Let $g=\lceil2K\gamma'\rceil$ and $A=\lfloor K\gamma'(n-4)\rfloor$. On the right use the disjoint children $i+2,i+4,\ldots$. There are $\lceil n_R/2\rceil$ of them, holding at least $K\gamma'(n-2)\ge A$ sites of $U_R$; list these sites as $y_1<y_2<\cdots$.
+
+If $y_b$ lies in the $(t'+1)$-st of these children, the earlier ones contain at least $t'g$ smaller listed sites, so $t'+1\le\lceil b/g\rceil$. Inside its child, $y_b$ has rank $b'\le b-t'g$ among at least $g$ sites, hence offset at most $2K-g+b'-1$. Therefore
+\[
+ y_b-K(i+1)\le\lceil b/g\rceil(2K-g)+b-1\le2Kb/g+2K-g-1.
+\]
+The same holds on the left for the sites $x_1>x_2>\cdots$ of the children $i-2,i-4,\ldots$, measured from $K(i-1)-1$. Adding the gap of $2K+1$ and using $g\ge2K\gamma'$ gives, for $1\le a,b\le A$,
+\[
+ \gamma'(y_b-x_a)\le a+b+h_0,\qquad h_0=K(6\gamma'-4\gamma'^2)-\gamma'.
+\]
+Since $W$ contains the terms with $1\le a,b\le A$, it is at least $2\beta\gamma'^2\sum_{a,b=1}^A(a+b+h_0)^{-2}$. Put $h=K(6\gamma'-4\gamma'^2)+5\ge h_0+2$. Since $(a+b+h_0)^{-2}$ dominates $(x+y+h_0+2)^{-2}$ on $[a-1,a]\times[b-1,b]$,
+\[
+ W\ge2\beta\gamma'^2\int_0^A\!\!\int_0^A\frac{\dd x\dd y}{(x+y+h)^2}
+ =2\beta\gamma'^2\log\frac{(h+A)^2}{h(h+2A)}\ge2\beta\gamma'^2\log\frac{A}{2h}.
+\]
+The last step is $2(h+A)^2-A(h+2A)=2h^2+3hA\ge0$.
+
+Now $A\ge K\gamma'(n-4)-1$ and $h\le K[\gamma'(6-4\gamma')+5/K]$. Also $\gamma'(6-4\gamma')$ decreases on $[3/4,1]$, $\gamma'\ge\gamma$, $n\ge n_{\min}$ and $K\ge K_{\min}$. So $A/(2h)\ge n/F$. When $n\ge F$ this gives $W\ge s\log(n/F)$ for every admissible pair $(\mathcal A,\mathcal B)$. Summing the conditional bound over these pairs gives
+\[
+ \Prob(E_i,\ \text{parent bad})\le2(F/n)^s\,p.
+\]
+The bound is trivial when $n<F$.
+
+\emph{Summation.} There are at most two values of $i$ for each $n$. Using $\sum_{n\ge D}n^{-s}\le(D-1)^{1-s}/(s-1)$, the single-candidate failures cost at most $4F^s(D-1)^{1-s}p/(s-1)<\eps p$. This proves \eqref{eq:br-recursion}.
+\end{proof}
+
+\begin{lemma}[Iteration]\label{lem:br-iteration}
+In the setting of Lemma~\ref{lem:br-recursion}, let $\varrho>1$ be rational and $A_0$ an integer. Put $w=\varrho+1/A_0$ and $x_*=(w^{-2}-\eps)/2$, and assume
+\[
+ x_*>0,\qquad R_*\varrho/(A_0(\varrho-1))<\gamma_0-\gamma.
+\]
+If $p(K_0,\gamma_0)\le x_*/A_0^2$ for some $K_0\ge K_{\min}$, then $m(\beta)\ge\gamma$.
+\end{lemma}
+
+\begin{proof}
+\emph{Scales.} Let $C_j=\lceil A_0\varrho^j\rceil$, $K_{j+1}=C_jK_j$ and $\gamma_{j+1}=\gamma_j-R_*/C_j$, starting from $\gamma_0$. Then $\gamma_0\ge\gamma_j\ge\gamma_0-R_*\varrho/(A_0(\varrho-1))>\gamma$. So Lemma~\ref{lem:br-recursion} applies at every level, and $C_{j+1}/C_j\le w$.
+
+\emph{Invariant.} With $X_j=C_j^2p(K_j,\gamma_j)$,
+\[
+ X_{j+1}\le w^2X_j(\eps+2X_j)\le X_j\quad\text{whenever }X_j\le x_*.
+\]
+Since $X_0\le x_*$, we get $p(K_j,\gamma_j)\le x_*/C_j^2\to0$.
+
+\emph{Conclusion.} Colouring free clusters by independent fair signs, the free spin average $X$ of the block of $2K_j$ sites has $\E X^2\ge\gamma^2(1-p(K_j,\gamma_j))$. The positive-field ceiling (Section~\ref{sec:br-imports}) gives $m(\beta)^2\ge\gamma^2$.
+\end{proof}
+
+\paragraph{The seed.}
+It remains to bound $p(K_0,\gamma_0)$ for one block of $N=2K_0$ sites.
+
+\emph{Split of the coupling.} For an integer $d_0$, write $J=\phi+l$ with $\phi_r=\min(r^{-2},(d_0+1)^{-2})$, so $l_r=0$ for $r>d_0$. For a word $\sigma\in\{\pm1\}^N$ let $U_\phi,U_l,U_J$ be the sums of $\phi_{y-x},l_{y-x},J_{y-x}$ over unlike pairs $x<y$.
+
+\emph{Residual matrix.} Let $M$ be the nonnegative matrix on the states $(a,b)$, $1\le a\le d_0$, $0\le b\le d_0$, with transitions
+\[
+\begin{aligned}
+ (a,b)&\to(\min(d_0,a+1),b) &&\text{with weight }e^{-2\beta\sum_{a<r\le\min(d_0,a+b)}l_r},\\
+ (a,b)&\to(1,a) &&\text{with weight }e^{-2\beta\sum_{r\le a}l_r}.
+\end{aligned}
+\]
+
+\emph{Tile weights.} For $1\le j\le16$ let
+\[
+ c_j=2\Big[\sum_{r\le j}\frac1r+j\sum_{r>j}\frac1{r^2}\Big].
+\]
+
+\begin{lemma}[Seed bound]\label{lem:br-seed}
+Let $N$ be even, $2\gamma_0^2+\gamma_0\ge2$ and $\nu=\lceil(1-\gamma_0)N/2\rceil$, with $d_0<\nu\le(N-1)/2$. Suppose:
+\begin{itemize}
+ \item $v>0$ satisfies $v\ge M^{n_0}\one$ and $Mv\le\lambda_+v$, for some $n_0<N-1$;
+ \item $0<w_j\le e^{-2\beta c_j}$ and $\lambda_-\le1+\sum_{j\le16}w_jH^{-j}$, where $H=1+\sum_{j\le16}w_j$.
+\end{itemize}
+Then
+\begin{equation}
+ \log p(N/2,\gamma_0)\le\log2-2\beta C_\phi+\log v_{(1,0)}+(N-1-n_0)\log\lambda_+-(N-16)\log\lambda_-,\label{eq:br-seed}
+\end{equation}
+\[
+ C_\phi=\log\frac{\nu+1}{d_0+1}+\frac{d_0}{2(d_0+1)}+\frac{\nu}{\nu+1}-\frac{\nu}{N-\nu+1}.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Colour factor.} Colour the free FK clusters by independent fair signs and let $X$ be the spin average. Suppose no cluster has mass fraction $\gamma_0$, and let $u_0=(1-\gamma_0)/2$. Then $\Prob(|X|\le\gamma_0\mid\omega)\ge1/2$, by three exhaustive cases:
+\begin{itemize}
+ \item two clusters of mass at least $u_0$ receive opposite colours with probability $1/2$;
+ \item if the largest mass $c$ lies in $[1/2,\gamma_0)$, the remaining signed mass opposes it with probability at least $1/2$, giving $|X|\le c$;
+ \item otherwise $\E[X^2\mid\omega]\le c^2+u_0(1-c)\le1/4+u_0/2\le\gamma_0^2/2$, using $2\gamma_0^2+\gamma_0\ge2$, and Markov's inequality applies.
+\end{itemize}
+Since $|X|\le\gamma_0$ exactly when the minority count is at least $\nu$, Edwards--Sokal gives $p\le2\,\Prob(\min(\#{+},\#{-})\ge\nu)$. Here $\Prob$ is the free Ising law, with weights $e^{-2\beta U_J}$ after dividing by the aligned weight.
+
+\emph{Smooth part.} The internal $\phi$-energy of $j$ sites is at most that of an interval of $j$ sites, because ordered gaps exceed rank gaps and $\phi$ is nonincreasing. Write $I(j)=\sum_{r<j}(j-r)\phi_r$ and $E=I(N)$. Applying the interval bound to both signs shows that $U_\phi$ at minority size $j$ is at least $f(j)=E-I(j)-I(N-j)$, the value of an end segment. Moreover $f(j)=f(N-j)$, and $f(j+1)-f(j)=\sum_{r=j+1}^{N-j-1}\phi_r\ge0$ for $j<N/2$. Counting $r$ crossing pairs for $r\le\nu$ and $\nu$ pairs for $\nu<r\le N-\nu$, and comparing harmonic and square sums with integrals, gives $f(\nu)\ge C_\phi$. Hence the minority event has weight at most $e^{-2\beta C_\phi}\sum_\sigma e^{-2\beta U_l(\sigma)}$.
+
+\emph{Residual part.} Discard every unlike pair not joining adjacent sign runs; this increases $e^{-2\beta U_l}$. The state $(a,b)$ holds the current and previous run lengths, capped at $d_0$; the caps are exact since $l_r=0$ for $r>d_0$. Same sign and flip cost exactly the new adjacent-run pairs. So
+\[
+ \sum_\sigma e^{-2\beta U_l}\le2(M^{N-1}\one)_{(1,0)}\le2\lambda_+^{N-1-n_0}v_{(1,0)}.
+\]
+
+\emph{Denominator.} Words ending in $+$ parse uniquely into tiles $+$ and $-^j+$. Every minus run of length $j$ costs at most $c_j$, its cost in an infinite plus background. The tiled weights satisfy
+\[
+ W_n=W_{n-1}+\sum_{j\le16}w_jW_{n-j-1},\qquad W_0=1,
+\]
+and $W_n\ge1$ for $n\le16$. Since $\lambda_-\le H$, induction gives $W_n\ge\lambda_-^{n-16}$. Spin reversal doubles this, so $\sum_\sigma e^{-2\beta U_J}\ge2\lambda_-^{N-16}$.
+
+Combining the three bounds proves \eqref{eq:br-seed}.
+\end{proof}
+
+\begin{proposition}[Upper certificate]\label{prop:br-upper}
+At $\beta=\beta_+$, Lemmas~\ref{lem:br-recursion}--\ref{lem:br-seed} apply with
+\[
+\begin{gathered}
+ \gamma=\tfrac{17}{20},\quad \gamma_0=\tfrac{91}{100},\quad s=\tfrac{1443}{625},\quad F=\tfrac{9057160}{1671163},\quad D=121,\quad R_*=56,\quad \varrho=\tfrac75,\quad A_0=3268,\\
+ \eps=2589056032828385\cdot2^{-53},\quad N=497156,\quad \nu=22373,\quad d_0=88,\quad n_0=1056.
+\end{gathered}
+\]
+Hence $m(\beta_+)\ge17/20$ and $\bc<\beta_+$.
+\end{proposition}
+
+\begin{proof}
+\emph{Exact rational checks.} The following hold:
+\begin{itemize}
+ \item $R_*\ge\max(1.82,\,55.51)$;
+ \item $R_*\varrho/(A_0(\varrho-1))=49/817<3/50=\gamma_0-\gamma$;
+ \item $w=22881/16340$ and $x_*>0$;
+ \item $K_0=248578\ge K_{\min}$, $2\gamma_0^2+\gamma_0\ge2$ and $88<\nu\le(N-1)/2$.
+\end{itemize}
+
+\emph{The bridge constant.} Condition \eqref{eq:br-eps} holds, but tightly: $\log\eps$ exceeds the logarithm of the right side by only $2.5\cdot10^{-16}$. Implementation~A compares $\eps^{625}$ exactly with the rational $(4/(s-1))^{625}F^{1443}(D-1)^{-818}$. Implementation~B compares outward logarithms. Any change of constants must certify \eqref{eq:br-eps} afresh.
+
+\emph{The seed.} The outward Collatz bound gives
+\[
+\begin{aligned}
+ \lambda_+&=4503753150775793\cdot2^{-52}=1.0000340890438\ldots,\\
+ v_{(1,0)}&=592292193680279\cdot2^{-49}=1.0521\ldots.
+\end{aligned}
+\]
+Sixteen outward tile weights give
+\[
+ \lambda_-=1267685668198405395592317205959\cdot2^{-100}=1.0000276637506\ldots,
+\]
+and $C_\phi>6.97423$. Implementation~A evaluates \eqref{eq:br-seed} with the weaker bounds $\log v\le v-1$ and $\log\lambda_+\le\lambda_+-1$, and obtains
+\[
+ \log p(K_0,\gamma_0)\le-18.382414<-18.379671\le\log(x_*/A_0^2).
+\]
+The exact margin is greater than $0.00274$. Lemma~\ref{lem:br-iteration} gives $m(\beta_+)\ge\gamma=17/20$.
+
+\emph{Strictness.} The true seed probability is a finite sum of continuous functions of $\beta$. Every inequality above is strict and continuous in $\beta$ at fixed constants. So they persist at some $\beta<\beta_+$, which gives $\bc<\beta_+$.
+\end{proof}
+
+Theorem~\ref{thm:bracket} follows from Propositions~\ref{prop:br-lower} and~\ref{prop:br-upper}.
+
+\subsection{Arithmetic model and the two implementations}\label{sec:br-arith}
+
+\paragraph{Implementation~A (the certificate programs).}
+\begin{itemize}
+ \item Floating point and BLAS only propose trial vectors and constants.
+ \item Every acceptance step uses binary64 elementary operations, each widened by one unit in the last place in the safe direction. This is valid since round-to-nearest errs by at most half a unit.
+ \item Rationals are converted to binary64 with one unit of widening.
+ \item Exponentials are enclosed by positive Taylor polynomials of degree~16 on arguments at most $1/2$, with remainder below $2^{-60}$, followed by repeated squaring.
+ \item Logarithms use $\log x=2\sum_jz^{2j+1}/(2j+1)$, $z=(x-1)/(x+1)$, with a geometric remainder.
+ \item Every final comparison is between exact rationals.
+\end{itemize}
+
+\paragraph{Implementation~B (written independently from the inequalities above).}
+\begin{itemize}
+ \item All parameters and exponents are exact rationals.
+ \item The upper side uses decimal arithmetic with directed rounding throughout, and the decimal library's correctly rounded $\exp$ and $\log$, widened by two units. It uses its own burn length $n_0=1500$, a telescoping bound $\sum_{r>M}r^{-2}<(M+1/2)^{-1}$, and exact logarithms of $v_{(1,0)}$ and $\lambda_\pm$.
+ \item The lower side builds the matrices \eqref{eq:br-cmatrix} twice (closed formula and explicit polynomial products) and compares them exactly.
+ \item It evaluates the scalar weights with correctly rounded decimal exponentials.
+ \item It computes the matrix action in binary64 round to nearest, without BLAS or directed rounding. For nonnegative data, each term of each sum passes through at most $36$ roundings, counting the conversion of its two matrix entries. Its weight carries relative error at most $\omega+2^{-53}(1+\omega)$, with $\omega<10^{-48}$. So the computed values lie within a factor $(1+2^{-53})^{36}(1+\omega+2^{-53}(1+\omega))$ of the exact ones, and the final division adds one more rounding. These bounds are applied in exact rationals.
+\end{itemize}
+
+\paragraph{Margins.} The two implementations reach the following margins.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Implementation A & Implementation B\\
+\midrule
+lower: $e^{us_0}$ bound minus $U_1/((1-\delta)L_0)$ & $2.18091\cdot10^{-8}$ & $2.18092\cdot10^{-8}$\\
+upper: $\log(x_*/A_0^2)$ minus seed bound & $0.00274329$ & $0.00434514$\\
+upper, with the exact end-segment cost $f(\nu)$ & --- & $0.02577136$\\
+bridge constant: $\log\eps$ minus required & exact power test & $2.5\cdot10^{-16}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Reproduction}\label{sec:br-reproduce}
+
+The directory \texttt{programs-bracket} contains the programs, a \texttt{README.txt} with exact commands, the expected outputs and their SHA-256 sums. The programs need Python~3.10 or later. Numpy is needed for \texttt{lower\_two\_tail\_certificate.py},
+\texttt{upper\_refine\_certificate.py} and \texttt{second\_lower\_engine.py}. From that directory run, in this order:
+\begin{verbatim}
+python3 lower_two_tail_certificate.py 16 20 10 0.631 0.890164 1/20000
+python3 upper_refine_certificate.py 88 11544/7225 17/20 91/100
+python3 check_tail_minorants.py
+python3 check_upper_scalars.py
+python3 check_seed_combinatorics.py
+python3 second_upper_engine.py
+python3 second_lower_engine.py
+\end{verbatim}
+
+The lower certificate program implements Proposition~\ref{prop:br-lower}. It takes about eight minutes, peaks near $0.4$\,GB of memory, and writes two trial vectors of $121$\,MB. The upper certificate program implements Proposition~\ref{prop:br-upper} in about one second.
+
+The three checkers re-derive, in exact rational arithmetic:
+\begin{itemize}
+ \item the all-distance minorant and the lower acceptance constants;
+ \item the bootstrap, tile-weight and logarithm inequalities of the upper side;
+ \item finite instances of the colour, minority-cost and tiling steps of Lemma~\ref{lem:br-seed}.
+\end{itemize}
+
+The last two commands are Implementation~B. They take about ten and twenty seconds respectively. Each program prints \texttt{"success": true} and writes a JSON record.

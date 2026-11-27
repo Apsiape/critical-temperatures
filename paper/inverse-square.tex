@@ -1,0 +1,208 @@
+\section{The inverse-square boundary}\label{sec:inverse}
+
+We first isolate the block statement used throughout this section and the next. Its scale is explicit, so that the argument for powers below two uses the same lemma.
+
+\begin{lemma}[Homogeneous free blocks]\label{lem:homogeneous}
+Let $1<p\le2$ and let $J$ be a summable ferromagnetic chain. If $p=2$, assume $r^2J_r\to B\in(0,\infty)$; if $p<2$, assume $cr^{-p}\le J_r\le Cr^{-p}$ for all large $r$, with $0<c\le C$. Fix any ordered $\beta$, with $m=m(\beta)>0$. There are dyadic lengths $N_s\to\infty$ with the following property. Let $\E$ be the expectation under the free-boundary Ising measure on $\{1,\ldots,N_s\}$ at $\beta$, and for a positive-length interval $I\subset[0,1]$ let $X_I$ be the average of $\sigma_x$ over the sites $x\in N_sI$. Then, for any two intervals $I,H$ of a fixed finite collection,
+\begin{equation}
+ \E(X_I^2-m^2)^2\to0,\qquad
+ \E(X_I-X_H)^2\to0.\label{eq:homogeneous}
+\end{equation}
+The weighted error in the proof has scale $N_s^{2-p}$, interpreted as $1$ at $p=2$. The lemma uses only the stated tail hypothesis and applies at an ordered critical point.
+\end{lemma}
+
+\begin{proof}
+Use normalized spin counting measure, and write $p_J(h)$ for pressure per site. The plus state clusters: it is maximal among Gibbs states, and conditioning a tail event would decompose it into Gibbs states below itself; equality of their increasing moments forces tail triviality. More concretely the conditional mean at the origin given the exterior of a large interval is bounded above by its finite plus mean and has expectation $m$. Its $L^1$ distance from $m$ tends to zero, since that upper bound decreases to $m$. Multiplying by an exterior spin gives $\tau^+(r)=\mu^+(\sigma_0\sigma_r)\to m^2$.
+
+Set $K_R(r)=J_r\one_{r<R}$, $\lambda_R=\beta\sum_{r\ge R}J_r$, and $\Delta_R=p_J(0)-p_{K_R}(0)$. We claim
+\begin{equation}
+ \Delta_R/\lambda_R\to m^2.\label{eq:deletion}
+\end{equation}
+Deleting the tail changes any conditional field by at most $d_R=2\lambda_R$. Thus, for real $t\ge1$,
+$m\le M_{K_R}(d_Rt)\le M_J(d_Rt)\to m$, where $M$ is the positive-field magnetization. We use the finite Lee--Yang circle property \cite{leeyang}, with the following verification for our pair convention. The edge polynomial $1+t(u+v)+uv$, $t=e^{-2\beta J}\in[0,1]$, is zero-free for $|u|,|v|<1$, because $|1+tu|^2-|t+u|^2=(1-t^2)(1-|u|^2)$. To contract two half-edge variables replace $A+Bu+Cv+Duv$ by $A+Dw$. For fixed remaining variables in the disk, $A\ne0$ and the diagonal quadratic has no disk roots, so $|A/D|\ge1$ when $D\ne0$. The contracted polynomial is again zero-free in the disk. Repeated contractions at each vertex impose that all its half-edges are chosen or all omitted. Isolated vertices contribute $1+z$. Spin-flip reciprocal symmetry then puts every root of the uniform field polynomial on the unit circle.
+
+The magnetizations have positive real part in $\Re h>0$, since each zero contributes $(1+z/\zeta)/(1-z/\zeta)$ for $z=e^{-2h}$. Their transforms $(1-M)/(1+M)$ form a bounded normal family. Finite-volume limits agree on the dense positive real set of pressure differentiability and hence throughout the half-plane. Apply the same argument to $M_{K_R}(d_Rt)$: its only analytic subsequential limit is the constant $m$, by the identity theorem from $t>1$. Therefore it converges to $m$ at every real $t>0$.
+
+It follows by dominated convergence after rescaling the field that
+$\int_0^{d_R}(M_J-M_{K_R})(h)\dd h=o(\lambda_R)$. Interpolate the deleted couplings back at field $d_R$. Association and coupling monotonicity bound every pair mean below by $M_{K_R}(d_R)^2$, giving
+$p_J(d_R)-p_{K_R}(d_R)\ge\lambda_R M_{K_R}(d_R)^2$. Subtract the field integral to obtain the lower bound in \eqref{eq:deletion}. Interpolation at zero field gives the upper bound $\beta\sum_{r\ge R}J_r\tau^+(r)$, which has ratio $m^2+o(1)$ by clustering. This proves the claim.
+
+Let
+\[
+ b_K(N)=Np_K(0)-\log Z_N(K,0),\quad b_K(0)=0,\qquad
+ S(N)=\sum_r\min(N,r)J_r.
+\]
+The partition increments increase with $N$: add an independent fair endpoint spin and interpolate its incident couplings, using GKS to compare the old pair means when the opposite end is enlarged. Their Ces\`aro limit is $p_K(0)$; hence $b_K$ is nonnegative and nondecreasing. Tiling a long interval by length-$N$ blocks counts at most $M\min(N,r)$ crossing pairs of length $r$ for $M$ blocks. Their means are at most $\tau^+(r)$. Interpolating and taking $M\to\infty$ gives
+\begin{equation}
+ 0\le b_J(N)\le\beta\sum_r\min(N,r)J_r\tau^+(r)
+       \le(\beta m^2+o(1))S(N).\label{eq:weighted-surface}
+\end{equation}
+Here $S(N)\to\infty$ under either tail assumption.
+
+For $\eps_s\downarrow0$, take increasingly late dyadic running minima of $b_J(N)-(\beta m^2+\eps_s)S(N)$. They exist since this expression tends to minus infinity along dyadic lengths. At the selected $N=N_s$, for every earlier dyadic $R$,
+\begin{equation}
+ b_J(N)-b_J(R)\le(\beta m^2+\eps_s)[S(N)-S(R)].\label{eq:record}
+\end{equation}
+Fix dyadic $\delta\in(0,1)$ and put $R=\delta N$. The hard cutoff makes $F_R=0$, where $F_n=\log Z_n(J)-\log Z_n(K_R)$. Jensen's inequality on the ratio of partition functions and monotonicity of $b_{K_R}$ give
+\begin{equation}
+ \beta\sum_{r=R}^{N-1}J_r\sum_{i=1}^{N-r}\tau_N(i,i+r)
+ \ge F_N\ge(N-R)\Delta_R-[b_J(N)-b_J(R)].\label{eq:jensen-cutoff}
+\end{equation}
+The counting identity
+\begin{equation}
+ (N-R)\sum_{r\ge R}J_r-[S(N)-S(R)]
+       =\sum_{r=R}^{N-1}(N-r)J_r\label{eq:hard-identity}
+\end{equation}
+is exact, with each pair counted once. Both $N\sum_{r\ge R}J_r$ and $S(N)-S(R)$ are $O_\delta(N^{2-p})$. Equations~\eqref{eq:deletion}--\eqref{eq:hard-identity}, and $\tau_N\le\tau^+$, therefore imply
+\[
+ \sum_{r=R}^{N-1}J_r\sum_{i=1}^{N-r}
+       [\tau^+(r)-\tau_N(i,i+r)]=o(N^{2-p}).
+\]
+Since $J_r\ge c_\delta N^{-p}$ on these separations, the corresponding unweighted deficit is $o(N^2)$. Separations below $\delta N$ account for only $O(\delta N^2)$ pairs. Letting dyadic $\delta\downarrow0$ proves $\E X_I X_H\to m^2$ for every pair of fixed macroscopic intervals, and thus the second assertion of \eqref{eq:homogeneous}.
+
+There is also a ceiling on large averages. Tilt by field $h>0$ just on $I$. Raising the remaining fields and comparing with the infinite plus system bounds each derivative of its log partition ratio by $M_J(h)$, so
+$\log\E e^{h|I|X_I}\le |I|[p_J(h)-p_J(0)]$. For small $h>0$ the pressure difference is at most $h(m+\eps/2)$. Chernoff and spin flip give
+$\Prob(|X_I|>m+\eps)\le2e^{-h\eps|I|/2}$. Together with $\E X_I^2\to m^2$ and boundedness, this forces $|X_I|\to m$ in probability and proves the first assertion. This completes the lemma at the stated scale.
+\end{proof}
+
+\subsection{A quantitative finite ordering test}
+
+We give its coarse-chain input explicitly.
+
+\begin{lemma}[An effective coarse chain]\label{lem:coarse}
+Given rational $z>1$ and $v<1$, one can compute a nearest-neighbour strength $D'_1$ such that the chain with dimensionless $D'_j=z/[2(j+1)^2]$ for $j\ge2$ has free mean-square spin average greater than $v^2$ along arbitrarily large explicit intervals.
+\end{lemma}
+
+\begin{proof}
+Choose $\max(3/4,v)<\gamma<1$ with $s=z\gamma^2>1$, and rational $0<\delta_0\le10^{-4}$ with $\gamma^2(1-\delta_0)>v^2$. Choose integer $n_*\ge256$ so
+\begin{equation}
+ \frac{4\,128^s(n_*-1)^{1-s}}{s-1}<\frac1{1000},\qquad R_*=n_*+10.
+ \label{eq:bridge-budget}
+\end{equation}
+Let $p(K,\gamma')$ be the free probability that an interval of $2K$ sites has no cluster of size at least $2K\gamma'$, for $\gamma'\ge\gamma$. We establish, for $K\ge2$ and integer $C>2R_*$,
+\begin{equation}
+ p(CK,\gamma'-R_*/C)
+ \le p(K,\gamma')/1000+2C^2p(K,\gamma')^2.\label{eq:bootstrap}
+\end{equation}
+Take child intervals centered at $iK$, $-C+1\le i\le C-1$. Successive good components intersect because their overlap has $K$ sites and together they omit less than $K$ there. Two failed children with disjoint interiors cost at most $p^2$, by conditioning and free comparison, and fewer than $2C^2$ such pairs occur. If no such pair occurs and $i$ fails, the children outside $i-1,i,i+1$ are good. The adjacent two children need not be revealed. Alternating children tile each good run. For $n=C-|i|<n_*$, the longer run already has the required mass with the allowed $R_*K$ loss. For $n\ge n_*$, joining the left and right runs loses at most $6K$ sites and suffices.
+
+Conditional on the revealed internal edges of those runs and of the failed child, no edge between their chosen components has been revealed. If $W=2\sum_{x\in C_-,y\in C_+}D'_{|x-y|}$, the probability of no bridge is at most $2e^{-W}$, by combining parallel edges with cluster weight two. Rank the selected sites from the gap. For $1\le a,b\le A=\lfloor Kn/4\rfloor$, their distance is at most $6K+(a+b)/\gamma'$. Hence, with $h=6K+5$,
+\[
+ W\ge z(\gamma')^2\sum_{a,b=1}^A(6K+3+a+b)^{-2}
+ \ge z(\gamma')^2\log\frac{(h+A)^2}{h(h+2A)}
+ \ge s\log(n/128).
+\]
+The integral in the middle is the integral of $(h+x+y)^{-2}$ on $[0,A]^2$. The last bound uses $A\ge Kn/5$ and $h\le9K$. The event that child $i$ fails and the exterior runs are good has probability at most $p$ and is measurable in the revealed interiors. Summing its missing-bridge cost over at most two positions for each $n$ gives
+$4p\sum_{n\ge n_*}(128/n)^s\le p/1000$ by \eqref{eq:bridge-budget}. This proves \eqref{eq:bootstrap}.
+
+Set $K_0=2$, $\gamma_0=(1+\gamma)/2$, choose integer $A_0>2R_*$ with $2R_*/A_0<\gamma_0-\gamma$, and put $C_j=A_0(j+1)^2$, $K_{j+1}=C_{j+1}K_j$. Reduce density by $R_*/C_{j+1}$ at step $j$; its total loss is less than $2R_*/A_0$. With $X_j=C_j^2p(K_j,\gamma_j)$, \eqref{eq:bootstrap} implies
+$X_{j+1}\le(16/1000)X_j+512X_j^2$. Choose $D'_1$ with $6e^{-2D'_1}<\delta_0/A_0^2$. Three consecutive nearest bonds then give the initial good block, since their total failure probability is at most $6e^{-2D'_1}$. Induction gives $X_j\le\delta_0$. Independent FK colors yield mean square at least $\gamma^2(1-\delta_0)>v^2$.
+
+This is the block bootstrap of Duminil-Copin--Garban--Tassion \cite[Lemma~2]{dgt} with the integral evaluated explicitly. In arXiv v2, the display before their (7) has an incorrect integral equality; its required lower bound holds with $32$ in place of $8$, since the integral is $\log[(h+A)^2/(h(h+2A))]\ge\log[A/(2h)]$. The constants above already incorporate that correction.
+\end{proof}
+
+Suppose a true lower tail certificate $J_r\ge b/r^2$ for $r\ge n_b$ is available. Choose rational parameters
+\begin{equation}
+ 0<\theta<1,\quad t b\theta^2>a_0>1/2,\quad
+ 0<r_0<1,\quad z=2r_0a_0>1.\label{eq:ordering-parameters}
+\end{equation}
+Let $D_j=a_0/(j+1)^2$ for $j\ge2$ and choose $D_1=D'_1/r_0$ from Lemma~\ref{lem:coarse}. Fix $q\ge16D_1/a_0$, integer. Search dyadic $L$ divisible by $2^q$ with $L/2^{q-1}\ge n_b$. A free internal block is good when one cluster occupies at least fraction $\theta$ of the whole block and of each left layer $(u/2,u]$, $u=L2^{-j}$, $0\le j<q$, and their right reflections. Its probability $p_L$ is a computable finite FK sum. Put
+\begin{equation}
+ g=4\sum_jD_j,\qquad
+ \eta(p)=-g^{-1}\log[1-(1-e^{-g})p].
+ \label{eq:eta}
+\end{equation}
+The test accepts if $\eta(p_L)^2>r_0$.
+
+\begin{lemma}[Soundness and completeness of the ordering test]\label{lem:chain-test}
+Acceptance implies $m_J(t)\ge\theta v>0$. If Lemma~\ref{lem:homogeneous} applies at $t$ and $2tb\,m_J(t)^2>1$, some choices of the parameters accept. Varying $\theta$ and $v$ gives lower bounds exhausting $m_J(t)$ whenever the strict strength condition is available.
+\end{lemma}
+
+\begin{proof}
+In consecutive physical blocks, the interior marginal dominates the product of free interiors. For fixed sites the conditional connection probability after exterior edges are restored is increasing in those interiors. Average that function against the product law before choosing any representative components. In each good block choose one qualifying component deterministically, delete the other interblock edges and contract the chosen component. At block separation $d\ge2$, its dimensionless coupling is at least $tb\theta^2/(d+1)^2$. For adjacent blocks the $q$ pairs of facing layers give at least $q\,tb\theta^2/16\ge D_1$; their distances exceed the cutoff by the choice of $L$. This dominates the coarse couplings $\xi_i\xi_jD_{|i-j|}$ with independent $\xi_i\sim\operatorname{Bernoulli}(p_L)$.
+
+For any finite coarse correlation $F=\av{S_iS_j}$, allow site multipliers $s_k\in[0,1]$. In one multiplier, $F'=\Cov(S_iS_j,X)\ge0$, with $X=S_k\sum_{l\ne k}D_{|k-l|}s_lS_l$. Also
+$F''=\Cov(S_iS_j,X^2)-2\av X F'\ge-gF'$, since every coefficient of the spin monomials in $X^2$ is nonnegative. Since $\eta''=g(\eta')^2$, $F(\eta(y_k))$ is separately convex. Coordinatewise Jensen therefore compares the diluted mean below by the pure correlation at couplings $\eta(p_L)^2D$, hence by those at $r_0D$. Summing correlations over physical pairs in distinct blocks gives mean square at least $\theta^2v^2-o(1)$ along the coarse lengths. The positive-field ceiling in Lemma~\ref{lem:homogeneous}'s proof bounds any such limsup by $m_J(t)^2$. This proves soundness.
+
+For completeness apply that lemma to the whole block and the finitely many layers. Color the free clusters by independent fair signs. Let $a_i$ be their whole-block fractions and $b_{ij}$ their fractions in layer $j$. Conditional on the graph,
+\[
+ \E\sum_j(X_j-X)^2=\sum_{ij}(b_{ij}-a_i)^2,
+\]
+and, writing $A_2=\sum_i a_i^2$,
+\[
+ \E[(X^2-m^2)^2\mid\omega]
+ =(A_2-m^2)^2+2(A_2^2-\sum_i a_i^4)
+ \ge\tfrac23(m^2-a_{\max}^2)^2.
+\]
+The final inequality uses $\sum a_i^4\le a_{\max}^2A_2$ and completion of the square. For $\theta<\theta'<m$, the largest cluster therefore exceeds $\theta'$ with probability tending to one, and its fractions in every layer differ from its global fraction by less than $\theta'-\theta$ with probability tending to one. Thus $p_L\to1$ along the lemma's dyadic lengths. Since $\eta(1)=1$, acceptance follows. The choices $\theta\uparrow m$ and $v\uparrow1$ prove the quantitative assertion.
+\end{proof}
+
+\begin{mainthm}[Critical jump and effective inverse-square data]\label{thm:inverse}
+Let $J\ge0$ on the one-spin chain and $r^2J_r\to B\in(0,\infty)$. Then
+\begin{equation}
+ 0<\bc<\infty,\qquad m(\bc)>0,\qquad
+ 2\bc Bm(\bc)^2=1.\label{eq:jump}
+\end{equation}
+If $J$ is computable in $\ell^1$ and is supplied with an enumeration of true rational pairs $(b,n)$ such that $J_r\ge b/r^2$ for $r\ge n$ and $\sup b=B$, then $\bc$ is uniformly computable. The plus magnetization and every fixed plus marginal are uniformly computable on $\beta\ne\bc$. If $B$ is also supplied as a computable real, they are computable on the promised closed side $\beta\ge\bc$ as well. In particular $\bc$ is computable for $J_r=c/r^2$ with computable $c>0$.
+\end{mainthm}
+
+The equality in \eqref{eq:jump} is the open problem stated by Aizenman--Chayes--Chayes--Newman \cite[p.~7]{accn}. It was first claimed in Bhattacharya's preprint \cite[Theorem~S1.1]{bhattacharya}; the introduction describes how the proof below relates to that preprint.
+
+\begin{proof}
+The necessary jump inequality is the refereed import from Aizenman--Chayes--Chayes--Newman \cite[Theorem~3.1, (1.6), Section~1.1.2(c)]{accn}: at every ordered $\beta$, $2\beta Bm(\beta)^2\ge1$. Their coefficient is $2J$ per unordered pair. Finiteness follows from Lemma~\ref{lem:coarse}. Fix a true certificate $J_r\ge b/r^2$ for $r\ge n$; one exists because $r^2J_r\to B>0$. Delete every bond not joining two sites of the sublattice $n\Z$; by GKS this lowers every correlation. At sublattice distance $j$ the remaining couplings are at least $(b/n^2)j^{-2}$. Take $z=2$ and $v=1/2$ in Lemma~\ref{lem:coarse}. Once $\beta b/n^2\ge1$ and $\beta J_n\ge D'_1$, the sublattice chain dominates the lemma's chain, so along arbitrarily large intervals its free sublattice averages have mean square greater than $1/4$. Since all correlations are nonnegative, the free average over all sites of such an interval has mean square greater than $1/(4n^2)$. The positive-field ceiling at the end of the proof of Lemma~\ref{lem:homogeneous} bounds the upper limit of these mean squares by $m(\beta)^2$. Hence $m(\beta)\ge1/(2n)$ and $\bc<\infty$. The high-temperature row test gives positivity of $\bc$. The plus mean is increasing and upper semicontinuous, as the infimum of continuous finite plus-box means, hence right-continuous. The necessary inequality as $\beta\downarrow\bc$ proves $m(\bc)>0$.
+
+For every $t>\bc$, applying the necessary inequality at a smaller ordered point gives $2tBm(t)^2>1$. The supplied certificates approach $B$, so Lemmas~\ref{lem:homogeneous} and~\ref{lem:chain-test} make every such rational $t$ detectable. Enumerate strict upper bounds by accepting rational $u>t$ after a successful test at $t$, and combine with \eqref{eq:dct}. These two enumerations compute $\bc$.
+
+If the product in \eqref{eq:jump} exceeded one, the same test would exist at $t=\bc$, using some true tail lower bound and Lemma~\ref{lem:homogeneous}. Its finite probabilities and strength inequalities have strict margins, which persist at a slightly smaller $t$. Soundness would contradict the definition of $\bc$. The necessary inequality proves equality.
+
+Quantitative accepted bounds $\theta v$ increase to $m(t)$ on the ordered open side. Start the lower list at zero; finite plus boxes, computed using the $\ell^1$ tail to enclose exterior fields, give a decreasing upper list. They compute the mean also in the disordered phase. If $B$ is computable, \eqref{eq:jump} computes $m(\bc)$, and adding it to the lower list handles the promised closed ordered side. Under the monotone coupling of a finite plus box and the infinite plus state, the probability of disagreement on a fixed finite set is at most half the sum of their one-site mean differences. Once the mean is computable, this bound computes every finite marginal.
+\end{proof}
+
+\subsection{The half-line}
+
+Let $\N=\{0,1,2,\ldots\}$. For $V\in\{\N,\Z\}$ and a finite interval $\Lambda\subset V$, the free FK law on $\Lambda$ has cluster weight $2$ and parameters $1-e^{-2\beta J_{|x-y|}}$ on the pairs of $\Lambda$. The wired law also keeps the couplings between $\Lambda$ and $V\setminus\Lambda$, with $V\setminus\Lambda$ identified to one exterior vertex. Their limits along increasing intervals are $\phi^{V,\free}_\beta$ and $\phi^{V,\wired}_\beta$. Let $\bc^{V,\free}$ and $\bc^{V,\wired}$ be the suprema of the $\beta$ at which these laws have almost surely no infinite cluster.
+
+\begin{lemma}[Anchored coarse chain]\label{lem:anchored}
+For every $j$, the free chain of Lemma~\ref{lem:coarse} on the interval of $2K_j$ sites constructed in its proof joins the two endpoints of that interval with probability greater than $1-\delta_0$. Hence its free endpoint correlation exceeds $v^2$.
+\end{lemma}
+
+\begin{proof}
+Keep the notation of the proof of Lemma~\ref{lem:coarse}. In a parent interval of $2CK$ sites, call the child centered at $(-C+1)K$ its first child; it shares the parent's left end. All densities exceed $3/4$, so a good interval has a unique large cluster. Let $q(CK,\gamma'')$ be one minus the free probability that the first child is good and that the parent has a cluster of at least $2CK\gamma''$ sites containing the large cluster of the first child. We claim, with $p=p(K,\gamma')$,
+\begin{equation}
+ q(CK,\gamma'-R_*/C)\le(n_*+4)p+2C^2p^2.\label{eq:anchored}
+\end{equation}
+Exclude the events bounded in the proof of \eqref{eq:bootstrap}, two failed children with disjoint interiors and a missing bridge, of total probability at most $p/1000+2C^2p^2$. Exclude also the event that one of the $n_*+3$ children nearest the left end fails, of probability at most $(n_*+3)p$. If no child fails, consecutive large clusters intersect and all children lie in one cluster. Otherwise the failing children lie in $\{i,i+1\}$, where $i\ge-C+n_*+4$ is the least failing index. If $C-|i|<n_*$, then $i>0$, and the left run, which is the longer one and begins with the first child, has the required mass. If $C-|i|\ge n_*$, the left and right runs are bridged and their union has the required mass. In both cases the large cluster of the parent contains that of the first child. This proves \eqref{eq:anchored}. The failure events counted by $p$ and $q$ are decreasing, so under the free law of a larger interval, which induces a boundary partition on the parent, their probabilities are at most the free values.
+
+Follow the first children of the interval of $2K_j$ sites down to level $0$, and likewise its last children. A good level-$0$ interval has a cluster of more than $4\gamma_0>3$ of its four sites, so it is connected and contains its endpoint. If both level-$0$ intervals are good and all the anchored events hold, both endpoints lie in the large cluster of the whole interval. The proof of Lemma~\ref{lem:coarse} gives $p(K_i,\gamma_i)\le\delta_0/C_i^2$, and $C_{i+1}\le4C_i$. By \eqref{eq:anchored} the failure probability is therefore at most
+\[
+ \frac{2\delta_0}{A_0^2}+2\sum_{i\ge0}\frac{(n_*+4)\delta_0+32\delta_0^2}{C_i^2}
+ \le\frac{2\delta_0+4(n_*+4)\delta_0+128\delta_0^2}{A_0^2}<\delta_0,
+\]
+using $\sum_{i\ge0}C_i^{-2}=\zeta(4)/A_0^2<2/A_0^2$ and $A_0>2R_*=2n_*+20$. In free FK the endpoint correlation equals the endpoint connection probability, and $1-\delta_0>\gamma^2(1-\delta_0)>v^2$.
+\end{proof}
+
+\begin{proposition}[Half-line and full-line thresholds]\label{prop:half-line}
+Let $J\ge0$ on the one-spin chain with $r^2J_r\to B\in(0,\infty)$. Then
+\[
+ \bc^{\N,\free}=\bc^{\Z,\free}=\bc^{\N,\wired}=\bc^{\Z,\wired}=\bc.
+\]
+Consequently the Ising models on $\N$ and on $\Z$ have a unique Gibbs measure for $\beta<\bc$ and more than one for $\beta>\bc$.
+\end{proposition}
+
+For $J_r=r^{-2}$, $\phi^{\N,\free}_\beta$ and $\phi^{\Z,\free}_\beta$ are the FK-Ising Dyson measures at $\alpha=2$ of Berger, Johansson and \"Oberg \cite[Section~2]{bjo}, at their inverse temperature $2\beta$. The proposition therefore gives $\beta_c^{\N}=\beta_c^{\Z}$ in their notation and answers their Problem~1 \cite{bjo}; they proved this equality for $1<\alpha<2$ \cite[Theorem~1]{bjo}. The equality of the uniqueness thresholds proves, for every $J$ of this class, the equality conjectured by Johansson, \"Oberg and Pollicott \cite[Remark~1]{jop}. We found no earlier solution of either question. Nothing is claimed about boundary order at $\bc$: the proof uses the strict surplus $2\beta Bm(\beta)^2>1$, which fails at $\bc$ by \eqref{eq:jump}, and whether a site of $\N$ has positive plus mean at $\bc$ is left open.
+
+\begin{proof}
+By the ghost representation of Section~\ref{sec:setting}, the plus mean of a site of $V$ is the probability under $\phi^{V,\wired}_\beta$ that it lies in an infinite cluster. On $\Z$, translation invariance then gives $\bc^{\Z,\wired}=\bc$. Every Gibbs measure on $V$ lies between the plus and minus states, which coincide exactly when every plus mean vanishes. This gives the statement on Gibbs measures once the thresholds are identified.
+
+Wired laws dominate free ones, so $\bc^{\Z,\wired}\le\bc^{\Z,\free}$ and $\bc^{\N,\wired}\le\bc^{\N,\free}$. Free laws increase with the interval, so on the pairs of $\N$ the law $\phi^{\Z,\free}_\beta$ dominates $\phi^{\N,\free}_\beta$, and $\bc^{\Z,\free}\le\bc^{\N,\free}$. For $\bc^{\Z,\wired}\le\bc^{\N,\wired}$, take the wired law of $\Z$ on $\{-n,\ldots,n\}$ and set to zero every coupling with a negative endpoint, including the couplings to negative exterior sites. The negative sites then meet the other vertices only at the exterior vertex, so the weight factorizes there, and the law of the edges among $\{0,\ldots,n\}$ and the exterior vertex is the wired law of $\N$ on $\{0,\ldots,n\}$. Restoring the couplings raises the law, and $n\to\infty$ gives the claim. It remains to prove $\bc^{\N,\free}\le\bc$.
+
+Fix $\beta>\bc$ and $v\in(0,1)$. As in the proof of Theorem~\ref{thm:inverse}, $2\beta Bm(\beta)^2>1$. Lemma~\ref{lem:chain-test} at $t=\beta$, with a true certificate $J_r\ge b/r^2$ for $r\ge n_b$ and $b$ close to $B$, gives parameters \eqref{eq:ordering-parameters} and a dyadic $L$ whose test accepts; its coarse chain is the chain of Lemma~\ref{lem:coarse} for these $z$ and $v$. Let $M=2K_j$ and split $\{1,\ldots,ML\}$ into consecutive blocks $P_1,\ldots,P_M$ of length $L$. The soundness argument of Lemma~\ref{lem:chain-test} applies to the pair of blocks $P_1,P_M$: fixed-site connection probabilities are averaged against the product of free block laws before clusters are chosen, a vacant block gives zero diluted correlation, and an occupied block has a chosen cluster of at least $\theta L$ sites. Write $\av{S_1S_M}_{\xi\xi D}$ and $\av{S_1S_M}_{r_0D}$ for the free coarse-chain correlations on $\{1,\ldots,M\}$ with couplings $\xi_i\xi_kD_{|i-k|}$, where the $\xi_i$ are independent Bernoulli$(p_L)$ variables, and $r_0D_{|i-k|}$. Then
+\[
+ \sum_{x\in P_1,\,y\in P_M}\phi^{\free}_{\{1,\ldots,ML\},\beta}(x\leftrightarrow y)
+ \ge\theta^2L^2\,\E_\xi\av{S_1S_M}_{\xi\xi D}
+ \ge\theta^2L^2\av{S_1S_M}_{r_0D}>\theta^2L^2v^2.
+\]
+The final step is Lemma~\ref{lem:anchored}, because the couplings $r_0D$ are those of Lemma~\ref{lem:coarse}.
+
+Hence some $x\in P_1$ and $y\in P_M$ satisfy $\phi^{\free}_{\{1,\ldots,ML\},\beta}(x\leftrightarrow y)>\theta^2v^2$. As $j$ varies, $P_1=\{1,\ldots,L\}$ is fixed, so one $x$ occurs for infinitely many $j$, with partners $y_j\ge(2K_j-1)L+1\to\infty$. Free laws increase with the interval, so $\phi^{\N,\free}_\beta(x\leftrightarrow y_j)>\theta^2v^2$. The events that $x$ is joined to a site at distance greater than $R$ decrease, as $R\to\infty$, to the event that the cluster of $x$ is infinite, since an infinite subset of $\N$ is unbounded. Thus $\phi^{\N,\free}_\beta(x\leftrightarrow\infty)\ge\theta^2v^2>0$. As $\beta>\bc$ was arbitrary, $\bc^{\N,\free}\le\bc$, and all four thresholds equal $\bc$.
+\end{proof}

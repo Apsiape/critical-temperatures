@@ -1,0 +1,1 @@
+{"success": true, "records_checked": 1, "all_distance_minorants": true, "acceptance_parameters_rederived": true, "maximum_peak": 63}

@@ -1,0 +1,25 @@
+{"label": "Starting two-tail outward certificate", "R": 16, "degrees": [20, 10], "beta": "631/1000", "u": "222541/250000", "A": [2.6493872007616415, 0.40690857513168316], "delta": 1.8430495183690105e-11, "missing": 0.009848809898876192, "field": 0.011064024690706912}
+{"field": 0, "iteration": 100, "width": 0.0034506528139561787}
+{"field": 0, "iteration": 200, "width": 0.0006374252171625905}
+{"field": 0, "iteration": 300, "width": 9.321250915483859e-05}
+{"field": 0, "iteration": 400, "width": 1.3367227850613617e-05}
+{"field": 0, "iteration": 500, "width": 1.915369274740897e-06}
+{"field": 0, "iteration": 600, "width": 2.745201697074151e-07}
+{"field": 0, "iteration": 700, "width": 3.935092940388074e-08}
+{"field": 0, "iteration": 800, "width": 5.6410074389390275e-09}
+{"field": 0, "iteration": 900, "width": 8.086586955613484e-10}
+{"field": 0, "iteration": 1000, "width": 1.1592438120544557e-10}
+{"field": 0, "iteration": 1100, "width": 1.6618706411009043e-11}
+{"field": 0, "iteration": 1200, "width": 2.382538610845586e-12}
+{"field": 0, "checked_lambda": [1.0680999686170372, 1.0680999686190196]}
+{"field": 1, "iteration": 100, "width": 1.5658455662093118e-05}
+{"field": 1, "iteration": 200, "width": 2.262155441634661e-06}
+{"field": 1, "iteration": 300, "width": 3.2201308797219497e-07}
+{"field": 1, "iteration": 400, "width": 4.57963613698098e-08}
+{"field": 1, "iteration": 500, "width": 6.512881789433322e-09}
+{"field": 1, "iteration": 600, "width": 9.26223764352585e-10}
+{"field": 1, "iteration": 700, "width": 1.317224107566517e-10}
+{"field": 1, "iteration": 800, "width": 1.873301513910519e-11}
+{"field": 1, "iteration": 900, "width": 2.6643132144954507e-12}
+{"field": 1, "checked_lambda": [1.0681474855659898, 1.0681474855679975]}
+{"success": true, "ratio_margin": 2.1809133011738705e-08, "secant_upper_display": 0.8897278367487106, "jump_gap": "42594289/31250000000000"}

@@ -1,0 +1,107 @@
+\section{What the tail data determine}\label{sec:tails}
+
+\subsection{The joint endpoint at fixed row and coefficient}
+
+Fixing both masses gives a stronger restriction than the row alone.
+
+\begin{mainthm}[The sharp joint endpoint]\label{thm:endpoint}
+Let $2\sum_rJ_r=T>0$ and $r^2J_r\to B\in(0,\infty)$. Let $z_*\in(0,1)$ be the unique solution of
+\begin{equation}
+ 2Bz_*\arctanh z_*=T,\qquad a_*=(2Bz_*^2)^{-1}.
+ \label{eq:endpoint}
+\end{equation}
+Then $\bc>a_*$. For computable $T,B$, the bound is sharp among strictly positive completely monotone exchanges with explicit lower tail certificates, and their critical points are exactly the computable reals greater than $a_*$. Here the exchange is computable in $\ell^1$ and the certificates are supplied as in Theorem~\ref{thm:inverse}. For $J_r=1/r^2$,
+\begin{equation}
+ 0.5645<\bc<16.\label{eq:pure-bracket}
+\end{equation}
+\end{mainthm}
+
+\begin{proof}
+At any ordered $\beta$, write $m=m(\beta)$. We first prove the strict mean-field comparison
+\begin{equation}
+ \arctanh m<\beta Tm.\label{eq:strict-mf}
+\end{equation}
+Retain only one distance $r$ with $k=\beta J_r>0$. Its reference system splits into nearest-neighbour chains. The dimensionless field producing mean $u$ is
+\[
+ h_k(u)=\arsinh\left(e^{-2k}\frac{u}{\sqrt{1-u^2}}\right).
+\]
+This follows by differentiating the larger transfer eigenvalue $e^k[\cosh h+\sqrt{\sinh^2h+e^{-4k}}]$. At fixed $u$, $h_0(u)=\arctanh u$ and $\partial_kh_k(u)=-2\tanh h_k(u)>-2u$ for $k>0$.
+
+For completeness the GHS comparison needed here is as follows. Interpolate a reference kernel $K_0$ to the full kernel, with added dimensionless row $\tau$. In a periodic volume put $h(s)=\eps+(1-s)\tau u$. If its common mean is $M_s$ and susceptibility $\chi_s$, GHS gives
+$\Cov(\sigma_z,\sigma_i\sigma_j)\le M_s[\Cov(\sigma_z,\sigma_i)+\Cov(\sigma_z,\sigma_j)]$, hence
+$M'_s\le\tau(M_s-u)\chi_s$. An integrating factor keeps $M_s<u$ if $M_0<u$. Take the volume limit at positive $\eps$, then $\eps\downarrow0$. Therefore if the reference mean at field $\tau u$ is smaller than $u$, the full spontaneous mean is at most $u$.
+
+In the one-distance reference $\tau=\beta T-2k$. If $\tau m<h_k(m)$, this remains true for some $u<m$, a contradiction. Hence $\tau m\ge h_k(m)>\arctanh m-2km$, proving \eqref{eq:strict-mf}. Finite energy gives $m<1$. Let $m_{\mathrm{MF}}(x)$ be the positive root of $m=\tanh(xm)$ for $x>1$. Equation~\eqref{eq:strict-mf} and the necessary jump bound at $\bc$ imply
+$2\bc Bm_{\mathrm{MF}}(\bc T)^2>1$. This increasing continuous expression crosses one exactly at \eqref{eq:endpoint}, proving strict necessity.
+
+We give the sharpness argument explicitly. Fix $\beta>a_*$. Reserve a small row for the tail
+$B\int_0^x t e^{-rt}\dd t$, with rational $x>0$, and let $T_c$ be the remaining row. Choose $\theta<m_{\mathrm{MF}}(\beta T_c)$ with $2\beta B\theta^2>1$. This tail supplies the explicit bound
+$r^2J_r\ge B[1-(1+rx)e^{-rx}]$. Choose the strict constants in \eqref{eq:ordering-parameters}, then its finite collection of layers.
+
+Use geometric core $(T_c/2)(1-q)q^{r-1}$ with $q=1-1/(Qs)$, where $Q$ is a large integer and $s$ the number of sites in one cell. For cells at separation $0\le j\le D$, the core dominates a weaker coupling $a_j/s$, with $a_j$ chosen just below $(T_c/(2Q))e^{-(j+1)/Q}$, once $s$ is large. Choose $Q$ large, then $D/Q$ large, and these constants close enough to their bounds that
+$t_0=a_0+2\sum_{j=1}^Da_j$ satisfies $m_*=m_{\mathrm{MF}}(\beta t_0)>\theta$. The limiting geometric sum approaches $T_c$.
+
+In $n$ free cells, binomial counting as $s\to\infty$ concentrates the cell means $v_i$ at the maximizers of
+\[
+ \mathcal F_n(v)=\sum_i S(v_i)+\frac\beta2
+       \sum_{|i-j|\le D}a_{|i-j|}v_iv_j,
+\]
+where $S(v)$ is binary entropy. The bounds $(s+1)^{-1}e^{sS(v)}\le \binom{s}{s(1+v)/2}\le e^{sS(v)}$ prove concentration on any neighborhood of the compact maximizer set. If $F(z)=S(z)+\beta t_0z^2/2$, then $\mathcal F_n(v)\le\sum_iF(v_i)$, whereas the constant $m_*$ profile attains $nF(m_*)-C$, with $C$ independent of $n$. The scalar maxima are exactly $\pm m_*$. Thus at a maximizer only a bounded number of cells can have $||v_i|-m_*|>\eps$. Every maximizer has one common sign: taking absolute values improves unlike nonzero neighbours; a zero beside a positive neighbour is improved to first order, and connectivity propagates positivity. Entropy excludes endpoints $\pm1$.
+
+Fix the finitely many prescribed layers. The limits are taken in this order. First choose dyadic $n$ so large that the bounded number of exceptional cells is a negligible fraction of the smallest prescribed layer. Then, for that $n$, choose dyadic $s=s(n)$ so large that binomial concentration puts the cell means within the required distance of the maximizer set with probability close to one. Along such pairs $(n,s(n))$ with $n\to\infty$, the whole-block and all prescribed layer means obey \eqref{eq:homogeneous} with $m_*$ in place of $m$. The FK moment calculation of Lemma~\ref{lem:chain-test} gives a good block with probability arbitrarily close to one in the weaker system and hence in the physical geometric-core system. Its finite ordering test accepts at $\beta$. This proves the sharp infimum, with a single computable completely monotone exchange for each such construction. This sharpness argument does not use the record scales of Lemma~\ref{lem:homogeneous}: the finite cell calculation supplies the block input, and soundness of the ordering test uses only the positive-field ceiling proved at the end of that lemma's proof. Lemma~\ref{lem:homogeneous} enters Theorem~\ref{thm:endpoint} only through Theorem~\ref{thm:inverse}, in the computability of the critical points of certified exchanges.
+
+There are also certified centers with arbitrarily large critical points at the same $T,B$: send the tail cutoff $x\downarrow0$ and the geometric parameter $q\downarrow0$. They approach the row-$T$ nearest-neighbour chain in $\ell^1$. Its finite-set witness at any prescribed finite temperature persists for sufficiently close centers. The affine segment between two strictly bracketing centers preserves row, coefficient and complete monotonicity, and has common effective lower tail certificates. The two searches of Theorem~\ref{thm:inverse} make its critical point a computable continuous function. A computable target has a computable preimage: either some rational midpoint attains it, or strict bisection at every midpoint terminates. The preimage is thus found separately for each computable target.
+
+For the lower number in \eqref{eq:pure-bracket}, use $T=2\zeta(2)$, $B=1$ in \eqref{eq:endpoint}. Rational series and tail bounds, specified in Appendix~\ref{sec:reproduce}, prove $a_*>0.5645$. For the upper number, the pure chain at $\beta=16$ dominates Lemma~\ref{lem:coarse} with
+\[
+\begin{gathered}
+ z=32,\quad\gamma=4/5,\quad\gamma_0=9/10,\quad n_*=512,\\
+ R_*=522,\quad A_0=20000,\quad\delta_0=10^{-4},\quad D'_1=16.
+\end{gathered}
+\]
+The strict tests \eqref{eq:bridge-budget} and $6e^{-32}<10^{-4}/20000^2$ hold. They persist slightly below $16$, proving the strict upper bound.
+\end{proof}
+
+\begin{corollary}[Certified bracket for the unit inverse-square chain]\label{cor:pure-bracket}
+For $J_r=r^{-2}$,
+\[
+ \frac{631}{1000}<\bc<\frac{11544}{7225}=1.59778\ldots,
+ \qquad m\Big(\frac{11544}{7225}\Big)\ge\frac{17}{20}.
+\]
+\end{corollary}
+
+This bracket is computer-assisted, verified by two independently written programs. Its proof is Theorem~\ref{thm:bracket} in Appendix~\ref{app:bracket}. It sharpens the bracket \eqref{eq:pure-bracket}, which remains an independent proof that uses none of those programs:
+\begin{itemize}
+ \item the lower number $0.5645$ comes from the strict bound $\bc>a_*$ of Theorem~\ref{thm:endpoint} at $T=2\zeta(2)$, $B=1$; its only numerical input is one exact rational inequality, $a_*>0.5645$, checked by the standard-library verification of Appendix~\ref{sec:reproduce};
+ \item the upper number $16$ comes from the explicit coarse chain of Lemma~\ref{lem:coarse}.
+\end{itemize}
+
+\subsection{Degrees in the approach to the asymptote}
+
+\begin{mainthm}[An ineffective inverse-square limit]\label{thm:degrees}
+Fix rational $B,T>0$ and a c.e. set $H$. There is an exactly rational-valued computable exchange $J_r>0$, with a computable $\ell^1$ tail, such that
+\[
+ 2\sum_rJ_r=T,\qquad
+ r^{2+k}(-1)^k\Delta^kJ_r\to(k+1)!B\quad(k\ge0),
+ \qquad \bc\equiv_T H.
+\]
+All alternating finite differences are strictly positive. The least Turing degree computing a modulus for $r^2J_r\to B$, or enumerating true eventual lower certificates approaching $B$, is $\deg_T(H)$.
+\end{mainthm}
+
+\input{degree-construction}
+
+\subsection{Powers below two}
+
+\begin{mainthm}[Comparable powers]\label{thm:powers}
+Suppose $J$ is computable in $\ell^1$ and $cr^{-p}\le J_r\le Cr^{-p}$ for all sufficiently large $r$, where $1<p<2$ and $0<c\le C$. Then $\bc$ is finite and computable, $m(\bc)=0$, and $m$ is computable on $(0,\infty)$. The algorithms are uniform from the ordinary $\ell^1$ data and one rational triple $(c',p',R_0)$ with $c'>0$, $p'<2$ and $J_r\ge c'r^{-p'}$ for $r\ge R_0$, on the comparable-power promise. At fixed computable $T>0$ and $p\in(1,2)$, the possible onsets with row $T$ are exactly the computable reals greater than $1/T$.
+\end{mainthm}
+
+\begin{proof}
+Finiteness follows by the inverse-square sublattice comparison. Lemma~\ref{lem:homogeneous} applies with scale $N^{2-p}$. Since $r^2J_r$ eventually exceeds every desired $b$, at any ordered $t$ one can choose $2tb\theta^2>1$ with $\theta<m(t)$. Lemma~\ref{lem:chain-test} then supplies an ordering certificate. If $m(\bc)>0$, the same argument at $t=\bc$ would give a strict finite test persisting below $\bc$, a contradiction. Thus $m(\bc)=0$. The supplied lower triple computes cutoffs for every $b$ using $c'r^{2-p'}\ge b$. These upper certificates and \eqref{eq:dct} compute $\bc$. Quantitative lower bounds starting at zero, together with finite plus-box upper bounds, compute $m$ even across the continuous transition.
+
+For the exact spectrum use reflection-positive centers mixing normalized $r^{-p}$ with geometric hopping of row $T$. Write $D(k)=\sum_{r\ge1}2J_r(1-\cos kr)$ for the band of the kernel, with normalized integrals over $[-\pi,\pi]$. Their reciprocal band integral is computable, since the power contribution gives $D(k)\ge c|k|^{p-1}$ near zero by summing over $1/|k|\le r\le2/|k|$. The finite-torus infrared inequality \cite[(4.31), proof of Lemma~4.7]{bcc} implies $\bc\le\int1/D$. Its normalization here is $1/[\beta D(k)]$: divide the kernel by $T$ and use inverse temperature $\beta T$. Positive mixtures of $e^{-tr}$ are through-bond reflection positive, since their crossing quadratic form is a positive integral of squares. This checks the hypothesis for these centers.
+
+Here is the thermodynamic step for that use of the inequality. For a fixed finite-support zero-sum vector, torus sums converge by the integrable $|k|^{1-p}$ majorant. Below $\bc$, uniqueness and finite susceptibility follow from Proposition~\ref{prop:dct}. Subtract from a single-site vector the uniform vector on a long interval. Its spin mean square vanishes as that interval grows, by the finite susceptibility, and dominated convergence removes its Fourier transform. The infrared bound then gives $1\le\beta^{-1}\int1/D$ for every $\beta<\bc$, as asserted.
+
+Spread the geometric law and then let the power weight decrease to zero. Dominated convergence gives $\int1/D\to1/T$, so finite centers have onsets approaching $1/T$. At the other end let both the power weight and the geometric range tend to zero, approaching a nearest-neighbour chain. Any fixed finite-temperature disorder witness persists, so the finite onsets are unbounded. A segment between strictly bracketing centers retains the comparable-power bounds and their effective lower triple. Its critical point is computable by the preceding searches and continuous, either from their open witnesses or from multiplicative comparison. The pointwise computable-preimage bisection used in Theorem~\ref{thm:endpoint} realizes each computable target. The singleton test proves strict necessity above $1/T$.
+\end{proof}

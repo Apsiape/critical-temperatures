@@ -1,0 +1,83 @@
+\section{The exact spectrum on the Ising line}\label{sec:ising-spectrum}
+
+The finite-set criterion provides the upper restriction, and widely spread weak bonds give all its possible values.
+
+\begin{mainthm}[Ising critical inverse temperatures]\label{thm:ising-spectrum}
+For translation-invariant Ising pair ferromagnets with one spin per integer and $J\ge0$ computable in $\ell^1$, the finite critical inverse temperatures are exactly the positive left-c.e. reals. At a prescribed positive rational row sum $T=2\sum_rJ(r)$, they are exactly the left-c.e. reals $a>1/T$. A realizing interaction and its tail modulus can be constructed from a lower name of $a$; every coupling can be a positive rational, with $J$ strictly decreasing and discretely convex.
+\end{mainthm}
+
+\subsection{Necessity and finite-range computations}
+
+Each test \eqref{eq:phi} is computable. Its internal moments are finite sums and its omitted exterior weight is bounded by $\beta$ times an effective row tail. Strict inequalities can therefore be enumerated over rational $\beta$ and finite $S$. By \eqref{eq:dct} their running maxima give a lower name of every finite $\bc$. For $T>0$,
+\[
+ \varphi^J_{1/T}(\{0\})=2\sum_r\tanh(J(r)/T)<1.
+\]
+The strictness follows from any nonzero summand and $\tanh x<x$. Effective summability gives continuity in $\beta$, so $\bc>1/T$. The zero kernel has infinite onset.
+
+For a finite-range kernel $K$ let $\chi^K_F(b)=\sum_{x\in F}\av{\sigma_0\sigma_x}^{\free}_{F,b}$ on centered intervals, and let $\chi^K(b)$ be its increasing limit. This is finite and computable, uniformly in the finite kernel and $b>0$. Indeed, let $d$ bound the range and $p_*<1$ bound the edge parameters. The FK graph is dominated by independent edges of probability $p_*$. A cut has at most $d(d+1)/2$ crossing edges. Cuts spaced $2d+1$ apart involve disjoint edges, giving an effective geometric arm bound with empty-cut probability at least $(1-p_*)^{d(d+1)/2}$. The same argument bounds boundary influence: reveal the upper configuration from the boundary strips, couple ordered free and wired laws, and draw identically on any region isolated by closed upper cuts. Thus finite inner correlations converge effectively and their two-point tails are effectively summable. This computes $\chi^K$ and also proves $\varphi_b^K([-n,n])\to0$ effectively. A finite transfer matrix gives the same algorithm.
+
+\begin{lemma}[Amplification by distant weak bonds]\label{lem:amplification}
+Let $K$ have range $d$, let $b,\lambda>0$, and suppose $b\lambda\chi^K(b)>1$. On $d<r\le M$ put
+\begin{equation}
+ L_M(r)=\frac{\lambda(M+1-r)}{(M-d)(M-d+1)},
+ \qquad 2\sum_rL_M(r)=\lambda.\label{eq:triangle}
+\end{equation}
+For every $\chi_0<\infty$ and all sufficiently large $M$, some finite free interval has susceptibility greater than $\chi_0$ for $K+L_M$ at $b$.
+\end{lemma}
+
+\begin{proof}
+Choose a fixed radius $r_0$ for which the mean size $\bar s$ of the seed's free $K$-cluster in its radius-$r_0$ window satisfies $b\lambda\bar s>1$. The $K+L_M$ FK law dominates independent free $K$ interiors together with independent added edges of probabilities $p_\ell=\tanh(bL_M(|\ell|))$. The bound is the minimum FK insertion probability, applied to a second parallel edge and then combining the two couplings. Write $u_M=\max p_\ell\to0$ and $t_M=\sum_{\ell}p_\ell\to b\lambda$, the sum taking both signs.
+
+Explore an ideal branching process: each particle samples a fresh radius-$r_0$ free cluster, and each of its sites proposes children at all allowed displacements with probabilities $p_\ell$. Its offspring mean is $\bar s t_M>1$ eventually. For fixed depth, the total number $T_*$ of particles has a second moment bounded uniformly in $M$, since the cluster size is bounded and a sum of independent Bernoulli trials has bounded first and second moments here. Choose a depth whose expected generation size exceeds $\chi_0+3$, then a fixed cap $U$ with $\E[T_*\one_{T_*>U}]<1$.
+
+Call a proposal a collision if its center is within $4r_0+2$ of an old or simultaneously proposed center. Before the cap, its probability is $O_{U,r_0,b\lambda}(u_M)$. For old centers, the union of forbidden neighborhoods has bounded size and each trial has probability at most $u_M$. For simultaneous proposals, sum one trial's probability and bound the sum of trials landing within a bounded neighborhood of its target by a constant times $u_M$; the first sum is bounded by $(2r_0+1)t_M$. Repeat this over at most $U$ windows.
+
+On collision-free histories the windows are disjoint. Reveal the actual internal FK edges in the next window; conditional on everything already revealed, its law is a mixture of partitions and dominates a fresh free sample. Use that lower sample for the next proposals. The added Bernoulli variables are on fresh unordered pairs: any repeated pair would target an earlier window and would have been a collision. Dummy independent trials may be used for these discarded proposals. Hence the ideal marginal is preserved and its collision-free children are distinct vertices connected in the actual graph. The whole capped exploration fits in a deterministic interval of radius $(k+1)(M+2r_0+2)$, where $k$ is its depth. Removing capped histories costs less than one in expected size, and collisions cost at most $U\,O_U(u_M)<1$. The actual mean cluster size exceeds $\chi_0$. All comparisons concern finite graphs.
+\end{proof}
+
+\subsection{An induction with permanent disorder witnesses}
+
+First allow the row sum to vary. From the lower name choose rationals $0<l<z_1<z_2<\cdots<a$ tending to $a$. Such a strictly increasing sequence is obtained by damping running lower approximations toward a fixed smaller bound. Start with $K_0(1)=1$ and a rational budget $B_1>2/l$. At stage $s$ maintain
+\begin{equation}
+ z_{s+1}B_s\chi^{K_{s-1}}(z_{s+1})>1,\label{eq:invariant}
+\end{equation}
+where $B_s$ bounds all future row mass. With $K=K_{s-1}$ choose rational
+\[
+ \frac{1}{z_{s+1}\chi^K(z_{s+1})}<\lambda<
+ \min\left(B_s,\frac{1}{z_s\chi^K(z_s)}\right).
+\]
+This open interval is nonempty by \eqref{eq:invariant} and monotonicity. Choose $0<B_{s+1}\le2^{-s}$ with $\lambda+B_{s+1}<B_s$ and $z_s(\lambda+B_{s+1})\chi^K(z_s)<1$. Then choose a centered $S_s$ so that
+\[
+ \varphi^K_{z_s}(S_s)+z_s(\lambda+B_{s+1})\chi^K(z_s)<1.
+\]
+These are effective strict searches by the finite-range computation.
+
+Append \eqref{eq:triangle} beyond the current range, choosing $M$ and a centered free interval $F_s$ with
+\begin{align}
+ \varphi^{K+L_M}_{z_s}(S_s)
+       +z_s B_{s+1}\chi^{K+L_M}_{S_s}(z_s)&<1,\label{eq:permanent}\\
+ \chi^{K+L_M}_{F_s}(z_{s+1})&>\max\{s,2/(lB_{s+1})\}.\label{eq:large-chi}
+\end{align}
+For fixed $S_s$, internal new coefficients tend to zero, and the added outgoing $\tanh$ weight per site is at most $z_s\lambda$. Thus the first inequality holds for all sufficiently large $M$. Lemma~\ref{lem:amplification} gives the second. Dovetail finite tests to find both. Require also $M>\operatorname{diam}S_s+d+1$, the first new value at most half the old last value, and the new decrement at most half that old value. Set $K_s=K+L_M$ and $d_s=M$. Equation~\eqref{eq:large-chi} establishes \eqref{eq:invariant} at the next stage.
+
+Every distance is assigned a rational value once and for all. The row remaining beyond $d_s$ is at most $B_{s+1}$, so the limit $J$ is computable in $\ell^1$. Each triangular band decreases strictly and ends at a value equal to its decrement. At a join the new first value is at most half the old last value $c$; the join decrement lies between $c/2$ and $c$, while the preceding decrement is $c$ and the new decrement is at most $c/2$. Thus the whole sequence is positive, strictly decreasing and convex.
+
+All later bands are outside $S_s$. Its internal correlations never change, and their additional outgoing weight is at most $z_s B_{s+1}$. Hence \eqref{eq:permanent} is a permanent witness for $\bc\ge z_s$, giving $\bc\ge a$. At $a$, \eqref{eq:large-chi} and monotonicity make finite free susceptibilities unbounded. They are bounded by the infinite plus susceptibility. Proposition~\ref{prop:dct} therefore rules out $a<\bc$. This proves $\bc=a$.
+
+\subsection{Spending exactly a prescribed row sum}
+
+For rational $T>0$ and $a>1/T$ choose $z_1>1/T$, a small rational $c>0$ with $z_1(T-2c)>1$, and $K_0(1)=c$, $B_1=T-2c$. Now $B_s$ is the exact unspent row. A preliminary band makes the two budgets compatible with exact spending.
+
+At entry to stage $s$, append a triangular band of row mass $\gamma\in[0,B_s]$ on a fixed interval $(d,d']$, calling the result $K(\gamma)$. Choose $d'$ large enough that even mass $B_s$ satisfies the convex-join bounds. For fixed finite range $\chi^{K(\gamma)}(t)$ is continuous and computable in $\gamma$, uniformly on this compact interval, by the uniform empty-cut estimate. Define
+\[
+ g_t(u)=tu\chi^{K(B_s-u)}(t),\qquad 0\le u\le B_s.
+\]
+The functions are continuous, vanish at zero, and $g_{z_s}(u)<g_{z_{s+1}}(u)$ for $u>0$. By the invariant $g_{z_{s+1}}(B_s)>1$. At the infimum of the open set where the upper function exceeds one, its value is one and the lower function is strictly smaller. Nearby points therefore give a rational $\lambda\in(0,B_s)$ with
+$g_{z_s}(\lambda)<1<g_{z_{s+1}}(\lambda)$. Choose rational $0<B_{s+1}\le2^{-s}$ so small that $\gamma=B_s-\lambda-B_{s+1}>0$ and
+\[
+ z_s(\lambda+B_{s+1})\chi^{K(\gamma)}(z_s)<1
+ <z_{s+1}\lambda\chi^{K(\gamma)}(z_{s+1}).
+\]
+Use $K(\gamma)$ as the base of the preceding construction and append the diffuse band of mass $\lambda$. Together the two bands spend exactly $B_s-B_{s+1}$. Previous witnesses retain their reserved future mass and have no new internal bonds. The limit has row exactly $T$, with the same effective tail and shape conclusions. This proves the fixed-row assertion and completes Theorem~\ref{thm:ising-spectrum}.\qed
+
+For example a rational shift and scaling of $\sum_{e\in H}4^{-e-1}$ gives a positive left-c.e. target of the degree of any c.e. set $H$; separated digits allow membership to be recovered successively. The construction uses an enumeration of $H$, never its membership oracle. Its distant bands are a special feature of the interaction, and the conclusion concerns its infinite-volume onset.
