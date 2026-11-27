@@ -2,7 +2,7 @@
 
 ## Ising pair ferromagnets and ideal Bose gases
 
-Seth Douglas and Nidhal Mghirbi. Preprint, version 1.0.0, November 2026. The Zenodo archive DOI is added to this file after release.
+Seth Douglas and Nidhal Mghirbi. Preprint, version 1.0.0, November 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24613542) (all versions); version 1.0.0: [10.5281/zenodo.24613543](https://doi.org/10.5281/zenodo.24613543)
 
 ## Abstract
 
@@ -51,6 +51,6 @@ The expected final line is `PASS: all finite arithmetic verifications` (Python 3
 
 ## Citation and license
 
-Douglas, Seth, and Nidhal Mghirbi (2026). *Which critical temperatures are computable? Ising pair ferromagnets and ideal Bose gases*. Version 1.0.0. [Repository](https://github.com/Apsiape/critical-temperatures) · [Citation metadata](CITATION.cff)
+Douglas, Seth, and Nidhal Mghirbi (2026). *Which critical temperatures are computable? Ising pair ferromagnets and ideal Bose gases*. Version 1.0.0. [Archive DOI](https://doi.org/10.5281/zenodo.24613542) · [Repository](https://github.com/Apsiape/critical-temperatures) · [Citation metadata](CITATION.cff)
 
 Paper and documentation are licensed under CC BY 4.0; the programs under MIT or Apache-2.0, at your option. [Licensing details](RIGHTS.md)
