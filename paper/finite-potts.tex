@@ -1,0 +1,211 @@
+\section{Computable Potts onsets}\label{sec:potts}
+
+All interactions in this section have finite alphabets, finite range and finite rational energies, with no forbidden configurations. Onsets concern strict inequalities in inverse temperature. The algorithms are uniform in the finite presentation, including the displayed geometric hypotheses and the requested rational bracket width.
+
+
+\subsection{Reflection-compatible agreement rewards}\label{sec:potts-models}
+
+\begin{mainthm}[Reflection-compatible Potts rewards]\label{thm:potts}
+On $V=\mathbb Z^d\times F$ with $F$ finite, give each vertex a color in $\{1,\ldots,q\}$, with $q\ge2$ an integer. Sum translates of finitely many terms $-J_A\mathbf1\{\sigma\text{ is constant on }A\}$, with $J_A>0$ rational and $2\le|A|<\infty$. Parallel terms are allowed. The graph joining vertices that share a term is connected. The presentation supplies the following geometry.
+
+\begin{enumerate}
+\item A marked type $o$ has a pair bond of strength $J_i$ to its unit translate by $e_i$ in each of the first $k$ directions, $3\le k\le d$. Distinguish one such bond orbit per direction.
+\item The remaining list is invariant, with weights, under the reflections in half-integer coordinate planes perpendicular to those $k$ axes. Reflections preserve types. Every remaining support that crosses such a plane is itself invariant under that reflection.
+
+\end{enumerate}
+Packing the types into one cell gives a finite-alphabet interaction on $\mathbb Z^d$. There is a uniformly computable $0<C<\infty$. Below $C$ there is a unique Gibbs law and the two-point function of the centered color $M=(q\mathbf1\{\sigma=1\}-1)/(q-1)$ decays exponentially in distance, uniformly over sites. Above $C$ there are translation-invariant Gibbs laws with different one-site color means, including a positive color-1 mean. For an observable odd under swapping 1 and 2, take $\mathbf1\{\sigma=1\}-\mathbf1\{\sigma=2\}$, which has opposite means in the two corresponding states. The algorithm returns rational closed brackets of any requested width.
+\end{mainthm}
+
+This class includes every cubic nearest-neighbor $q$-state ferromagnet in $d\ge3$ with positive rational directional strengths. Agreement rewards on elementary plaquettes and cubes are also allowed, as are arbitrary finite-range equality terms within each slice of fixed first three coordinates. Only one type needs the distinguished bonds. The agreement terms admit a probability distribution on connected clusters. The three distinguished directions give an independent control on the variance of a color average.
+
+\textbf{Main estimate.} Let $B$ be a cube of dyadic side $n$ in a marked $k$-dimensional sheet. For a finite free domain $D$ containing it put $A_D(B)=|B|^{-2}\sum_{x,y\in B}\phi_D^f(x\leftrightarrow y)$. With $\theta_o^w$ the infinite wired probability that the marked vertex has an infinite physical arm, at every $\beta>0$
+
+\begin{equation}\label{eq:potts-1}
+(\theta_o^w)^2\ \ge\ A_D(B)-\frac{16qk^2}{\beta J_*n^{k-2}},\qquad J_*=\min_{i\le k}J_i.
+\end{equation}
+
+A positive right side is a finite witness of order. At each $\beta>C$ there are $n,D$ for which it is positive.
+
+The local-average infrared comparison follows Duminil-Copin--Tassion \cite[Lemma~4 and equations~(6)--(10)]{dtlocality}. We give the reflection and dyadic-flow argument below, keeping a finite free-box probability in the certificate. The reflection method originates with Fr\"ohlich, Simon and Spencer \cite{fss}. Pfister and Velenik's random-cluster representation of the Ashkin--Teller model \cite{pfister-velenik} is the closest precedent for the coupled-layer expansion of Theorem~\ref{thm:potts-layers}. Many-body Potts interactions and their random-cluster processes were studied by Grimmett \cite{grimmett-many}; the expansion and comparisons needed here are proved below. The lower test uses Duminil-Copin--Raoufi--Tassion's monotone decision-tree inequality \cite[Theorem~1.1]{drt}, with the finite-type aggregation of Appendix~\ref{app:qt}.
+
+\subsection{Clusters, phases and regular temperatures}\label{sec:potts-clusters}
+
+The proof of Theorem~\ref{thm:potts} occupies the next three subsections.
+
+Expand each factor as $1+v_A\mathbf1\{\sigma\text{ constant on }A\}$ with $v_A=e^{\beta J_A}-1$. Each occupied connected component has one color. With free boundary the resulting weight is $q^{\#\mathrm{components}}\prod_{A\text{ occupied}}v_A$, and clusters receive independent uniform colors. With a monochromatic boundary identify its vertices and fix the color of that component, changing the wired color count by a constant factor. Tori also have the independent color rule. Arm events always use physical occupied terms. Wiring enters their weight only. Use vertex-induced hypergraphs and wire the vertices incident to any term leaving the domain.
+
+Conditional on all other occupations, a term meeting $j$ distinct current components after wiring has open odds $v_A q^{1-j}$. These odds increase with the occupied set, wiring and $\beta$. They imply positive association by the finite FKG lattice condition and stochastic comparisons by resampling with common uniform numbers in finite heat-bath chains. The chains are irreducible for $\beta>0$. Conditioning on an exterior induces a boundary partition by the component weight formula. On common coordinates the free laws increase and the wired laws decrease as boxes grow. Their limits $\phi^f,\phi^w$ are translation invariant by cofinality. At $\beta=0$ all occupations are zero.
+
+Write $\theta_i^b=\phi^b((0,i)\leftrightarrow\infty)$ for $b=f,w$. Each fixed path of distinct terms has open probability at least the product of $v_A/(v_A+q^{|A|-1})$. Positive association with an infinite arm shows that positivity travels along any finite path. Hence $C=\inf\{\beta:\theta_o^w(\beta)>0\}$ is common to all types. It is positive. In the incidence graph an infinite component gives simple paths with arbitrarily many distinct hyperedges. A path using $l$ such terms is open with probability at most $p_{\max}^l$, with $p_{\max}=\max_A(1-e^{-\beta J_A})$. There are at most $\Delta^{2l}$ paths, where $\Delta$ bounds both incidence degrees, and $p_{\max}\to0$ as $\beta\downarrow0$.
+
+The free and wired laws coincide at differentiability points of the scalar spin pressure $P(\beta)$. Normalize $\log Z$ by the number of cells. Cutting a box of side $L$ into side-$m$ boxes deletes $O(L^d/m)$ bounded energy, with a remainder of relative size $O(m/L)$. Tiling by independent boxes and then taking $m\to\infty$ makes the upper and lower limiting pressures coincide. Fixing the boundary costs $O_\beta(L^{d-1})$ in log partition function by the number of boundary vertices and affected bounded terms. The common limit $P$ is convex. Finite derivatives are sums per cell of $J_A$ times the agreement probability. Given colors, a satisfied term is opened independently with probability $p_A=1-e^{-\beta J_A}$. The derivative limits are therefore
+
+\[
+U_b=\sum_{A\text{ per cell}}(J_A/p_A)\,\phi^b(A\text{ open}).
+\]
+
+Indeed each bulk term is bracketed by its infinite marginal and that in an enclosing centered box of fixed size with the same boundary convention. Ignore the vanishing boundary fraction, then enlarge the enclosing box. At differentiability the left and right pressure secants squeeze both derivative limits to $P'(\beta)$. Every term of $U_w-U_f$ is nonnegative with positive coefficient. All single-coordinate marginals coincide. In a monotone coupling there is almost surely no differing coordinate, so the laws agree. Given $\beta>C$, choose a differentiability point $t\in(C,\beta)$ using convexity. Then $\theta_o^f(\beta)\ge\theta_o^f(t)=\theta_o^w(t)>0$.
+
+There is at most one infinite cluster in the free law. Use the Burton--Keane uniqueness theorem for invariant insertion-tolerant site percolation on an amenable quasi-transitive graph. Take the overlap graph whose vertices are the hyperedges, with adjacency when two hyperedges intersect. It is connected, locally finite and has finitely many cell-translation orbits. Boxes of cells are F\o lner sets by finite range. The quasi-transitive cell-translation action is unimodular. The uniform conditional lower bound for opening a term passes to the limit, giving insertion tolerance. Infinite components correspond in both descriptions. We use the invariant insertion-tolerant uniqueness theorem on amenable quasi-transitive graphs \cite[Section~5, second paragraph, recalling Lyons--Peres, Theorem~7.9]{grimmett-li}; alternatively the encounter-point argument of Burton--Keane \cite{burton-keane} applies on these finite-range periodic overlap graphs. 
+
+Positive association of two infinite-arm events now gives $\phi^f(x\leftrightarrow y)\ge(\theta_o^f)^2$ for marked $x,y$. For a fixed pair the finite free probabilities of physical connection converge to this value of the connection probability. They are upper bounded by the infinite probability. For a matching limit inferior confine paths to a fixed inner box, enlarge the outer box on this cylinder event, then enlarge the inner box.
+
+In a color-1 boundary box the mean of $M_v$ equals the probability of a physical path to that boundary. For roots of type $i$ with distance to the boundary tending to infinity this converges to $\theta_i^w$. Domain comparison gives the infinite arm as a lower bound. For an upper bound test an arm to a fixed inner radius in a centered wired ball contained in the domain, enlarge the enclosing ball, then increase the inner radius. The estimates hold uniformly for translated roots away from the boundary. Averaging bulk translates and taking a weak limit gives a translation-invariant Gibbs law with that mean. Finite range passes the DLR equations to the limit. Other monochromatic choices permute colors. Section~\ref{sec:potts-lower} treats all Gibbs laws below $C$.
+
+\subsection{The upper certificate}\label{sec:potts-upper}
+
+Use a torus of common dyadic side $N$ so large that interaction supports embed without wrap-around identifications within a support. Assign to color $a$ the centered vector $S_a=e_a-q^{-1}\mathbf1$ in the $(q-1)$-dimensional zero-sum subspace of $\mathbb R^q$. Then $|S_a-S_b|^2/2=1-\mathbf1\{a=b\}$. Write the distinguished pair energies, up to constants, as $J_i|S_x-S_y|^2/2$. In just these terms replace $S_x$ by $S_x-h_x$ at every marked vertex, with arbitrary vectors $h_x$ in the same subspace. Denote the resulting partition sum by $Z(h)$.
+
+\textbf{Gaussian domination.} $Z(h)\le Z(0)$. To prove it, bisect the torus by a pair of opposite bond planes perpendicular to a distinguished axis. A support of bounded diameter cannot cross both planes when $N$ is sufficiently large. The product of residual factors across the cut is a positive semidefinite kernel on the two reflected half-configurations. Indeed each crossing support is $A_+\cup rA_+$. Its factor is $1+v_A\sum_a f_a(s_+)f_a(rs_-)$ where $f_a$ says that all of $A_+$ has color $a$. This is a Gram kernel. Products of such kernels are Gram kernels by taking tensor products. Each crossing shifted pair gives a Gaussian kernel in the two vectors $S-h$. The kernel $\exp(-c|u-v|^2)$ is positive semidefinite, as follows by separating the factors $\exp(-c|u|^2)\exp(-c|v|^2)$ and expanding $\exp(2c u\cdot v)$ in tensor powers with nonnegative coefficients. Use the enlarged half-configuration consisting of spins and shift values. All remaining factors are functions of one half, with the same rule on the reflected half by hypothesis. Applying Cauchy--Schwarz to the two weighted sums of their Gram vectors gives
+
+\[
+Z(h)^2\le Z(h^+)Z(h^-),
+\]
+
+where $h^\pm$ reflect the retained half into the other. This argument accommodates arbitrary residual terms entirely inside either half.
+
+Subtract independent constant shifts on each distinguished sheet to give $h$ sheetwise mean zero. The finite-dimensional continuous function $Z$ attains its maximum there. If centered shifts escape to infinity, some distinguished edge difference becomes unbounded along a subsequence, and the product of the shifted Gaussian factors tends to zero uniformly over the finite spin set along that subsequence. Equivalently all superlevel sets $Z(h)\ge Z(0)>0$ are bounded, since each edge difference is bounded on that set. Among maximizers pick one with the most zero distinguished gradients. If one gradient is nonzero, use the bisection through this bond. Both reflected choices also maximize $Z$. Summed over the two choices the number of interior zero gradients doubles, and every crossing gradient becomes zero in both. Hence some choice has strictly more zero gradients, a contradiction. A sheetwise constant field gives $Z(0)$.
+
+For one spin component $s_x$ along a unit vector and a scalar test field $h$, differentiate $Z(th)/Z(0)$ twice at zero. With $L$ the positive weighted graph Laplacian on the distinguished bonds, this gives
+
+\begin{equation}\label{eq:potts-2}
+\mathbb E_{\rm tor}\!\left[\left(\sum_x s_x(Lh)_x\right)^2\right]
+       \le\beta^{-1}\langle h,Lh\rangle.
+\end{equation}
+
+Here and below the expectation on the left is of the \textbf{square of the random variable}. Indeed the exponential ratio inside the expectation is $\exp(\beta t\sum s_x(Lh)_x-\beta t^2\langle h,Lh\rangle/2)$ and its second derivative at a maximum is nonpositive.
+
+In one sheet let $f_n$ be the uniform probability on $B=[0,n)^k$ and $f_N$ uniform on the whole sheet. Take $v=f_n-f_N$ there and zero on other sheets. There is a solution $Lh=v$ since the sum vanishes on each component. For any oriented edge flow $I$ of divergence $v$,
+
+\[
+\langle h,Lh\rangle=\sum_e I_e\nabla_e h
+ \le\big(\sum_e I_e^2/J_e\big)^{1/2}\langle h,Lh\rangle^{1/2}.
+\]
+
+Here orientations are chosen so divergence and gradient are adjoints. We build such a flow explicitly. From a uniform rectangle with side $m$ in the direction to be doubled, volume $V_0\ge m^k$, move half the mass at each vertex $m$ steps along that coordinate axis, leaving half in place. This makes the mass uniform on the doubled rectangle. Each edge carries at most $m/(2V_0)$, and at most $2V_0$ edges carry flow. Its squared weighted norm is at most $m^{2-k}/(2J_*)$. Apply this in each of $k$ directions to turn side $m$ into side $2m$, and use scales $m=n,2n,\ldots,N/2$. Divergences telescope. The triangle inequality for the weighted norm and $2^{1-k/2}<3/4$ give
+
+\begin{equation}\label{eq:potts-3}
+\sum_e I_e^2/J_e\le 16 k^2 n^{2-k}/J_* .
+\end{equation}
+
+This avoids taking the limit of a conditionally specified Fourier integral or computing a lattice Green function.
+
+Sum \eqref{eq:potts-2} over an orthonormal basis of the color subspace. On the torus, independent cluster coloring gives $\mathbb E(S_x\cdot S_y)=(1-1/q)\phi_{\rm tor}(x\leftrightarrow y)$. The scalar covariance matrix on the marked sheet has constant row sums by translation invariance. Expanding the square for $v=f_n-f_N$ therefore subtracts exactly the whole-sheet mean connection probability from the block mean. Equations \eqref{eq:potts-2}--\eqref{eq:potts-3} imply
+
+\[
+A_{\rm tor}(B)-N^{-k}\sum_{y\text{ in sheet}}\phi_{\rm tor}(o\leftrightarrow y)
+ \le 16 q k^2/(\beta J_*n^{k-2}).
+\]
+
+Here $o$ in a connection event abbreviates the marked vertex at the coordinate origin. Domain comparison gives $A_{\rm tor}(B)\ge A_D(B)$ for any fixed embedded $D$. Fix a graph-distance radius $R$. For $y$ with the $R$-balls about $o,y$ disjoint and separated by more than one graph step, a connection implies a physical arm from each center to its respective sphere. Each arm has conditional probability at most the wired ball arm probability $u_R$ given all terms outside that ball. The two events depend on disjoint term sets, so iterated conditioning bounds their intersection by $u_R^2$. At most a fixed number (depending on $R$) of sheet vertices are too close, uniformly on sufficiently large tori. Take $N\to\infty$ through powers of two, then $R\to\infty$. As in Section~\ref{sec:potts-clusters}, $u_R\to\theta_o^w$, proving \eqref{eq:potts-1}.
+
+For completeness at $\beta>C$, first choose a dyadic $n$ so that the error in \eqref{eq:potts-1} is smaller than $(\theta_o^f)^2/2$. For this fixed block all infinite free connections are at least $(\theta_o^f)^2$, so enlarging $D$ eventually makes $A_D(B)$ strictly exceed the error. The argument does not use free/wired equality at the trial point. Finiteness of $C$ itself follows already by taking $n=1$, when $A_D(B)=1$, and taking $\beta>16qk^2/J_*$.
+
+\subsection{The lower certificate and uniform subcritical control}\label{sec:potts-lower}
+
+Let distance be in the graph joining all vertices of each hyperedge (the clique graph). Write $B_j(x),S_j(x)$ for a ball and sphere. Fix a rational $b>0$. For a representative of type $a$ put
+
+\[
+t_n^a(s)=\phi^w_{B_{2n}(a),s}(a\leftrightarrow S_n(a)),\quad
+ t_0^a=1,\quad H_n=\sum_a t_n^a,\quad \Sigma_n=\sum_{j=0}^{n-1}H_j .
+\]
+
+First-hit paths to $S_n$ are determined by the terms in $B_n$: a term encountered from $B_{n-1}$ has \emph{all} vertices in $B_n$. Domain comparison and nested radii give $t_n^a\downarrow\theta_a^w$. For the upper-limit inequality fix an inner arm radius, enlarge the outer ball, then increase the inner radius. The functions are nondecreasing in $s$ and differentiable for $s>0$.
+
+Set $h_0=\max |A|$ and $W=\max_x\sum_{A\ni x}J_A$. For $0<s\le b$, we claim
+
+\begin{equation}\label{eq:potts-4}
+H_n'(s)\ \ge\ c_b\,nH_n(s)/\Sigma_n(s),\qquad
+ c_b=e^{-bW}/(4h_0 b).
+\end{equation}
+
+Fix a root $a$ and $f=\mathbf1\{a\leftrightarrow S_n(a)\}$ in the ambient wired law $\mu$ on $B_{2n}(a)$. For each $j=0,\dots,n-1$ start with all of $S_j(a)$ discovered. Query every unqueried hyperedge inside $B_n(a)$ that meets a discovered vertex in a fixed deterministic order. An occupied query discovers all vertices in that term. Stop when no such query remains. The queried open hypergraph contains the full connectivity relation among the discovered vertices, including connections between different initial seeds. Its outgoing boundary is closed. Any path realizing $f$ crosses $S_j$, hence the exploration decides $f$. The revealment of a term is bounded by the sum over its vertices $x$ of the probabilities that $x$ connects physically to $S_j(a)$. A vertex of distance $l$ from $a$ then has an arm of length at least $|l-j|$. As $j$ varies, each distance occurs at most twice. When $l=n$, the distances $1,\ldots,n$ have total arm probability at most that for $0,\ldots,n-1$. Thus the sum of revealments is at most
+
+\[
+2h_0 \max_{x\in B_n(a)}\sum_{i=0}^{n-1}\mu(x\leftrightarrow S_i(x))
+ \ \le\ 4h_0\Sigma_n .
+\]
+
+For the second inequality, the arm probabilities decrease with $i$. Twice their sum up to $\lfloor(n-1)/2\rfloor$ bounds the entire sum. For those $i$, $B_{2i}(x)\subset B_{2n}(a)$ and domain comparison bounds the individual arm by $t_i^{\mathrm{type}(x)}$.
+
+The external probabilistic inequality used here is DRT, Theorem 1.1, for a monotonic measure on a finite Boolean cube. For a decision tree deciding an increasing indicator, its variance is at most the sum of the revealment of each coordinate times its covariance with the indicator. The hyperedge conditional odds in Section~\ref{sec:potts-clusters} verify monotonicity. Sum this inequality over the $n$ trees and use nonnegative covariances. It gives
+
+\[
+\sum_A\operatorname{Cov}_\mu(f,\omega_A)
+ \ge n\,\mu(f)(1-\mu(f))/(4h_0\Sigma_n).
+\]
+
+Differentiating the finite weights multiplies these covariances by $J_A/(1-e^{-sJ_A})\ge1/b$. Closing all incident terms prevents any physical arm and has probability at least $\exp(-bW)$ by iterated conditioning. Summing over the root types proves \eqref{eq:potts-4}.
+
+For clarity, the consequence of the differential inequality is proved here. Write $f_n=H_n/c_b$, $D_n=\sum_{j<n} f_j$ and $f=\lim_n f_n$. Then $f_n'\ge nf_n/D_n$, and $f_0>0$ is constant. All $f_n$ are uniformly bounded by some $M$. On $[0,b]$ let $b_1$ be the infimum of the parameters for which $\limsup_n\log D_n/\log n=1$, with value $b$ if this set is empty. This limsup is in $[0,1]$ and is nondecreasing.
+
+If $s<u<v<b_1$, then $D_n(v)\le n^{1-\alpha}$ eventually for some $\alpha>0$. Integrating the logarithmic inequality first from $u$ to $v$ gives $f_n(u)\le M e^{-(v-u)n^\alpha}$. Thus $D_n(u)$ is bounded in $n$, say by $K$. Integrating again, from $s$ to $u$, gives $f_n(s)\le M e^{-(u-s)n/K}$. The functions are positive at positive parameter since paths can open, and zero-temperature-parameter endpoints follow by monotonicity. If $b_1<u<s\le b$, set $R_n=(\log n)^{-1}\sum_{i=1}^n f_i/i$. At a fixed parameter $R_n\to f$ by bounded convergence of logarithmic means. Its derivative is at least $(\log D_{n+1}-\log D_1)/\log n$, since $f_i/D_i\ge\log D_{i+1}-\log D_i$. Integrate from $u$ to $s$, lower bound the integrand at $u$, then take a subsequence along which the limsup at $u$ equals 1. This gives $f(s)-f(u)\ge s-u$. Taking $u\downarrow b_1$ gives $f(s)\ge s-b_1$.
+
+Consequently if $C<b$ then $b_1=C$: strictly below $b_1$ the infinite arm vanishes, and strictly above it the arm sum is positive. The endpoint possibilities follow by the same strict inequalities and monotonicity. If $C\ge b$, all $s<b$ have exponential decay in $n$. For $C<b$ we have in particular
+
+\begin{equation}\label{eq:potts-5}
+\sum_a\theta_a^w(r)\ge c_b(r-C),\qquad C<r\le b.
+\end{equation}
+
+
+\textbf{Warm witness.} For trial rationals $0<s<r<b$, accept $s$ as a lower bound when $H_n(r)<c_b(r-s)$ at some finite $n$. If $C\le s$, \eqref{eq:potts-5} contradicts this strict test. For every $0<s<C$ choose $r\in(s,C)$ rational and any rational $b>r$. Then $H_n(r)\to0$ and the test eventually succeeds. One need not identify or compute a subcritical decay constant.
+
+At subcritical $s$ the bound for a wired $R$-ball arm follows from the proved exponential estimate for $t_{\lfloor R/2\rfloor}^a(s)$ by domain comparison and first-hit inclusion. Constants can be taken common to the finitely many types. Every Potts spin boundary gives a cluster law dominated by the all-wired law. Indeed incompatible links between two pinned colors have open odds zero. For compatible links, count the free clusters absorbed when merging the incident components. Identifying all boundary components can only lower that count. This gives the required upper bound on one-term conditional odds for ordered configurations, hence domination by common-uniform finite heat-bath updates.
+
+For uniqueness, couple two colored-boundary cluster laws to a dominating all-wired law by exploring its physical clusters from the boundary. At each step query a term incident to the discovered set, keeping the other two openings below the wired opening with common uniforms. Conditional comparison for the revealed histories follows by applying the same heat-bath comparison on the as-yet-unqueried coordinates with previously opened terms contracted and previously closed terms deleted; pinned color incompatibilities only suppress openings. At termination every term crossing from the discovered set to its complement is closed in all three samples. Unqueried terms internal to that complement have the same free law, independently of the colored boundary. Couple their occupations and cluster colors identically. A disagreement on a fixed set requires a wired physical arm from it to the boundary, whose probability goes to zero. Applying the finite-volume DLR equations proves uniqueness without an invariance assumption. In the limiting free coloring the centered two-point function is $\phi^f(x\leftrightarrow y)/(q-1)$, as is seen by conditioning on whether the two colors belong to a common cluster. Subcritical exponential decay of the arm gives the same in the two-point function. Graph distance dominates cell sup distance divided by a fixed maximal cell displacement. The analogous calculation holds for the odd two-color contrast in Theorem~\ref{thm:potts}.
+
+\textbf{Algorithm.} Dovetail the lower test above and the positive-right-side test \eqref{eq:potts-1} over rational trial parameters, dyadic block sizes and enclosing finite boxes. All finite probabilities are finite sums with computable positive denominators, and strict inequalities are semidecidable by interval arithmetic. Every rational strictly below $C$ is accepted on the lower side and every rational strictly above it on the upper side. Retain any pair of accepted bounds in increasing order separated by less than the requested width. Density proves termination, also for rational $C$. The proof does not provide a feasible running time.
+
+\subsection{Coupled colour layers}\label{sec:potts-layers}
+
+\begin{mainthm}[Coupled colour layers]\label{thm:potts-layers}
+At each cell of $\mathbb Z^d$ put finitely many colors $\sigma^l$, with alphabet sizes $q_l\ge2$. A term of type $a$ has positive rational reward $J_a$ when, for each of its participating layers $l$, all the colors on the finite set $A_{a,l}$ agree within that layer. Otherwise its reward is zero. Sum negative rewards over translates of a finite list. Equality need never hold \emph{between} layers. Omit empty or one-site tests. Fix a measured layer $j$ whose deterministic hypergraph of equality sets is connected on $\mathbb Z^d$. Use the following reflection and bond conditions.
+
+\begin{itemize}
+\item In each of $k\ge3$, with $k\le d$, coordinate directions there is a distinguished pair term of strength $J_i$ requiring equality between the two neighboring cells in a set of layers $U_i$ containing $j$. Its reward is paid when the two $U_i$-tuples agree.
+\item The residual list is invariant under all unit bond-plane reflections in these directions. For a residual term straddling one of these planes, each of its participating equality sets is invariant under the reflection. The different layers can have different supports.
+
+\end{itemize}
+Then the ordering inverse temperature $C_j$ of the measured color is finite, positive and uniformly computable. Below it, in every Gibbs state the measured spin has zero centered mean and its two-point function obeys a common exponential bound at that temperature. Above it there are cell-translation-invariant states with nonzero, symmetry-selected means. Other layers may have their own transitions. For every nonempty set of measured layers satisfying the hypotheses individually, the onset of a product of centered one-site color contrasts, each nonzero at a chosen boundary color, is the maximum of their onsets. The subcritical conclusion for this product is an absolute exponential bound. One can take binary signs for all the contrasts.
+\end{mainthm}
+
+Here are the proof and constants. Expand every \emph{joint} reward as $1+v_a I_a$, with one Boolean occupation per translated term, $I_a$ the product of its layer agreement tests, and $v_a=e^{\beta J_a}-1$. With free or separately wired boundaries the cluster weight is
+
+\[
+\prod_l q_l^{k_l(\omega)}\prod_{a\text{ occupied}}v_a.
+\]
+
+Here $k_l$ counts components of the occupied equality sets \textbf{within layer $l$}. Given occupations, colors are sampled independently on free components, also independently across layers. Adding one occupied term multiplies the weight by $v_a\prod_l q_l^{1-b_l}$, where $b_l$ counts the distinct components it meets in participating layer $l$. This proves FKG, finite energy, monotonicity and boundary comparisons as in Section~\ref{sec:potts-clusters}. In the colored-boundary case incompatible additions are forbidden. Wiring all boundaries separately can only increase compatible odds, since in each layer it can only decrease the number of free color choices lost. Differentiability of the single scalar pressure again gives equality of the free and all-wired \emph{occupation} laws at regular temperatures: the discrete opening probability conditional on colors is $p_a I_a$, and all weights $J_a/p_a$ in the derivative are positive. The proof of Section~\ref{sec:potts-clusters} applies term by term.
+
+Define $\theta_j^{f,w}$ by physical infinite arms in layer $j$ under these extremal laws. In the overlap graph of the terms participating in $j$, two vertices are adjacent when their layer-$j$ supports intersect. Its occupied-site law has insertion tolerance, by the finite conditional opening bound even if all occupations outside this marginal are specified. Its amenability, connectivity and quasi-transitivity follow from the finite presentation and the connected layer-$j$ deterministic hypergraph. Thus the uniqueness import of Section~\ref{sec:potts-clusters} applies to this \textbf{single layer} regardless of percolation elsewhere. In particular, above the infimum $C_j$ of wired layer-$j$ percolation, regular-temperature comparison gives $\theta_j^f>0$ and fixed free two-point connectivities increase to values at least $(\theta_j^f)^2$.
+
+For the infrared estimate take a real function $u$ on the measured colors of uniform mean zero and uniform second moment 1. Its torus two-point function is exactly the layer-$j$ connection probability. On the $Q_i=\prod_{l\in U_i}q_l$ joint colors its squared Euclidean norm as a column vector is $Q_i$. The matrix
+
+\[
+J_i\,\mathrm{Id}_{Q_i}-(J_i/Q_i)uu^{\mathsf T}
+\]
+
+is positive semidefinite, by orthogonal projection onto the complement of $u$. Split the pair energy into a scalar bond $-(J_i/Q_i)u_xu_y$ and minus this residual kernel. The exponential of the residual kernel entrywise, with positive coefficient $\beta$ in the exponent, is a Gram kernel by the power-series and tensor-product argument of Section~\ref{sec:potts-upper}. Write the scalar bond as $(J_i/2Q_i)(u_x-u_y)^2$ plus the two compensating one-site terms. These remain in the undeformed half weights. Each crossing residual agreement term also has a positive semidefinite Boltzmann kernel. For each participating layer, the monochromatic indicator across the cut is a sum over its color of a half-indicator times its reflected copy. Their product is a Gram kernel, and adding the constant 1 to $v_a$ times this product preserves positivity. These facts give exactly the Schwarz reflection inequality in Section~\ref{sec:potts-upper} for shifts of the scalar bonds. With $J_*'=\min_i J_i/Q_i$, the bound \eqref{eq:potts-1} therefore holds with error $16k^2/(\beta J_*'n^{k-2})$ and with every connection taken in the measured layer. Fixed disjoint balls in the torus are bounded by the product of their \textbf{all-layer wired} measured arm probabilities by conditioning on disjoint internal term sets. The rest of the upper certificate, including finiteness by $n=1$, follows from Section~\ref{sec:potts-upper}.
+
+For the lower certificate take distances in the auxiliary cell graph joining every pair of cells occurring in the union of supports of a single term. This graph is used for distances only. Query a term only when its \textbf{measured-layer set} meets a discovered vertex. Open queries propagate only inside that layer's equality set. Explore all such queries, including those within the discovered set. A first-hit physical path visits each intermediate sphere in the auxiliary metric, and every term incident to a cell of $B_{n-1}$ has its entire support in $B_n$. Thus the algorithm of Section~\ref{sec:potts-lower} decides the measured arm. Its revealment sum obeys the same bound there with $h_0=\max_a |A_{a,j}|$, treating absent sets as empty. Covariances of even the unqueried auxiliary-only terms with the tested event are nonnegative. The finite derivative identity and the probability of closing all terms touching the root in the measured layer give \eqref{eq:potts-4} with $W$ the sum of their strengths. There is one cell orbit. The analytic proof of \eqref{eq:potts-5}, the warm witness, and the small-$\beta$ path count of Section~\ref{sec:potts-clusters} all apply. They use only measured-layer arms with all layers wired on the outside of the testing domain.
+
+Every spin Gibbs law can be augmented by opening satisfied joint tests independently. Finite-volume conditional comparison with all layers wired gives upper domination on increasing cylinder events in its occupation field, as in Section~\ref{sec:potts-lower}. Below $C_j$ the measured components are almost surely finite by the wired exponential arm bound. A finite measured component can be recolored uniformly independently of all other colors and occupations: conditional on the occupied constraints the finite recoloring has constant weight, and nothing prescribes equality between different layers. Hence the centered correlation in any state is its measured connection probability times the uniform second moment. Above $C_j$ all-monochromatic boundaries give the measured mean by a wired arm, and bulk averaging gives an invariant Gibbs state as in Section~\ref{sec:potts-clusters}. For the product claim, if one measured layer is subcritical, the contribution with distinct components at $x,y$ in that layer vanishes by independent coloring. The remaining contribution is bounded by the squared sup norm of the product times that layer's connection probability. Above the maximum onset, select boundary colors where each contrast is nonzero. Its finite-volume product mean is the product of those prescribed contrast values times the probability that \textbf{every} relevant layer reaches the boundary at the marked site. FKG gives a lower bound on that probability by the product of the respective wired arm probabilities. This persists in a translation-invariant limit and proves the product assertion.
+
+\subsection{A class of softened algebraic checks coupled to the measured spins}\label{sec:potts-groups}
+
+\begin{proposition}[Auxiliary subgroup tests]\label{prop:potts-groups}
+The same conclusions hold with an additional finite group letter $g_x\in G$ per cell. A reward test may, in addition to the color agreements of Section~\ref{sec:potts-layers}, require $g|_{D_a}\in H_a$, for a subgroup $H_a\le G^{D_a}$ given by its table on a finite set $D_a$. It can also consist only of such a subgroup test. Take the distinguished joint-color pair terms to be independent of $g$. For the residual list require reflection invariance as before. For each crossing test require its indicator on the two reflected half-assignments (including group letters) to be a positive semidefinite real kernel. This is a finite test on its support and reflection. In particular it holds for a crossing test requiring equality of a finite-valued function of the half-letters and the same function of their reflected partners. Checks internal to a slice of fixed first $k$ coordinates can use arbitrary finite subgroups. Energies, including those charging violation rather than rewarding satisfaction, are equivalent up to additive constants.
+\end{proposition}
+
+Here is a proof of the additional boundary and monotonicity facts. In a finite region the group assignments satisfying occupied checks form a subgroup $S$ of a finite direct product group. Free weights acquire the factor $|S|$. With the group boundary pinned to identity intersect $S$ with the subgroup fixing that boundary. If a further check is the inverse image $H$ of its local subgroup under coordinate projection, the multiplier in group count for opening that test is
+
+\[
+|S\cap H|/|S|=1/[S:S\cap H].
+\]
+
+If $S'\subset S$, the inclusion maps the left cosets of $S'\cap H$ in $S'$ injectively into the cosets of $S\cap H$ in $S$. Thus the count ratio increases under more occupied checks or identity pinning. It is bounded below by $1/[G^{D_a}:H_a]$. This argument needs no commutativity. With a prescribed nonidentity group exterior, feasible assignments lie in a left coset of the group of homogeneous solutions with identity exterior: choose any solution, and translate it to the identity. A new test is either incompatible or its relative count is the same homogeneous index ratio. The maximal all-identity, all-wired boundary therefore again dominates the occupation field in every admissible spin/group exterior.
+
+For nested domains the requisite comparison can be seen directly without projecting a uniformly distributed external spin onto independent boundary values. Conditional on a specified set of occupied exterior tests in a larger free, identity-pinned, or periodic system, the uniform group solutions project to a uniform subgroup on the smaller variables (all fibers of a finite-group homomorphism have equal size). The induced group restriction lies between no extra restrictions and fixing the entire inner boundary to identity. Indeed, any assignment on the smaller domain satisfying its internal checks and equal to identity on its interaction boundary extends by identity outside. With fixed nonidentity exterior the projection is a coset when feasible, with the same ordering of homogeneous subgroups. Open odds comparison, with the layer component factors of Section~\ref{sec:potts-layers}, now gives the free/wired limits, torus comparison and arbitrary conditional upper bounds. For clarity, take the inner boundary to include every vertex in a coordinate support of an exterior term meeting the inner region.
+
+The pressure derivative still counts the satisfaction of the \textbf{entire} joint test. The conditional opening probability is still $p_a I_a$, so regular-temperature equality of the two full occupation laws follows exactly as in Section~\ref{sec:potts-clusters}. The derivative identity for $t_n$ refers to the occupation weight $\prod v_a$; the group counts depend on occupations but not on $\beta$. The finite-energy lower bound above preserves insertion tolerance on the measured overlap graph, and the open probability is at most $p_a$, so closing the incident tests has the lower bound used in \eqref{eq:potts-4}. Enlarge the distance graph to join all cells in each full test support, including $D_a$. Then a measured first-hit step from $B_{n-1}$ involves only a test wholly contained in $B_n$. The decision tree and sharpness proof are unchanged. The residual crossing Boltzmann factor is the constant Gram kernel plus $v_a$ times the assumed positive semidefinite kernel, as required in Section~\ref{sec:potts-upper}. Given occupations, group assignments and color choices have a product law subject to their separate occupied constraints. In particular finite measured clusters can still be recolored conditionally independently in every Gibbs law. These arguments verify every use of geometry, comparison and coloring in Section~\ref{sec:potts-layers} and prove the extension.
+

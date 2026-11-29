@@ -1,12 +1,49 @@
 Which critical temperatures are computable?
-Ising pair ferromagnets and ideal Bose gases
+Uncomputable in long-range chains and with hard constraints, computable for finite-range Ising ferromagnets
 Seth Douglas and Nidhal Mghirbi
-Version 1.0.0, November 2026
+Version 2.0.0, November 2026
 
 The finite critical inverse temperatures of computable summable translation-
 invariant one-dimensional Ising pair ferromagnets are exactly the positive
 left-c.e. reals. Effective summability is part of the input. At prescribed
 positive rational row T, the range is exactly the left-c.e. reals above 1/T.
+
+For every left-c.e. T in (b(1),b(0)), Theorem K computes from a lower
+enumeration of T one translation-invariant finite-range hard-tile magnet on
+Z^2, with a finite tile alphabet and nearest-neighbour Ising bonds of
+strength 1 or 2, whose spin-ordering point is T. Here b(x) is
+the unique positive root of 2 beta (1+x)+log(tanh beta)=0. Below T every
+Gibbs law has uniform exponential spin-correlation decay; above T fully
+translation-invariant opposite ordered states exist. The assertion at T is
+limited to the periodic-fibre clause in the theorem. Every c.e. degree occurs,
+and dimension two is minimal for this finite-range spin-flip dichotomy.
+
+Theorems S and T replace each hard constraint by a finite rational penalty E
+per forbidden pattern. On tables built by the construction, whose hard shift
+is conjugate by a letter map to that of a fixed output of Theorem K, no
+algorithm computes the spin-ordering onset C_E from the table at any fixed
+rational E>0: neither one-sided approximation is uniform, and no algorithm has
+worst-case error below half of the window (b(1),b(0)). At E=1, on tables with
+the same bit image, strict disorder versus a positive magnetization gap at one
+fixed rational inverse temperature is undecidable; the ordered side is
+co-c.e.-complete. Also at E=1, every odd list of distinct rational fugacities
+inside the window is exactly the list of alternating transitions of one table,
+and one conjugate table is ordered at log(2)/2 and disordered at every other
+inverse temperature in [0,2/5]. One conjugate table has onset log(3)/3 at E=1
+and onsets tending to log(2)/2 as E increases to 1. Every onset these theorems
+determine exactly is computable.
+
+Theorems L-R give computable finite-energy onsets for reflection-compatible
+Potts and coupled agreement rewards (including cubic integer-q Potts in d>=3),
+measured planar colours with auxiliary equality/subgroup tests, and the stated
+annealed attractive tile environments. The physical-ray result assumes,
+besides supermodularity, increasing rewards or nonnegative Walsh coefficients.
+Theorem R assumes the strong palette size divides the alphabet size (always
+true for one strong colour).
+One finite-range finite-rational-energy magnet with a noncomputable single
+spin-ordering onset and the stated strict phases remains an open problem.
+Finite-energy uncomputable phase diagrams already exist, as discussed in the
+paper; the open problem asks for this single-cut form.
 
 For ideal gases of fixed positive rational density and total hopping, with
 effective summability and positive coordinate-neighbour hopping, the finite
@@ -42,8 +79,8 @@ specified monotone rings can have degree 0'. The grand-canonical ideal vacancy
 at density one is 1/2. For one fixed nearest-neighbour gas in three dimensions,
 computable nested slab sequences realize every finite limit-computable
 zero-mode onset at or above the cubic onset. The noncomputable information lies
-in specially chosen infinite-range tails or in the box sequence; these are
-infinite-volume assertions.
+in specially chosen infinite-range tails, a hard tile language, or the box
+sequence; these are infinite-volume assertions, not finite-data readouts.
 
 The theorem proofs are given in the text, including the finite-injury budgets
 and the singular-integral averaging construction. The external inputs are named
@@ -55,11 +92,21 @@ pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
 MiKTeX users may add -disable-installer.
 No bibliography processor, shell escape, or package installation is required.
 
-Run the exact finite arithmetic verifications with Python 3.10 or later:
-python3 programs/verify.py
-The program uses only the standard library and exact rational arithmetic and
-finishes in well under a second. Expected final line:
-PASS: all finite arithmetic verifications
+Run the exact finite arithmetic verifications with Python 3.10 or later
+(standard library only), from this directory. Use python3 where that is the
+name of the Python 3 interpreter.
+python programs/verify.py
+Expected final line: PASS: all finite arithmetic verifications
+
+python programs/new_checks.py
+Expected final line: PASS: all new finite arithmetic verifications
+
+Each block of checks prints PASS or FAIL with the number of checks it
+exercised; a failed check, or a block that exercises no checks, ends the run
+with FAIL. The new standard-library program certifies the displayed b(0), b(1)
+roundings by rational Taylor bounds and checks the layered polynomial, bit
+reversal, dyadic flow and annealed residual-score identities. The finite
+checks supplement the general proofs.
 
 The computer-assisted bracket has its own programs in programs-bracket/. They
 need Python 3.10 or later, and numpy for three of the seven programs.
@@ -67,6 +114,6 @@ programs-bracket/README.txt gives the exact commands, running times (about
 eight minutes in total) and expected outputs with their SHA-256 sums.
 
 main.pdf is the built paper; main.tex and its included sources form the complete
-source. Appendix A proves the quasi-transitive sharpness proposition, Appendix B
+source. The quasi-transitive appendix proves sharpness, the bracket appendix
 proves the computer-assisted bracket, and the reproducibility appendix describes
 each finite verification.

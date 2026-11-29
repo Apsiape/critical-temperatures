@@ -1,9 +1,9 @@
 {
-  "title": "Which critical temperatures are computable? Ising pair ferromagnets and ideal Bose gases",
+  "title": "Which critical temperatures are computable? Uncomputable in long-range chains and with hard constraints, computable for finite-range Ising ferromagnets",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
-  "publication_date": "2026-11-27",
+  "version": "2.0.0",
+  "publication_date": "2026-11-29",
   "creators": [
     {
       "name": "Douglas, Seth",
@@ -14,7 +14,7 @@
       "orcid": "0009-0005-6534-1118"
     }
   ],
-  "description": "Which critical inverse temperatures can a computable interaction have? For translation-invariant Ising pair ferromagnets on the integer line, with an effective summable tail, the finite values are exactly the positive left-c.e. reals. This answers Spandl's 2008 question. For ideal Bose gases with the same effective hopping data, positive coordinate-neighbour hopping and fixed positive rational total hopping and density, saturation points in dimensions one and two are exactly the left-c.e. reals above an explicit floor, and each value is realized by a hopping whose canonical condensation onset is that value. In dimensions at least three, saturation is computable. For finite-range periodic Ising pair ferromagnets with positive rational couplings in dimension at least two, a terminating algorithm computes the critical point; its lower search uses a proof, given here, of the quasi-transitive sharpness extension stated by Duminil-Copin, Raoufi and Tassion. A finite first moment gives a one-spin corollary. At inverse-square decay we prove saturation of the magnetization jump inequality, an open problem of Aizenman, Chayes, Chayes and Newman first claimed in a 2026 preprint by Bhattacharya. We also prove that the half-line and full-line critical points coincide there, answering a question of Berger, Johansson and Öberg. For couplings 1/r², a computer-assisted bracket, verified by two independently written programs, is 0.631 to 1.598. Lower tail certificates approaching the asymptotic coefficient make the critical point computable, while every c.e. degree can occur in the approach to a fixed coefficient. For long-range hopping, the infinite-volume limit of a canonical empty-site probability can have the degree of the halting problem. For one fixed three-dimensional nearest-neighbour gas, computable nested slabs realize every finite limit-computable zero-mode onset at or above the cubic onset.",
+  "description": "A model given by finite computable data has computable finite-volume quantities; is its critical temperature computable? We show that the answer depends on the model class, in terms of left-c.e. reals: numbers a computer can approximate from below, in general without ever knowing how close it is, such as Chaitin's halting probability Ω. On the integer line, the finite critical inverse temperatures of translation-invariant Ising pair ferromagnets with an effectively summable tail are exactly the positive left-c.e. reals, answering for this class a question of Spandl (2008). At finite range with rational couplings, critical points are computable for periodic Ising pair ferromagnets in d ≥ 2, nearest-neighbour integer-q Potts ferromagnets in d ≥ 3 and further finite-energy classes. With hard constraints, noncomputable values return: for every left-c.e. inverse temperature in an explicit interval, values built from Ω included, one translation-invariant finite-range model of Ising spins on a hard-constrained square-lattice tile layer, tiles and spins in equilibrium together, orders exactly above it, with uniformly exponentially decaying spin correlations in every Gibbs measure strictly below and two ordered translation-invariant states strictly above. With a fixed finite penalty per forbidden pattern instead, no algorithm computes these ordering points from the model data, even with worst-case error strictly smaller than half of that interval, and order can set in, disappear and return as the temperature falls; whether a single finite-range model with finite energies can have a noncomputable ordering point is open. Ideal Bose gases in one and two dimensions show the same phenomenon in their saturation points, with no interaction at all. These are infinite-volume statements; they give no way to read a noncomputable number from finite data.",
   "keywords": [
     "Ising model",
     "critical temperature",
@@ -25,16 +25,28 @@
     "Bose-Einstein condensation",
     "sharp phase transition",
     "random-cluster model",
-    "inverse-square interaction"
+    "inverse-square interaction",
+    "Potts model",
+    "hard constraints"
   ],
   "access_right": "open",
   "license": "cc-by-4.0",
   "language": "eng",
-  "notes": "Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.",
+  "notes": "Preprint. Version 2.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.\nPrevious version: 1.0.0 (10.5281/zenodo.24613543). Version 1.0.0 was titled \"Which critical temperatures are computable? Ising pair ferromagnets and ideal Bose gases\".",
   "related_identifiers": [
     {
       "identifier": "https://finite.works/papers/critical-temperatures/",
       "relation": "isDescribedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24613543",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/Apsiape/critical-temperatures/tree/v2.0.0",
+      "relation": "isSupplementTo",
       "scheme": "url"
     }
   ]

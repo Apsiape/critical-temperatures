@@ -1,0 +1,115 @@
+\section{Hard constraints and a prescribed ordering point}\label{sec:hard}
+
+A finite tile alphabet changes the finite-range question when some local patterns are forbidden. For $x\in[0,1]$, let $b(x)$ be the unique positive solution of
+\begin{equation}\label{eq:layered-root}
+ 2\beta(1+x)+\log\tanh\beta=0.
+\end{equation}
+The left side increases strictly from $-\infty$ to $+\infty$ as $\beta$ increases. Thus $b$ is continuous, strictly decreasing and uniformly computable from a name for $x$. In particular,
+\[
+ b(0)=\tfrac12\log(1+\sqrt2)\simeq0.440687,
+ \qquad b(1)\simeq0.304689.
+\]
+Here and throughout this section inverse temperatures are nonnegative.
+
+\begin{mainthm}[A hard-tile ordering point]\label{thm:hard}
+Let $T$ be left-c.e. with $b(1)<T<b(0)$. From any program enumerating rationals increasing to $T$ one can compute a finite alphabet $B$, a letter map $r:B\to\{0,1\}$ and a finite set $\mathcal F$ of forbidden finite patterns, defining a two-dimensional subshift of finite type $Y\subset B^{\Z^2}$. Put a tile $\tau_v\in B$ and a spin $\sigma_v\in\{-1,+1\}$ at every $v=(i,j)\in\Z^2$. A forbidden tile pattern has energy $+\infty$; on legal configurations the energy is
+\begin{equation}\label{eq:hard-energy}
+ H=-\sum_{\{v,w\}\text{ horizontal}}\sigma_v\sigma_w
+   -\sum_{v\in\Z^2}(1+r(\tau_v))\sigma_v\sigma_{v+(0,1)}.
+\end{equation}
+This is one translation-invariant finite-range interaction; its spin bonds are nearest-neighbour and their finite energy values lie in $\{-2,-1,1,2\}$. Configurations are elements of $Y\times\{-1,+1\}^{\Z^2}$; Gibbs measures are the DLR measures of \eqref{eq:hard-factor} on this space.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $\beta<T$, every Gibbs measure $\mu$, without an invariance assumption, is invariant under global spin flip. Conditional on its entire tile field, its spins have the unique Gibbs law of the selected layered Ising model. There are $C,c>0$, depending only on $(T,\beta)$, such that for all sites and all these measures
+\[
+ 0\le\mu(\sigma_v\sigma_w)\le C e^{-c\lVert v-w\rVert_1}.
+\]
+\item If $\beta>T$, there are two Gibbs measures $\mu^+,\mu^-$ invariant under every translation of $\Z^2$, exchanged by spin flip, with
+\[
+ \mu^+(\sigma_0)=-\mu^-(\sigma_0)>0,
+ \qquad \mu^+(\sigma_v\sigma_w)\ge m^2>0
+\]
+for all $v,w$, for some $m=m(T,\beta)>0$.
+\item The two cuts are
+\begin{align*}
+ T&=\inf\{\beta:\text{some Gibbs measure has }\mu(\sigma_0)\ne0\}\\
+  &=\sup\{\beta:\text{every Gibbs measure is flip invariant}\}.
+\end{align*}
+Every left-c.e. real in this interval occurs. In particular $T=u+(v-u)\Omega$ is allowed for rationals $b(1)<u<v<b(0)$ and a Chaitin halting probability $\Omega$, and every c.e. Turing degree occurs.
+\item At $\beta=T$ nothing further is asserted, except that if $T\ne b(x)$ for every rational $x$ (in particular if $T$ is noncomputable), every Gibbs measure whose tile field has a periodic column pattern almost surely is flip invariant.
+\end{enumerate}
+\end{mainthm}
+
+The conclusion concerns spin observables of DLR measures. The rigid tile layer prevents exponential weak mixing of the full state; equilibrium-state selection and replacement of hard constraints by finite penalties are outside this theorem. No uniform magnetization gap on approach to $T$ is asserted. For $T<\beta<b(0)$ the all-zero column sector still carries disordered spin states; (b) is an existence statement.
+
+\subsection{Nested periodic columns}
+For $K\ge0$ and $n\in\Z$, let $\operatorname{rev}_K(n)$ reverse the $K$ binary digits of $n\bmod2^K$. For a dyadic $x=m/2^K\in[0,1]$, define
+\[
+ c_x(n)=\one_{\{\operatorname{rev}_K(n)<m\}}.
+\]
+The identity $\operatorname{rev}_{K+1}(n)=2\operatorname{rev}_K(n)+\epsilon_K(n)$, where $\epsilon_K(n)$ is the next binary digit, proves that $c_x$ is independent of the chosen denominator. It has period $2^K$ and density $x$. Lifting two dyadics to a common denominator proves $c_x\le c_{x'}$ when $x\le x'$, also at negative indices.
+
+Write $b(\rho)=T$, $0<\rho<1$, and let
+\[
+ \mathcal N=\{x\in(0,1]\text{ dyadic}:b(x)<T\}
+            =\{x\in(\rho,1]\text{ dyadic}\}.
+\]
+This set is c.e. uniformly in the supplied lower enumeration $T_s$: dovetail the strict comparisons $b(x)<T_s$ using rational enclosures for $b(x)$. Equality need never be decided. For $x\in\mathcal N$, forbid precisely the binary words that no shift of $c_x$ dominates coordinatewise. Their set $F_x$ is decidable by testing the finitely many shift residues. Let $X_T$ be the one-dimensional subshift forbidding $\bigcup_{x\in\mathcal N}F_x$. Its forbidden words are uniformly c.e.
+
+A sequence $a$ belongs to $X_T$ exactly when for each $x\in\mathcal N$ there is a shift $S^j c_x$ with $a\le S^j c_x$. Indeed, for each centered interval the acceptable residues modulo a period of $c_x$ form a nonempty finite set; these sets decrease as the interval grows, so their intersection is nonempty. The shift may depend on $x$. Conversely such domination excludes every forbidden word. Each $c_y$ with dyadic $y\le\rho$ belongs to $X_T$, by nesting; in particular $X_T$ contains the zero sequence and is nonempty.
+
+\subsection{The periodic layered comparison}
+Let $I(a)$ have horizontal coupling $1$ and vertical coupling $1+a(i)$ in column $i$. Its plus and minus states $P_a^+,P_a^-$ exist for every $a\in\{0,1\}^{\Z}$. We use the inhomogeneous ferromagnetic inequalities: plus moments increase with every coupling, and every Gibbs law is stochastically between the minus and plus limits; see \cite[Theorems~3.20--3.21, Exercise~3.9 and the proof of Lemma~3.23]{fv}. The all-sites uniqueness step is elementary. A monotone coupling of the two limits has discrepancy probability $\tfrac12(P_a^+(\sigma_v)-P_a^-(\sigma_v))$ at $v$. If all these means agree, countability makes the fields identical almost surely, and the stochastic sandwich gives uniqueness without invariance.
+
+Suppose $a$ has period $p$ with $q$ ones. The quotient by $p\Z\times\Z$ has horizontal edge orbits of weight $s=\tanh\beta$ and one vertical loop at each column of weight $t_i=\tanh(\beta(1+a(i)))$. Keep edge orbits distinct, including the two loops for $p=1$ and the parallel horizontal edges for $p=2$. In an even subgraph either every horizontal edge is selected or none is; loops are arbitrary. Their vertical winding parity is the number of selected loops modulo two, while the horizontal cycle has odd horizontal winding. Consequently the signed homology sum is
+\begin{equation}\label{eq:layered-polynomial}
+ \sum_{\gamma\in E_0}x(\gamma)-\sum_{\gamma\in E_1}x(\gamma)
+ =\prod_{i=1}^p(1-t_i)-s^p\prod_{i=1}^p(1+t_i).
+\end{equation}
+Cimasoni--Duminil-Copin's theorem applies to this non-degenerate planar periodic lift, including these quotient loops \cite[Theorem~1.1 and Example~1.3]{cdc}. Its zero is equivalent to
+\[
+ e^{-2\beta(p+q)}=(\tanh\beta)^p,
+\]
+so the critical point is $b(q/p)$. Its strict sides have respectively zero and positive plus magnetization at every site. Periodic layered Ising models were studied by Au-Yang and McCoy \cite{auyang}; the displayed evaluation supplies the criterion directly in the present normalization.
+
+The subcritical exponential bound in \cite[Theorem~4.4(i)]{cdc} requires a neighbourhood of the full weight vector. For $\beta<b(q/p)$ choose $\beta_1$ strictly between them. Every sufficiently close weight vector is coordinatewise below that at $\beta_1$, and coupling domination gives zero magnetization throughout this neighbourhood. The hypothesis is therefore satisfied. Taking extrema over the finitely many vertex classes gives common exponential constants.
+
+If $\beta<T$, choose a dyadic $x'>\rho$ with $\beta<b(x')<T$. Every $a\in X_T$ is dominated by a shift of $c_{x'}$. Coupling monotonicity gives zero plus magnetization at every site of $I(a)$, hence uniqueness and flip invariance. Its nonnegative two-point function is bounded by the periodic comparator's two-point function. Taking the largest prefactor and smallest positive exponent over its finitely many shifts yields constants independent of $a$. These constants are existence statements; their computation from only a lower name for $T$ is not part of the uniform construction.
+
+If $\beta>T$, choose a dyadic $x<\rho$ with $b(x)<\beta$. Then $c_x\in X_T$ and its plus magnetizations have a positive minimum $m$ over the finitely many column classes. Positivity at all sites also follows along a bond from GKS:
+\[
+ P^+_{c_x}(\sigma_w)\ge P^+_{c_x}(\sigma_v)
+ P^+_{c_x}(\sigma_v\sigma_w)
+ \ge P^+_{c_x}(\sigma_v)\tanh\beta.
+\]
+
+\subsection{The joint DLR laws}
+The exact simulation theorem of Durand--Romashchenko--Shen \cite[Theorem~10]{drs} computes, from the enumerator of forbidden words of $X_T$, a finite-type $Y$ and a letter map $r$ whose images are exactly the vertically extended sequences in $X_T$. Aubrun--Sablik give an independent simulation construction with this column alignment \cite[Section~3.1]{aubrun}. Thus $r(\tau_{i,j})=a(i)$ for $\tau\in Y$ and some $a\in X_T$.
+
+A legal modification of finitely many tiles cannot change $a$: every infinite column meets the unchanged exterior. Including all bonds meeting a finite set $\Lambda$, the joint specification for \eqref{eq:hard-energy} therefore factors as
+\begin{equation}\label{eq:hard-factor}
+ \gamma_\Lambda(\cdot\mid\tau,\sigma)
+ =\operatorname{Unif}\{\text{legal tile fillings of }\Lambda\}
+       \otimes\gamma^{I(a)}_\Lambda(\cdot\mid\sigma_{\Lambda^c}).
+\end{equation}
+The original filling is allowed, so its denominator is nonzero.
+
+For any joint DLR law, condition first on all variables outside $\Lambda$ and then on the tiles inside it. The product in \eqref{eq:hard-factor} leaves the conditional spin kernel unchanged. The resulting conditioning algebra consists of all tiles and the exterior spins. Disintegration over all tiles, followed by countability of the finite sets and cylinder indicators, shows that the conditional spin law is an $I(a)$ Gibbs law for almost every tile field. The subcritical comparison just proved gives (a), including the uniform bound after integration.
+
+To construct (b), let $\mathcal O$ be the finite shift orbit of the vertically extended $c_x$ chosen above, and put $Y_x=Y\cap r^{-1}(\mathcal O)$. A finite periodic orbit is of finite type: choose finite blocks that distinguish its phases and require consistent overlapping phase blocks. Hence $Y_x$ is a nonempty SFT. All $Y$-legal finite fillings of an exterior in $Y_x$ remain in $Y_x$, since that exterior fixes $a$.
+
+Here is a direct construction of a translation-invariant uniform-filling tile law $\nu$ on $Y_x$. Fix a point of $Y_x$, take uniform legal fillings in increasing boxes with its exterior, and pass to a weak limit. The filling kernel of a fixed finite set is continuous on $Y_x$ by finite range, so its DLR equation passes to the limit. Translate this law, average over square F\o lner sets and take another weak limit. Translates, convex combinations and weak limits satisfy the same DLR equations. The resulting $\nu$ is invariant under every translation and supported on $Y_x$.
+
+The kernels $a\mapsto P_a^\pm$ are Borel, since their cylinder expectations are limits of finite-volume expectations depending on finitely many bits. They are covariant under shifts. Define
+\[
+ \mu^\pm(d\tau,d\sigma)=\nu(d\tau)P^\pm_{a(\tau)}(d\sigma).
+\]
+Exterior spins reveal no additional information about a tile filling: their conditional law depends on the tiles only through the exterior-determined $a$. Thus tile fillings remain uniform given the full exterior, and the spin conditional is that of $I(a)$. Equation~\eqref{eq:hard-factor} proves the joint DLR equations. Covariance gives full translation invariance. Every selected column phase has mean at least $m$, and GKS gives $P_a^+(\sigma_v\sigma_w)\ge m^2$. Integration proves (b).
+
+The strict sides imply both cut equalities in (c), independently of the behaviour at $T$. Every c.e. degree occurs: for a c.e. set $A$, the left-c.e. real $u+(v-u)\sum_{n\in A}2\,4^{-(n+1)}$ lies in the permitted interval and has the degree of $A$, because the separated base-four digits recover membership and conversely membership computes the sum.
+
+For (d), if an admitted periodic $a$ has density $q/p$, domination by every $c_{x'}$, $x'\in\mathcal N$, implies $q/p\le x'$ by averaging over a common period. Hence $q/p\le\rho$. Under the stated hypothesis $\rho$ is irrational, so $q/p<\rho$ and $T<b(q/p)$. Conditional uniqueness at $\beta=T$ then proves flip invariance. This completes the proof of Theorem~\ref{thm:hard}.
+
+\subsection{Dimension and the variational comparison}
+Dimension two is minimal for this spin-flip dichotomy at finite range, hard constraints included. Recode a finite-range interaction on $\Z$ as a transfer matrix with entries $e^{-\beta E}$ on allowed edges and zero elsewhere. The finite directed graph of allowed edges is independent of finite $\beta$. A bi-infinite path crosses between strongly connected components only boundedly many times; invariance gives zero probability to a crossing at the origin. Each translation-invariant Gibbs law is therefore a mixture of laws carried by strongly connected components that contain a cycle. Perron--Frobenius theory gives exactly one invariant Gibbs law on each such component, with the uniform average over cyclic classes when its period is greater than one; see \cite[paragraph ``Smaller models'']{dmphase}. Spin flip permutes these components, because it is a symmetry of the allowed paths and weights. If it fixes a component, uniqueness makes that component's law flip invariant at every $\beta$; if it exchanges two components, their laws are distinct and not flip invariant at any $\beta$. Thus whether every invariant Gibbs law is flip invariant cannot depend on $\beta$.
+
+A weaker variational construction follows from Hochman--Meyerovitch's entropy theorem \cite{hm}; this paragraph is a consequence of their theorem, not a claim that they stated the thermal corollary. For the present $T$, the number $h=\log2-T$ is positive and right-c.e.; choose a two-dimensional SFT $Z$ with entropy $h$ in natural-log units. Use a hard nearest-neighbour phase label to separate two global sectors. Sector $D$ has one tile, independent fair spins and on-site energy $0$; sector $O$ has tiles in $Z$, spins hard constrained to one global sign and on-site energy $-1$. Their dimensionless variational pressures are $\log2$ and $h+\beta$, so the maximum changes branch at $T$ with a derivative jump of one. Below $T$ the equilibrium state is the fair-spin $D$ state; above it there are invariant magnetized equilibrium states in $O$. Nevertheless the frozen $O+$ and $O-$ DLR states exist at every $\beta$, using an invariant uniform-filling tile law on $Z$, obtained by finite fillings and translation averages as above. Thus the all-Gibbs subcritical conclusion of Theorem~\ref{thm:hard} fails in this construction. A pressure crossing alone is weaker than the spin-disorder statement.

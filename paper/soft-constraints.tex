@@ -1,0 +1,44 @@
+\section{Softening the hard constraints}\label{sec:soft}
+
+Theorem~\ref{thm:hard} uses infinite energies. If each forbidden pattern costs only a finite penalty, the model has finite rational energies, which is the setting of the open question in Section~\ref{sec:single-cut}. This section does not answer that question. It shows that at every fixed rational penalty no algorithm computes the onset from the model data, not even one-sidedly or with worst-case error strictly smaller than half of the window $[b(1),b(0)]$, and that a single softened model can order, disorder and reorder as $\beta$ increases, can order at one isolated temperature, and can have an onset that jumps as the penalty varies.
+
+A \emph{table} is a triple $\mathcal T=(B,\mathcal F,r)$ as in Theorem~\ref{thm:hard}: a finite alphabet $B$, a finite set $\mathcal F$ of finite patterns over $B$, and a letter map $r:B\to\{0,1\}$. Its hard shift $Y(\mathcal T)\subset B^{\Z^2}$ consists of the configurations in which no pattern of $\mathcal F$ occurs. The proof of Theorem~\ref{thm:hard} uses only that $r(Y)$ is the set of vertical extensions of the sequences in $X_T$, so it applies to every table with that image. Let $\mathcal C(\mathcal T)$ be the class of tables $\mathcal T'=(B',\mathcal F',r')$ for which a map $\pi$, defined on the letters occurring in $Y(\mathcal T')$, induces a topological conjugacy $Y(\mathcal T')\to Y(\mathcal T)$ with $r'=r\circ\pi$.
+
+For a penalty $E>0$ the softened model has configurations $(\tau,\sigma)\in B^{\Z^2}\times\{-1,+1\}^{\Z^2}$, with no constraint, and energy
+\begin{equation}\label{eq:soft-energy}
+ H_E=H+E\,N_{\mathcal F}(\tau),
+\end{equation}
+where $H$ is the spin energy \eqref{eq:hard-energy} and $N_{\mathcal F}(\tau)$ counts occurrences, each pattern of $\mathcal F$ being counted at every translate where it occurs. This is a translation-invariant finite-range interaction with finite energies, rational when $E$ is; its Gibbs measures at inverse temperature $\beta\ge0$ are its DLR measures. We call $\beta$ \emph{disordered} if every Gibbs measure is invariant under $\sigma\mapsto-\sigma$ and there are $C,c>0$ with $0\le\mu(\sigma_v\sigma_w)\le Ce^{-c\lVert v-w\rVert_1}$ for all Gibbs measures $\mu$ and all $v,w\in\Z^2$, and \emph{ordered} if some translation-invariant Gibbs measure has $\mu(\sigma_0)>0$. The onset is
+\[
+ C_E(\mathcal T)=\inf\{\beta\ge0:\beta\text{ is ordered}\}.
+\]
+Every vertical spin coupling lies between those of the two pure planes, so every $\beta<b(1)$ is disordered and every $\beta>b(0)$ is ordered (Lemma~\ref{lem:soft-compare}(iii)). Thus $b(1)\le C_E(\mathcal T)\le b(0)$ for every table and every $E$, and the midpoint $(b(0)+b(1))/2$ is always within half the window of $C_E$. Machines below are Turing machines started on a blank tape, indexed by $n$.
+
+\begin{mainthm}[No uniform algorithm for the softened onset]\label{thm:soft-uniform}
+Let $\mathcal T_0$ be a table produced by Theorem~\ref{thm:hard}, and let $E>0$ be rational.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Given disjoint open intervals $I_0<I_1$ in $(b(1),b(0))$ with rational endpoints, one can compute $\beta_0\in I_0$, $\beta_1\in I_1$ and, from $n$, tables $\mathcal T_n\in\mathcal C(\mathcal T_0)$ such that $C_E(\mathcal T_n)=\beta_1$ if machine $n$ does not halt and $C_E(\mathcal T_n)\le\beta_0$ if it halts. No algorithm, given $\mathcal T_n$ and a rational $q$, halts exactly when $q<C_E(\mathcal T_n)$.
+\item Given rationals $b(1)<a<a'<b(0)$, one can compute $\beta_2\in(a,a')$ and, from $n$, tables $\mathcal T'_n\in\mathcal C(\mathcal T_0)$ such that every $\beta\in[0,a']$ is disordered if machine $n$ halts, while if it does not halt $\beta_2$ is ordered and every other $\beta\in[0,a']$ is disordered. No algorithm, given $\mathcal T'_n$ and a rational $q$, halts exactly when $q>C_E(\mathcal T'_n)$.
+\item For every algorithm that assigns a real number to each table in $\mathcal C(\mathcal T_0)$, the supremum over this class of its distance to $C_E$ is at least $(b(0)-b(1))/2$, the distance attained by the midpoint.
+\item Let $E=1$, and fix rationals $b(1)<\beta_-<\beta_+<b(0)$ and $\beta_*\in[\beta_-,\beta_+]$. One can compute from $n$ tables $\mathcal U_n$ with $r(Y(\mathcal U_n))=r(Y(\mathcal T_0))$, and there is a rational $g>0$, such that every $\beta\in[0,\beta_+]$ is disordered for $\mathcal U_n$ if machine $n$ halts, while if it does not halt some translation-invariant Gibbs measure at $\beta_*$ has $\mu(\sigma_0)\ge g$. On these tables the second alternative is co-c.e.-complete: the first is semidecidable from $\mathcal U_n$, and the nonhalting machines reduce to the second.
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[Reentrant, isolated and discontinuous onsets]\label{thm:soft-phases}
+Let $\mathcal T_0$ be a table produced by Theorem~\ref{thm:hard}.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Let $z_1,\ldots,z_k$ be an odd number of distinct rationals in $(e^{-b(0)},e^{-b(1)})$ and $Q(z)=\prod_i(z_i-z)$. One can compute a table $\mathcal T$ with $r(Y(\mathcal T))=r(Y(\mathcal T_0))$ such that, at $E=1$, every $\beta$ with $Q(e^{-\beta})<0$ is disordered, every $\beta$ with $Q(e^{-\beta})>0$ is ordered, and at each $\beta=-\log z_i$ all Gibbs measures have the same spin marginal: a critical anisotropic square-lattice Ising measure, with zero mean and no exponential decay of correlations.
+\item There is a table $\mathcal T\in\mathcal C(\mathcal T_0)$ for which, at $E=1$, $\beta=\tfrac12\log2$ is ordered and every other $\beta\in[0,\tfrac25]$ is disordered.
+\item There are a table $\mathcal T\in\mathcal C(\mathcal T_0)$ and $c_*>0$ such that $C_1(\mathcal T)=\tfrac13\log3$ and, for real penalties $E$,
+\begin{align*}
+ C_E(\mathcal T)&=\tfrac12\log2-c_*\sqrt{1-E}+O(1-E)&&(E\uparrow1),\\
+ C_E(\mathcal T)&=\tfrac13\log3+O(E-1)&&(E\downarrow1).
+\end{align*}
+\end{enumerate}
+\end{mainthm}
+
+For example, $\{z_i\}=\{2/3,7/10,8/11\}$ in part~(1) gives disordered, ordered, disordered and ordered intervals as $\beta$ increases. In part~(2) the onset is $\tfrac12\log2$ and the ordered set is isolated in $[0,\tfrac25]$; in part~(3) the onset jumps at $E=1$.
+
+The tables in both theorems are built by the construction, with auxiliary letters chosen for the purpose. Nothing is asserted about the table that Theorem~\ref{thm:hard} outputs for a given enumeration, or about an arbitrary given table, and in Theorem~\ref{thm:soft-uniform} the tables depend on $E$. Theorem~\ref{thm:soft-uniform} concerns uniform algorithms: every onset that the two theorems determine exactly is a computable number, so neither gives one table with a noncomputable onset. Theorem~\ref{thm:small-penalty} computes onsets at small penalties for supermodular scores on one binary tile per cell; the tables here are not of that kind.
+
+The proofs combine three devices. First, auxiliary labels turn unit penalties into tile weights that are polynomials in $w=e^{-E\beta}$ with nonnegative integer coefficients. Weighting the letters of the two bits by such polynomials fixes the effective vertical coupling, and the homogeneous comparison model is ordered or disordered according to the sign of a polynomial $Q$ with prescribed zeros, the nodes. The original forbidden patterns are kept with penalties that vanish to second order at the nodes, and a comparison of edge odds in the Edwards--Sokal representation transfers the sign of $Q$ to every Gibbs measure. Second, a hidden layer encodes a Turing machine in the Fourier coefficients of a positive probabilistic cellular automaton, adapting the encoding of our noise-diagram paper \cite{dmnoise}; when the machine halts it adds a small positive bias, uniform in the environment. At a node where the comparison model is exactly critical this bias produces order; in a second construction with two spin sectors it selects the disordered sector. Third, hard rules on the auxiliary letters, imposed with weights that agree with the intended ones at the nodes, make the hard shift conjugate to $Y(\mathcal T_0)$. Appendix~\ref{app:soft} gives the proofs.

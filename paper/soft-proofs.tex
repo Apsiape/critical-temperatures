@@ -1,0 +1,353 @@
+\section{Proofs of Theorems~\ref{thm:soft-uniform} and~\ref{thm:soft-phases}}\label{app:soft}
+
+Throughout, $z=e^{-\beta}$ and $w=e^{-E\beta}$, so that $w=z$ at $E=1$. We write $\Lambda_n(x)=x+\{-n,\ldots,n\}^2$, $\Lambda_n=\Lambda_n(0)$, and use the sup norm for distances. A bond of dimensionless coupling $K$ has FK weight $e^{2K}-1$, as in Section~\ref{sec:setting}. Besides the facts listed there we use Holley's inequality and planar duality for FK measures \cite[Chapters~2 and~6]{grimmett-rc}, and the following standard facts \cite{georgii}: a probability measure whose one-site conditional probabilities are those of a positive specification is a Gibbs measure for it (Chapter~1); conditioning a Gibbs measure on a tail event of positive probability gives a Gibbs measure (Chapter~7); Dobrushin's uniqueness condition, its comparison theorem and the resulting exponential decay of boundary influence (Chapter~8); the ergodic components of a translation-invariant Gibbs measure are Gibbs measures (Chapter~14); and the variational principle (Chapter~15).
+
+\subsection{Weighted tile systems}\label{sec:soft-systems}
+
+\begin{definition}
+A \emph{weighted tile system} consists of a finite alphabet $A$, a letter map $r:A\to\{0,1\}$ and finitely many factor types. A type has a finite support $S\ni0$ and assigns to each context $c\in A^S$ a nonzero polynomial $P_c$ with nonnegative integer coefficients; if $|S|\ge2$, $P_c(1)$ does not depend on $c$. A configuration $(\tau,\sigma)$ has the weight $\prod P_{\tau|_{x+S}}(w)$, over all types and translates $x$, times the spin Boltzmann factor $e^{-\beta H}$ of \eqref{eq:hard-energy} with letter map $r$. Gibbs measures, disordered and ordered $\beta$ and the onset are defined as for tables, along $w=e^{-E\beta}$. The \emph{hard shift} is the set of $\tau$ with $P_{\tau|_{x+S}}(0)>0$ for all types and all $x$.
+\end{definition}
+
+Below we also multiply the factors by positive functions of $\beta$ and of the context; the definitions are unchanged.
+
+\begin{lemma}[Realization by unit penalties]\label{lem:soft-realize}
+From a weighted tile system one can compute a table $\mathcal T=(B,\mathcal F,r')$, with $B\subset A\times L$ for a finite set $L$ and $r'(a,\ell)=r(a)$, such that for every $E>0$ and $\beta\ge0$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item the projection $(a,\ell)\mapsto a$ maps the Gibbs measures of the softened table at $(\beta,E)$ onto those of the system at $(\beta,e^{-E\beta})$, preserving spin marginals, translation invariance and invariance under $\sigma\mapsto-\sigma$;
+\item the projection maps $Y(\mathcal T)$ onto the hard shift of the system, and if $P_c(0)\le1$ for all contexts of all types, it is a topological conjugacy.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each type and context $c$ choose a function $\kappa_c$ on $\{1,\ldots,P_c(1)\}$ taking each value $j$ exactly $[w^j]P_c$ times. A letter of $B$ is a letter $a\in A$ together with one label for each type, taken from $\{1,\ldots,P_c(1)\}$; for a type with $|S|\ge2$ this set does not depend on $c$, and for a one-site type it depends only on $a$. The \emph{charge} of a configuration is $\sum\kappa_{\tau|_{x+S}}(\ell_x)$ over types and translates, $\ell_x$ being the label of that type at $x$. It is a sum of translates of finitely many local functions with values in $\{0,\ldots,K\}$. Choose offsets $d_1,\ldots,d_K$ outside all supports such that no two of the sets $S\cup\{d_j\}$, over types and $j$, are translates of one another. For each type and each $j\le K$, put into $\mathcal F$ every pattern on $S\cup\{d_j\}$ whose letters on $S$ have charge at least $j$ at the anchor. At each translate exactly one pattern on $S\cup\{d_j\}$ occurs, whatever the letter at the offset, so $N_{\mathcal F}$ equals the charge and the softened weight is $w$ to the charge times the spin factor. Given the $A$-letters, distinct labels enter distinct terms of the charge, and summing over the labels gives $\prod P_c(w)$.
+
+For (a), include in a finite resampling all labels whose charge depends on a resampled letter; summing them turns the kernels of the table into those of the system, so the projection of a Gibbs measure is Gibbs. Conversely, attach to a Gibbs measure of the system conditionally independent labels, the label of type $c$ at $x$ having law $w^{\kappa_c(\ell)}/P_c(w)$. The kernels of the table for these enlarged sets have this product form, so the result is Gibbs, smaller kernels following by consistency. Both maps commute with translations and with $\sigma\mapsto-\sigma$. For (b), a configuration has zero charge exactly when each label is one of the $P_c(0)$ labels of charge $0$ in its context. If all $P_c(0)\le1$, the labels of a configuration in $Y(\mathcal T)$ are a sliding block code of its $A$-letters, which inverts the projection.
+\end{proof}
+
+\subsection{Spin comparisons}\label{sec:soft-spin}
+
+\begin{lemma}[The homogeneous model]\label{lem:soft-homog}
+Let $K_1,K_2>0$, and consider the square-lattice Ising model with horizontal coupling $K_1$, vertical coupling $K_2$, and FK weights $v_1=e^{2K_1}-1$, $v_2=e^{2K_2}-1$. The sign of $v_1v_2-2$ is that of $\sinh2K_1\sinh2K_2-1$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $v_1v_2<2$, there is $c>0$ with $\phi^{\wired}_{\Lambda_n}[0\leftrightarrow\partial\Lambda_n]\le e^{-cn}$ for all $n$.
+\item If $v_1v_2>2$, the free FK measure has $\theta:=\phi^{\free}[0\leftrightarrow\infty]>0$, and $\phi^\free[x\leftrightarrow y]\ge\theta^2$ for all $x,y$.
+\item If $v_1v_2=2$, the model has exactly one Gibbs measure; its spin mean is zero and its two-point function does not decay exponentially.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For the one-column quotient, the polynomial \eqref{eq:layered-polynomial} with $p=1$ is $(1-t)-s(1+t)$, $s=\tanh K_1$, $t=\tanh K_2$. It vanishes exactly when $\tanh K_1=e^{-2K_2}$, which is $v_1v_2=2$ and also $\sinh2K_1\sinh2K_2=1$, and its sign is that of $2-v_1v_2$. Along the ray $\lambda(K_1,K_2)$, $\lambda>0$, the product $v_1v_2$ increases, so by Cimasoni--Duminil-Copin \cite[Theorem~1.1]{cdc} the point $\lambda=1$ lies strictly below the onset of the ray if $v_1v_2<2$ and strictly above it if $v_1v_2>2$. In the first case Proposition~\ref{prop:qt} gives (i), as the wired onset is the spin onset. In the second, the planar dual of $\phi^\free$ is the wired measure with weights $2/v_2$ on horizontal and $2/v_1$ on vertical dual edges, whose product is below $2$. If $\Lambda_k$ is not joined to infinity, a dual-open circuit surrounds it. Its vertex $x$ of largest norm $l\ge k$ is joined along the circuit to a point at distance at least $l$ from $x$, so by (i) for the dual this has probability at most $\sum_{l\ge k}8(l+1)e^{-cl}$, which is below $1$ for large $k$. Hence $\theta>0$ by finite energy. $\phi^\free$ is translation invariant and insertion tolerant, so its infinite cluster is unique \cite{burton-keane}, and FKG gives $\phi^\free[x\leftrightarrow y]\ge\phi^\free[x\leftrightarrow\infty,\,y\leftrightarrow\infty]\ge\theta^2$.
+
+For (iii), embed $\Z^2$ with rectangular faces inscribed in unit circles, horizontal edges subtending the angle $\vartheta$ at the centre and vertical edges $\pi-\vartheta$. On this doubly periodic isoradial graph the critical cluster-weight-$2$ edge weights are $y(\vartheta)=\sqrt2\sin\frac{\pi-\vartheta}4\big/\sin\frac\vartheta4$ on horizontal and $y(\pi-\vartheta)$ on vertical edges \cite[(1.1)]{dlm}. As $\vartheta$ runs from $0$ to $\pi$, $y(\vartheta)$ decreases continuously from $\infty$ to $0$, and $y(\vartheta)y(\pi-\vartheta)=2$; so every pair with $v_1v_2=2$ occurs. By \cite[Theorem~1.1]{dlm}, $\phi^\wired[0\leftrightarrow\infty]=0$, $\phi^\free=\phi^\wired$, and $\phi^\free[0\leftrightarrow\partial B_n]\ge n^{-a}$ for the Euclidean boxes $B_n$ of the embedding, which are comparable with $\Lambda_n$. The plus mean is the wired infinite-cluster probability, hence zero, and the stochastic sandwich of Section~\ref{sec:hard} gives uniqueness. The two-point function of the unique measure is the free connection probability; an exponential bound on it would bound $\phi^\free[0\leftrightarrow\partial B_n]$ by a sum of $O(n)$ exponentially small terms.
+\end{proof}
+
+Let each letter of a system be a pair $(a,y)$ of a \emph{visible} part and a \emph{hidden} part, with $r$ depending on $a$ only; the hidden part may be trivial, and spins count as visible. For a finite box $\Lambda$, a configuration $\xi$ outside it, a site $v\in\Lambda$ and visible parts at the other sites of $\Lambda$, the \emph{strong odds} $\varrho_{\Lambda,\xi}(v)$ is the ratio of the sums of the tile weight of $\Lambda$ (the product of the factors meeting $\Lambda$) over all hidden parts in $\Lambda$ and all visible parts at $v$ with $r=1$, respectively $r=0$. On a torus $\Z^2/N\Z^2$, $N$ larger than all supports, $\varrho_N(v)$ is defined with the torus weight. Let $K(\varrho)$ be the vertical coupling obtained by summing a letter that is strong with odds $\varrho$:
+\begin{equation}\label{eq:soft-K}
+ e^{2K(\varrho)}=\frac{e^{\beta}+\varrho e^{2\beta}}{e^{-\beta}+\varrho e^{-2\beta}},\qquad
+ 0\le\frac{\partial e^{2K(\varrho)}}{\partial\log\varrho}\le\frac{e^{4\beta}-e^{2\beta}}4 .
+\end{equation}
+It increases from $K(0)=\beta$ to $K(\infty)=2\beta$.
+
+\begin{lemma}[Closed-edge comparison]\label{lem:soft-compare}
+Fix $\beta>0$ and a system as above.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Suppose that for some $\ell\ge1$ and some $K_+$ with $\sinh2\beta\sinh2K_+<1$, $K(\varrho_{\Lambda,\xi}(v))\le K_+$ for all $\Lambda$, $\xi$ and visible parts, and all $v\in\Lambda$ at distance more than $\ell$ from $\Lambda^c$. Then $\beta$ is disordered, with constants depending only on $\beta$ and $K_+$.
+\item Suppose that for some $K_-$ with $\sinh2\beta\sinh2K_->1$, $K(\varrho_N(v))\ge K_-$ for all $N\ge N_0$, all $v$ and all visible configurations on the torus. Then some translation-invariant Gibbs measure has $\mu(\sigma_0)\ge\theta$, the quantity of Lemma~\ref{lem:soft-homog}(ii) for the couplings $\beta$ and $K_-$.
+\item For every system, every $\beta<b(1)$ is disordered and every $\beta>b(0)$ is ordered.
+\item If the tile weight is a product of one-site factors $\psi(\tau_v)$, the spin marginal of every Gibbs measure is a Gibbs measure of the homogeneous model with couplings $\beta$ and $K(\varrho)$, where $\varrho$ is the ratio of the sums of $\psi$ over the letters with $r=1$ and with $r=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In a box $\Lambda$ with exterior $\xi$, give each edge with both endpoints in $\Lambda$ a mark, open with probability $1-e^{-2\beta J_e}$ if its endpoint spins agree and closed otherwise, $J_e$ being its coupling. A closed edge carries the factor $e^{-\beta J_e}$ and no constraint, so flipping the spins of a cluster of open edges whose edge boundary is closed and which does not meet $\Lambda^c$ preserves the joint weight. Summing the spins in $\Lambda$ and the hidden parts gives the joint weight of the visible parts and the marks,
+\begin{equation}\label{eq:soft-es}
+ \Psi(\tau)\prod_e e^{-\beta J_e}\bigl(e^{2\beta J_e}-1\bigr)^{\omega_e}\prod_{\mathcal K}\Gamma_{\mathcal K},
+\end{equation}
+where $\Psi$ is the tile weight summed over the hidden parts, the last product runs over the open clusters, and $\Gamma_{\mathcal K}=2\cosh(\beta\sum J_e\xi_e)$, summed over the edges $e$ joining $\mathcal K$ to $\Lambda^c$, $\xi_e$ being the exterior spin. Let $e=(v,v+(0,1))$ with $v$ at distance at least $2$ from $\Lambda^c$. Only $\Psi$ and the factor of $e$ involve the visible part at $v$, and $\Gamma$ does not. Given $\omega_e=0$, the other marks and the other visible parts, the factor $e^{-\beta J_e}$ makes the letter at $v$ strong with odds $e^{-\beta}\varrho_{\Lambda,\xi}(v)$, and the conditional mean of $e^{2\beta J_e}-1$ is $e^{2K(\varrho)}-1$. Hence, given the other marks, the odds of $\omega_e=1$ are a conditional mean of $e^{2K(\varrho)}-1$ times the ratio $\Gamma_{\mathcal K_1\cup\mathcal K_2}/(\Gamma_{\mathcal K_1}\Gamma_{\mathcal K_2})$ for the clusters $\mathcal K_1,\mathcal K_2$ of its endpoints, or $1$ if they coincide. This ratio is $(1+\tanh h_1\tanh h_2)/2\le1$, with $h_i$ the boundary fields of the two clusters, and equals $1/2$ if one of them does not meet $\Lambda^c$. A horizontal edge has $e^{2\beta}-1$ in place of the conditional mean.
+
+(i) Let $\mu$ be a Gibbs measure, $x\in\Z^2$, $m\ge1$ and $\Lambda=\Lambda_{m+\ell+1}(x)$. Condition on everything outside $\Lambda$ and on the marks of the edges of $\Lambda$ not inside $\Lambda_m(x)$, and let $e$ be an edge inside $\Lambda_m(x)$. If its endpoints lie in one cluster, or both their clusters meet the inner boundary $\partial\Lambda_m(x)$, they are joined to each other or to $\partial\Lambda_m(x)$ by paths inside $\Lambda_m(x)$, so the corresponding ratio of the wired measure on $\Lambda_m(x)$ is $1$. Otherwise one of the clusters lies in $\Lambda_m(x)$ without meeting $\partial\Lambda_m(x)$, and both ratios are $1/2$. The vertical edges inside $\Lambda_m(x)$ start at distance more than $\ell$ from $\Lambda^c$. By Holley's inequality the marks inside $\Lambda_m(x)$ are dominated by the wired FK measure on $\Lambda_m(x)$ with weights $e^{2\beta}-1$ and $e^{2K_+}-1$, so by Lemma~\ref{lem:soft-homog}(i) $x$ is joined to $\partial\Lambda_m(x)$ with probability at most $e^{-cm}$. All open clusters are therefore finite, and conditionally on all letters and marks their spins are independent fair signs. Thus $\mu$ is invariant under $\sigma\mapsto-\sigma$ and $\mu(\sigma_x\sigma_y)=\mu[x\leftrightarrow y]\le e^{c}e^{-c\lVert x-y\rVert_\infty}$.
+
+(ii) On the torus every cluster has $\Gamma=2$, so the odds of each mark are at least those of the homogeneous torus FK measure with weights $e^{2\beta}-1$ and $e^{2K_-}-1$, which the marks therefore dominate; that measure, restricted to a box embedded in the torus, dominates the free FK measure of the box. Let $\mu_N$ be the torus Gibbs measure. Its clusters carry independent fair signs, so $\mu_N(\sigma_x\sigma_y)$ is the torus connection probability, which is at least $\phi^\free_{\Lambda}[x\leftrightarrow y]$ for each fixed box $\Lambda\ni x,y$ once $N$ is large. Extend $\mu_N$ periodically. For a finite set $\Delta$ and a local function $f$, $\gamma_\Delta f$ is local and $\mu_N(\gamma_\Delta f)=\mu_N(f)$ for large $N$ by the torus DLR equations. Hence every subsequential limit $\mu$ is a translation-invariant Gibbs measure with $\mu(\sigma_x\sigma_y)\ge\phi^\free[x\leftrightarrow y]\ge\theta^2$. The box averages $S_n=|\Lambda_n|^{-1}\sum_{x\in\Lambda_n}\sigma_x$ converge in $L^2(\mu)$ to $\mu(\sigma_0\mid\mathcal I)$, $\mathcal I$ being the invariant $\sigma$-field, and $\mu(S_n^2)\ge\theta^2$. So the ergodic decomposition of $\mu$ gives positive weight to components $\nu$ with $|\nu(\sigma_0)|\ge\theta$. These are Gibbs measures, and $\sigma\mapsto-\sigma$ maps Gibbs measures to Gibbs measures.
+
+(iii) Always $K(\varrho)\in[\beta,2\beta]$, and $b(1)$, $b(0)$ are the critical points of the planes with vertical couplings $2\beta$ and $\beta$. So (i) with $K_+=2\beta$ and $\ell=1$ covers $\beta<b(1)$, and (ii) with $K_-=\beta$ covers $\beta>b(0)$.
+
+(iv) Resample a finite set $\Delta$ of spins together with the letters at the origins of the vertical bonds meeting $\Delta$. Each such letter enters only its one-site factor and its bond, so summing it replaces the bond by the coupling $K(\varrho)$, and the spin marginal satisfies the DLR equations of the homogeneous model.
+\end{proof}
+
+\subsection{Programmed activities and penalties vanishing at nodes}\label{sec:soft-activity}
+
+Put $\bar I=[e^{-b(0)},e^{-b(1)}]$, $\Pi_0(z)=z(1-2z^2-z^4)$ and $\Pi_1(z)=1-z^2-z^4-z^6$. On $(0,1)$, $\Pi_0/z$ and $\Pi_1$ decrease, $\Pi_0(e^{-b(0)})=0$ and $\Pi_1(e^{-b(1)})=0$, so $z$ lies in the interior of $\bar I$ exactly when $\Pi_0(z)<0<\Pi_1(z)$.
+
+\begin{definition}
+A \emph{node polynomial} is $Q=\prod_iA_i^{k_i}$, where the $A_i\in\Z[z]$ are distinct irreducible polynomials with $A_i(0)>0$, each with exactly one zero $z_i$ in $[0,\infty)$, a simple zero in the interior of $\bar I$, and $k_i\in\{1,2\}$. Its \emph{nodes} are $\beta_i=-\log z_i$.
+\end{definition}
+
+$A_i$ has the sign of $z_i-z$ on $[0,\infty)$, so $Q>0$ at $e^{-b(0)}$, and $Q<0$ at $e^{-b(1)}$ if $\sum_ik_i$ is odd. For a rational $z_i=a_i/b_i$ one may take $A_i=a_i-b_iz$. For $\beta_i=(q/n)\log m$, with integers $q,n\ge1$ and $m\ge2$, one may take the irreducible factor of $1-m^qz^n$ vanishing at $z_i=m^{-q/n}$. By Gauss's lemma it lies in $\Z[z]$ and has constant term $\pm1$, normalized to $1$, and it has no other zero in $[0,\infty)$ because all zeros of $1-m^qz^n$ have modulus $m^{-q/n}$.
+
+\begin{lemma}[Activities with a prescribed sign]\label{lem:soft-activity}
+Let $Q$ be a node polynomial with $\sum_ik_i$ odd, and let $N_0,N_1\ge1$. One can compute $c>0$ and $W_0,W_1\in\Z[z]$, with positive coefficients in every degree up to a common degree and $W_b$ divisible by $N_b$ coefficientwise, such that with $\varrho_0=W_1/W_0$ the homogeneous test
+\begin{equation}\label{eq:soft-test}
+ \Theta=(e^{2\beta}-1)\bigl(e^{2K(\varrho_0)}-1\bigr)-2,\qquad z=e^{-\beta},
+\end{equation}
+has the sign of $Q(z)$ and $|\Theta|\ge c|Q(z)|$ on $\bar I$. If $Q(0)=1$ one can moreover require $W_b(0)=N_b$.
+\end{lemma}
+
+\begin{proof}
+With $p=W_1/(W_0+W_1)$, \eqref{eq:soft-K} and multiplying out give
+\[
+ \Theta=\frac{\Pi_0W_0+\Pi_1W_1}{z^5(W_0+zW_1)}=\frac{(1-p)\Pi_0+p\Pi_1}{z^5(1-p+zp)} .
+\]
+At $p=0$ and $p=1$ this is the test of the plane with vertical couplings $\beta$, respectively $2\beta$; so on $\bar I$, $\Pi_0\le0\le\Pi_1$, with $\Pi_0=0$ only at $e^{-b(0)}$ and $\Pi_1=0$ only at $e^{-b(1)}$, and $\Pi_1-\Pi_0>0$. For rational $\delta>0$ put $\theta=(-\Pi_0+\delta Q)/(\Pi_1-\Pi_0)$. Since $Q>0$ at $e^{-b(0)}$ and $Q<0$ at $e^{-b(1)}$, $\theta$ takes values in a compact subset of $(0,1)$ on $\bar I$ for small $\delta$; for $p=\theta$ the numerator would be $\delta Q$.
+
+Put $x=z/(1+z)$, which maps $[0,\infty)$ onto $[0,1)$, and $B_i(x)=(1-x)^{\deg A_i}A_i(x/(1-x))$, whose only zero in $[0,1]$ is $x_i=z_i/(1+z_i)$; $\Q(x_i)=\Q(z_i)$. Extend $\theta$, as a function of $x$, from the image of $\bar I$ to a continuous function on $[0,1]$ with values in a compact subset of $(0,1)$. Its value at $x_i$, and its derivative if $k_i=2$, lie in $\Q(x_i)$, since $\theta$ is a rational function with rational coefficients. Since $\Q[x]/(B_i^{k_i})\cong\Q(x_i)[\epsilon]/(\epsilon^{k_i})$ and the $B_i$ are coprime, the Chinese remainder theorem gives $p_0\in\Q[x]$ with these data. With $H=\prod_iB_i^{k_i}$, the function $(\theta-p_0)/H$ extends continuously to $[0,1]$; approximate it uniformly by $q\in\Q[x]$ and put $p=p_0+Hq$. For a fine approximation $p$ takes values in $(0,1)$ on $[0,1]$, and on $\bar I$, where $|H(x(z))|\le C|Q(z)|$,
+\[
+ \bigl|(1-p)\Pi_0+p\Pi_1-\delta Q\bigr|=|p-\theta|\,(\Pi_1-\Pi_0)\le\delta|Q|/2 .
+\]
+So the numerator has the sign of $Q$ and modulus at least $\delta|Q|/2$, and the denominator is bounded on $\bar I$.
+
+For large $n$ the coefficients of $p$ and $1-p$ in the Bernstein basis $\binom nj x^j(1-x)^{n-j}$ lie in $(0,1)$: those of $x^k$ are $(j)_k/(n)_k=(j/n)^k+O_k(1/n)$, with falling factorials, and $p$ keeps a positive distance from $0$ and $1$. As $(1+z)^nx^j(1-x)^{n-j}=z^j$, the polynomials $(1+z)^np$ and $(1+z)^n(1-p)$ have positive rational coefficients in all degrees up to $n$; a common positive integer multiple gives $W_1$ and $W_0$ with $W_1/(W_0+W_1)=p$ and the required divisibility. All choices are effective, since the conditions are strict polynomial inequalities on compact intervals with real algebraic endpoints.
+
+If $Q(0)=1$, replace $W_b$ by $N_bQ^2+Mz(1+z)^tW_b$ with $t\ge\deg Q^2$ and then $M$ large. All coefficients are positive and the constant term is $N_b$. The numerator of $\Theta$ becomes $Mz(1+z)^t(\Pi_0W_0+\Pi_1W_1)+Q^2(N_0\Pi_0+N_1\Pi_1)$ over a denominator of order $M$, and $Q^2\le|Q|\max_{\bar I}|Q|$, so the sign and a margin $c|Q|$ survive for large $M$.
+\end{proof}
+
+\begin{lemma}[Penalties vanishing at the nodes]\label{lem:soft-checks}
+Let $Q$ be a node polynomial and $M\ge1$ an integer. Split $D=(1-z)Q^2$ as $D^+-D^-$ into the parts with positive and negative coefficients, and put $V_0=D^++Mz$, $V_1=D^-+Mz$. Then $V_0,V_1$ have nonnegative integer coefficients, $V_0(1)=V_1(1)$, $V_1(0)=0<V_0(0)=Q(0)^2$, and on every compact subset of $(0,1]$ the penalty $\lambda=\log(V_0/V_1)$ satisfies $0\le\lambda\le D/(Mz)\le K_0Q^2/M$; it vanishes at the nodes.
+\end{lemma}
+
+\begin{proof}
+$D\ge0$ on $[0,1]$, $D(1)=0$ and $D(0)=Q(0)^2$; and $\lambda=\log(1+D/V_1)\le D/V_1\le D/(Mz)$.
+\end{proof}
+
+Let $\mathcal T_0=(B_0,\mathcal F_0,r_0)$, $N_b=|r_0^{-1}(b)|$ and $k_0=\sum_{F\in\mathcal F_0}|\operatorname{supp}F|$; for an output of Theorem~\ref{thm:hard}, $N_0,N_1\ge1$, since $X_T$ contains the zero sequence and sequences with ones. The \emph{base system} $\mathfrak B$ for $(W_0,W_1,V_0,V_1)$ has the letters $B_0$ with $r=r_0$, the one-site factor $W_{r_0(b)}/N_{r_0(b)}$, and for each $F\in\mathcal F_0$ a type with support $\operatorname{supp}F$ and weight $V_1$ on the context $F$ and $V_0$ on all other contexts. Its hard shift is $Y(\mathcal T_0)$. Each letter lies in at most $k_0$ translates of supports, and each such factor changes by a factor in $[1,e^\lambda]$ with the letter, so
+\begin{equation}\label{eq:soft-odds-base}
+ \varrho_0e^{-k_0\lambda}\le\varrho_{\Lambda,\xi}(v)\le\varrho_0e^{k_0\lambda},
+\end{equation}
+in every box and on every torus. At a node all check factors are equal, so the tile weight is a product of one-site factors up to a constant.
+
+\begin{proof}[Proof of Theorem~\ref{thm:soft-phases}(1)]
+Let $Q=\prod_i(a_i-b_iz)$ for $z_i=a_i/b_i$, a positive multiple of the polynomial of the theorem, and take $W_b$ from Lemma~\ref{lem:soft-activity}, $V_f$ from Lemma~\ref{lem:soft-checks} and the table from Lemma~\ref{lem:soft-realize} for the base system at $E=1$. Its hard shift projects onto $Y(\mathcal T_0)$, so $r(Y(\mathcal T))=r_0(Y(\mathcal T_0))$. By \eqref{eq:soft-K} the test $(e^{2\beta}-1)(e^{2K(\varrho)}-1)-2$ is Lipschitz in $\log\varrho$ with a constant $C_1$ on $\bar I$, so by \eqref{eq:soft-odds-base} its values at $\varrho_0e^{\pm k_0\lambda}$ differ from $\Theta$ by at most $C_1k_0K_0Q^2/M$. Take $M>2C_1k_0K_0\max_{\bar I}|Q|/c$. At every $z\in\bar I$ other than the nodes, the test at $\varrho_0e^{k_0\lambda}$ is then negative where $Q<0$ and the test at $\varrho_0e^{-k_0\lambda}$ is positive where $Q>0$, and Lemma~\ref{lem:soft-compare}(i), (ii) apply. Outside $\bar I$ apply Lemma~\ref{lem:soft-compare}(iii). At a node $\lambda=0$ and $\Theta=0$, and Lemma~\ref{lem:soft-compare}(iv) with Lemma~\ref{lem:soft-homog}(iii) identifies the spin marginal of every Gibbs measure.
+\end{proof}
+
+\subsection{A hidden machine layer}\label{sec:soft-machine}
+
+The following lemma adapts the Fourier encoding of a Turing machine in a positive probabilistic cellular automaton from our noise-diagram paper \cite{dmnoise}, with exact termination to the empty index and rejection of collisions.
+
+\begin{lemma}[Machine layer]\label{lem:soft-machine}
+From $n$ one can compute $G=\{0,1\}^b$ with coordinatewise addition modulo $2$, a coordinate $\mathsf a$, an integer $R>10^6|G|$ and integers $k(y;h_{-1},h_0,h_1)$ with $|k|<|G|$, for $y,h_d\in G$, as follows. Put $X(y)=(-1)^{y_{\mathsf a}}$ and $\alpha=(1-z)/(R(1+z))$. Give $Y\in G^{\Z^2}$ the weight
+\[
+ \prod_u\bigl[(R+k_u)+(R-k_u)z\bigr]\prod_u\bigl(1+t_uX(Y_u)\bigr),\qquad k_u=k\bigl(Y_u;Y_{u+(-1,-1)},Y_{u+(0,-1)},Y_{u+(1,-1)}\bigr),
+\]
+with $0\le t_u\le\tfrac14$, possibly with every factor multiplied by a positive function of the variables it contains whose logarithm has modulus at most $\lambda\le10^{-6}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Dobrushin's condition holds, so there is a unique Gibbs measure $\nu$. The one-site marginal at distance $d$ from the boundary of a box, with any boundary condition, and on a torus of side at least $2d+1$, with tilts agreeing with those of $\nu$ within distance $d$, differs from that of $\nu$ by at most $C_0e^{-c_0d}$.
+\item Without tilts and perturbation, if machine $n$ does not halt then $\nu(\prod_{i\in S}X_i)=0$ for every finite nonempty $S$. If it halts, there are a finite set $\mathcal D\ni0$ and $a=\alpha^{|\mathcal D|}$ with $\nu(\prod_{i\in S}X_i)=a^{|S|}$ if the sets $i+\mathcal D$, $i\in S$, are pairwise disjoint, and $0$ otherwise.
+\item With tilts at the sites $u\ne i$ and no perturbation, $\nu(X_i)=0$ if machine $n$ does not halt, and $\nu(X_i)\ge d_n:=a(1+a/4)^{-|\mathcal D-\mathcal D|}>0$ if it halts.
+\item A perturbation by at most $\lambda$ changes the one-site marginals of $\nu$ by at most $C_3\lambda$ in total variation, uniformly in the tilts.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Dobrushin's condition.} Divided by $R(1+z)$, each factor of the first product lies in $[1-10^{-6},1+10^{-6}]$, since $\alpha\le1/R$ and $|k|<|G|$. A site lies in four such factors and has at most twelve neighbours in them, all within distance $2$. Changing one neighbour changes the logarithm of the ratio of two conditional weights of $Y_u$ by at most $16(10^{-6}+\lambda)\le32\cdot10^{-6}$, so each influence is below $e^{32\cdot10^{-6}}-1$ and their sum is below $1/2$; tilts and other one-site factors do not enter. Dobrushin's theorem gives uniqueness and the exponential decay of boundary influence in (a); on a torus, condition on the outside of $\Lambda_d(i)$ and compare with $\nu$ in the same way. A perturbation by $\lambda$ moves each one-site kernel by at most $e^{10\lambda}-1$ in total variation, and Dobrushin's comparison theorem gives (d).
+
+\emph{Scattering rules.} Fix a deterministic one-tape machine $\mathbb M$ on a right-infinite tape with a left-end marker which simulates machine $n$ and, when that machine halts, moves its head to the right end of the used tape and erases it from right to left, stopping after erasing the leftmost cell. Call cell contents \emph{residents} (a tape symbol with flags for the left and right ends of the used tape) and head symbols \emph{heads}: ordinary heads (the states of $\mathbb M$, including the cleanup states) and allocating heads. Split the coordinates of $G$ into $\mathsf a$ and three \emph{bundles} labelled by $d\in\{-1,0,1\}$. Each bundle has a one-hot field with one coordinate per head, and bundle $0$ also a one-hot field with one coordinate per resident. An index $c\in G$ thus describes at most one head in each bundle, at most one resident in bundle $0$, and whether a source is present. A vertex $u$ sends messages to its parents $u+(d,-1)$; a message to $u+(d,-1)$ is written into that parent's bundle $-d$, so the three children of a vertex use different bundles. The \emph{valid} nonzero indices, each with its image $(b_{-1}(c),b_0(c),b_1(c))$ of messages to the three parents, are:
+\begin{enumerate}
+\item a source alone: an ordinary head in the initial state and a blank resident marked at both ends are sent to $u+(0,-1)$;
+\item a resident alone: it is sent to $u+(0,-1)$;
+\item an ordinary head with a resident: one step of $\mathbb M$ is performed on that cell; the new resident, unless the cell is erased, goes to $u+(0,-1)$ and the new head to $u+(d,-1)$ for its move $d$; a move to the right of the right end clears the end flag and sends an allocating head instead; erasing the leftmost cell sends nothing;
+\item an allocating head alone: a blank resident marked as the right end and the corresponding ordinary head are sent to $u+(0,-1)$.
+\end{enumerate}
+All other nonzero indices are invalid, in particular a source with anything else, two heads, an ordinary head without a resident, and an allocating head with a resident. Let $k(y;h)=\sum_c(-1)^{c\cdot y+\sum_db_d(c)\cdot h_d}$ over the valid nonzero $c$; then $|k|<|G|$.
+
+\emph{Moments.} Divided by $|G|R(1+z)$, the factor at $u$ is $|G|^{-1}(1+\alpha k_u)$. By orthogonality of characters it is a probability kernel for $Y_u$ given its parents, and the conditional mean of $\chi_c(Y_u)=(-1)^{c\cdot Y_u}$ is $\alpha\prod_d\chi_{b_d(c)}(Y_{u+(d,-1)})$ for valid $c\ne0$ and $0$ for invalid $c$. The stationary law of this probabilistic cellular automaton, started from a row in the far past, satisfies the DLR equations of the weight, since later rows integrate to one; by (a) it is $\nu$. To compute $\nu(\prod_{i\in S}X_i)$, eliminate the rows one at a time, from the latest row meeting $S$ downwards. A product of characters on a row is replaced by $\alpha$ for each valid nonzero index times the characters of the messages sent, which add up at each parent in separate bundles, and it becomes $0$ as soon as an index is invalid. A single source therefore generates, backwards in time, the space-time diagram of $\mathbb M$ from a blank tape. If machine $n$ never halts the diagram is nonempty in every row; starting the automaton $k$ rows below the latest point of $S$ bounds the moment by $\alpha^k$, so it vanishes. If it halts, let $\mathcal D$ be the set of vertices with nonzero index in the diagram of a source at $0$; the diagram ends with the zero index, so a single source has moment $\alpha^{|\mathcal D|}$.
+
+For several sources the elimination superposes their diagrams until the first vertex, in the order of elimination, common to two of them; diagrams with disjoint vertex sets evolve independently even when adjacent, since every message received at a vertex is part of its index. At a first common vertex the index is invalid. The two contributions come from different children, since a common child would be an earlier common vertex, so they occupy different bundles, unless one of them is a source. A resident arrives only in bundle $0$, so at most one contribution contains a resident, and a contribution that is valid by itself and has no resident is a source or an allocating head. A source with anything else, two heads, and an allocating head with a resident are invalid. This proves (b).
+
+\emph{Tilts.} For a finite set $J\not\ni i$ of tilted sites, $\nu\bigl(\prod_{j\in J}(1+t_jX_j)\bigr)=\sum_{U\subset J}\nu(X^U)\prod_{j\in U}t_j$. If machine $n$ does not halt this is $1$, and the same expansion with $X_i$ inserted is $0$. If it halts it is $Z(J)=\sum_U\prod_{j\in U}at_j$ over the $U\subset J$ with pairwise disjoint sets $j+\mathcal D$, and the expansion with $X_i$ is $aZ(J\setminus N_i)$, where $N_i$ is the set of $j$ with $(j+\mathcal D)\cap(i+\mathcal D)\ne\emptyset$ and $|N_i|\le|\mathcal D-\mathcal D|$. Splitting according to the presence of $j$ gives $Z(J)\le(1+at_j)Z(J\setminus\{j\})$, so the ratio is at least $a\prod_{j\in N_i}(1+at_j)^{-1}\ge d_n$. A finite tilt is a density with respect to $\nu$; exhausting the tilted sites and using (a) gives (c).
+\end{proof}
+
+\begin{lemma}[Tracing the hidden layer]\label{lem:soft-trace}
+Consider a system whose letters are pairs $(a,y)$ with $y\in G$ as in Lemma~\ref{lem:soft-machine}, in which $y$ enters only through the factors of that lemma, perturbed by at most $10^{-6}$ or not, and through one-site factors $\phi(a,y)>0$. Let $\Psi$ be the product of all factors and spin couplings not involving $y$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every Gibbs measure $\mu$, conditionally on all visible parts the hidden parts have the unique Gibbs law of Lemma~\ref{lem:soft-machine}, with the one-site factors $\phi(a_u,\cdot)$. For two values $a,a'$ of the visible part and spin at $i$, given all other visible parts and spins,
+\[
+ \frac{\mu(a_i=a\mid\cdots)}{\mu(a_i=a'\mid\cdots)}=\frac{\Psi(a)}{\Psi(a')}\cdot\frac{\nu^{(i)}(\phi(a,Y_i))}{\nu^{(i)}(\phi(a',Y_i))},
+\]
+where $\nu^{(i)}$ is the unique hidden Gibbs measure with the factor at $i$ removed.
+\item Suppose there is no perturbation and $\phi(a,y)=f(a)(1+t(a)X(y))$ with $0\le t(a)\le\tfrac14$. If machine $n$ does not halt, the visible marginals of the Gibbs measures are exactly the Gibbs measures of the system obtained by deleting $y$ and replacing $\phi$ by $f$. The correspondence commutes with translations and with $\sigma\mapsto-\sigma$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Conditioning $\mu$ on the visible parts and on the hidden parts outside a finite set gives the hidden kernels, so the conditional law of the hidden parts is a hidden Gibbs measure, unique by Lemma~\ref{lem:soft-machine}(a). For the ratio, take a box $\Lambda\ni i$ and condition on the visible parts other than $a_i$ and on the hidden parts outside $\Lambda$. Summing the hidden parts in $\Lambda$ factorizes the conditional odds as $\Psi(a)/\Psi(a')$ times the ratio of the means of $\phi(a,Y_i)$ and $\phi(a',Y_i)$ under the hidden kernel of $\Lambda$ without the factor at $i$. By Lemma~\ref{lem:soft-machine}(a) these means converge, uniformly in the hidden exterior, to the means under $\nu^{(i)}$; integrating out the exterior gives (a).
+
+(b) By Lemma~\ref{lem:soft-machine}(c), $\nu^{(i)}(X_i)=0$, so the hidden ratio in (a) is $f(a)/f(a')$ and the visible marginal has the one-site conditional probabilities of the reduced system, a positive finite-range specification; so it is a Gibbs measure for it. Conversely, attach hidden parts to a Gibbs measure of the reduced system with the conditional law of (a). Since the tilt at $i$ is a density with normalizer $\nu^{(i)}(1+t(a_i)X_i)=1$, the hidden law equals $(1+t(a_i)X_i)\,\nu^{(i)}$, and the joint one-site conditional probabilities of visible and hidden parts are those of the full system; so the measure is Gibbs. Uniqueness of the hidden law makes both maps commute with translations, and spin flip does not act on hidden parts.
+\end{proof}
+
+\subsection{The touch family}\label{sec:soft-touch}
+
+Let $Q=A_1A_0^2$ be a node polynomial with $Q(0)=1$ and nodes $\beta_0<\beta_1$, so that $z_0>z_1$, the node $\beta_0$ is double and $\beta_1$ simple. The system $\mathfrak M_1(n)$ has letters $(b,y)\in B_0\times G$ with $r(b,y)=r_0(b)$ and the factors of the base system $\mathfrak B$, with $W_b$ from Lemma~\ref{lem:soft-activity} and $V_f$ from Lemma~\ref{lem:soft-checks}, together with the hidden factors of Lemma~\ref{lem:soft-machine} for machine $n$, the one-site factor $R'(1+z)+r_0(b)(1-z)X(y)$ with $R'=4$, and a one-site factor $1$ on $y$. Thus $t=\gamma\one_{\{r_0(b)=1\}}$ in Lemma~\ref{lem:soft-trace}, with $\gamma=(1-z)/(R'(1+z))\le\tfrac14$.
+
+\begin{proposition}[Critical touch]\label{prop:soft-touch}
+There is a computable $\varepsilon_0>0$ with the following property. Let $\mathfrak M$ be obtained from $\mathfrak M_1(n)$ by multiplying each factor, in each context, by $e^\psi$, where $\psi$ may depend on $\beta$ and $|\psi|\le\varepsilon_0Q(z)^2$ for $z\in\bar I$. If machine $n$ does not halt, every Gibbs measure at $\beta_0$ and at $\beta_1$ has the critical spin marginal of Lemma~\ref{lem:soft-homog}(iii), every other $\beta<\beta_1$ is disordered and every $\beta>\beta_1$ is ordered; so the onset is $\beta_1$. If it halts, $\beta_0$ is ordered.
+\end{proposition}
+
+\begin{proof}
+Let $\varrho_0=W_1/W_0$ and let $\Theta$, with $|\Theta|\ge c|Q|$ on $\bar I$, be the test \eqref{eq:soft-test}. Lemma~\ref{lem:soft-compare}(iii) covers $z\notin\bar I$.
+
+Let $z\in\bar I$ not be a node, and let machine $n$ not halt. In a box $\Lambda$ with exterior $\xi$, summing the hidden parts, each letter at $v$ contributes its one-site weight, times the check factors containing $v$, times the perturbations of the at most $k_0+2$ factors involving it, times the mean of its source factor under the hidden kernel $\nu'_{\Lambda,\xi}$ of $\Lambda$ without the factor at $v$. These means are $R'(1+z)(1+\gamma\nu'_{\Lambda,\xi}(X_v))e^{O(\varepsilon_0Q^2)}$ for strong letters and $R'(1+z)e^{O(\varepsilon_0Q^2)}$ for weak ones. In the unperturbed infinite-volume law the mean of $X_v$ is $0$ (Lemma~\ref{lem:soft-machine}(c)); the perturbation, of size at most $\varepsilon_0Q(z)^2$ at the given $\beta$, moves it by at most $C_3\varepsilon_0Q(z)^2$, and the box moves it by at most $C_0e^{-c_0d}$ at distance $d$ from $\Lambda^c$ (Lemma~\ref{lem:soft-machine}(a),(d)). With \eqref{eq:soft-odds-base},
+\[
+ |\log\varrho_{\Lambda,\xi}(v)-\log\varrho_0|\le C_2(1/M+\varepsilon_0)Q^2+C_0'e^{-c_0d},
+\]
+with $C_2$ independent of $n$, $\beta$, $M$ and $\varepsilon_0$, and the same bound holds on tori with $d=N/2$. Choose $M$ large and then $\varepsilon_0$ small so that $C_1C_2(1/M+\varepsilon_0)\max_{\bar I}|Q|<c/2$, and at the given $z$ choose $\ell$ and $N_0$ so that $C_1C_0'e^{-c_0\ell}<c|Q(z)|/2$, $C_1$ being the Lipschitz constant of the test in $\log\varrho$. Then Lemma~\ref{lem:soft-compare}(i) applies where $Q(z)<0$ and (ii) where $Q(z)>0$. Since $Q=A_1A_0^2$, this makes every $\beta<\beta_1$ other than $\beta_0$ disordered and every $\beta>\beta_1$ in $[b(1),b(0)]$ ordered.
+
+At $\beta_0$ and $\beta_1$, $\psi=0$ and $\lambda=0$. If the machine does not halt, Lemma~\ref{lem:soft-trace}(b) identifies the visible marginals with the Gibbs measures of $\mathfrak B$, whose tile weight is a product of one-site factors there, with $\Theta=0$; Lemma~\ref{lem:soft-compare}(iv) and Lemma~\ref{lem:soft-homog}(iii) give the critical marginal. If it halts, the torus strong odds at $\beta_0$ are $\varrho_N(v)=\varrho_0(1+\gamma\nu_N^{(v)}(X_v))$, and $\nu_N^{(v)}(X_v)\ge d_n-C_0e^{-c_0N/2}\ge d_n/2$ for large $N$ by Lemma~\ref{lem:soft-machine}(a),(c). The test vanishes at $\varrho_0$ and increases strictly with $\varrho$, so $K_-=K(\varrho_0(1+\gamma d_n/2))$ satisfies $\sinh2\beta_0\sinh2K_->1$, and Lemma~\ref{lem:soft-compare}(ii) gives order.
+\end{proof}
+
+\subsection{The tag family}\label{sec:soft-tag}
+
+\begin{lemma}[Field comparison]\label{lem:soft-field}
+Let $J_e\in[J_{\min},J_{\max}]\subset(0,\infty)$ be couplings on the nearest-neighbour edges of $\Z^2$, and $p=\tanh J_{\min}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $\nu$ be a probability measure on $\{-1,1\}^{\Z^2}$ whose one-site conditional odds satisfy $\nu(\kappa_u=1\mid\cdots)/\nu(\kappa_u=-1\mid\cdots)\ge\exp(2\sum_{u'\sim u}J_{uu'}\kappa_{u'}+2h)$ for some $h>0$. There is a coupling of $\nu$ with independent bond percolation of parameter $p$ in which every site of an infinite open cluster of the percolation has $\kappa=1$.
+\item For the zero-field Ising model with couplings $J$ in a finite box with boundary condition $1$, there is a coupling with independent bond percolation of parameter $p$ in which every site joined to the outside of the box by an open path has $\kappa=1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(b) In the wired FK representation the conditional opening probability of an edge is at least $\tanh J_e\ge p$, so the FK marks dominate the percolation, and clusters attached to the boundary have sign $1$.
+
+(a) By Holley's inequality $\nu$ dominates, in every box, the Ising measure with couplings $J$, field $h$ and boundary condition $-1$, hence its infinite-volume limit $\nu^-$. Take the Edwards--Sokal coupling of $\nu^-$. Given the spins outside $\Lambda_R$ and the marks inside, the clusters $\mathcal K$ inside $\Lambda_R$ receive independent signs, and that of the origin is negative with probability at most $\exp(-2h|\mathcal K|+2J_{\max}e(\mathcal K))$, where $e(\mathcal K)\le4|\mathcal K\setminus\Lambda_{R-1}|$ counts the edges from $\mathcal K$ to $\Lambda_R^c$. If the origin lies in an infinite open cluster, the sizes $n_R$ of these clusters satisfy $R\le n_R\le(2R+1)^2$, so $n_R-n_{R-1}\le hn_R/(8J_{\max})$ for infinitely many $R$. On that event, which depends only on the marks inside $\Lambda_R$, the negative sign has probability at most $e^{-hR}$; summing over $R$ shows that infinite clusters are positive. Given all marks with an edge $e$ closed, finite clusters are positive with probability $e^{h|\mathcal K|}/(2\cosh h|\mathcal K|)\ge1/2$ independently and infinite ones are positive, so the endpoints of $e$ agree with probability at least $1/2$ and the odds of opening $e$ are at least $(e^{2J_e}-1)/2$. Hence the marks dominate percolation of parameter $(e^{2J_{\min}}-1)/(e^{2J_{\min}}+1)=p$; composing the couplings gives (a).
+\end{proof}
+
+\begin{lemma}[Finite holes]\label{lem:soft-holes}
+Let $\mathcal Z$ be a random subset of $\Z^2$ with $\Pr(A\subset\mathcal Z)\le\eta^{|A|}$ for every finite $A$, where $\eta\le1/512$, and let $\mathcal Z^c_\infty$ be the union of the infinite nearest-neighbour components of the complement of $\mathcal Z$. Almost surely every nearest-neighbour component of $\Z^2\setminus\mathcal Z^c_\infty$ is finite, and the component of a given site has diameter at least $l$ with probability at most $C2^{-l}$.
+\end{lemma}
+
+\begin{proof}
+Call a set star-connected if it is connected when diagonal neighbours count as adjacent. At most $64^{k-1}$ star-connected sets of $k$ sites contain a given site, since a spanning tree is traversed by a closed walk of $2(k-1)$ steps. If a rectangle with sides $l$ and at most $4l$ has no nearest-neighbour crossing of $\mathcal Z^c$ in the long direction, then, tracing the boundary of the sites reachable from one long side, a star-connected path of $\mathcal Z$ with at least $l$ sites crosses it in the short direction; this has probability at most $4(l+1)\sum_{k\ge l}(8\eta)^k$. Long crossings of four such rectangles in the annulus $\Lambda_{2^{j+1}}\setminus\Lambda_{2^j}$ contain a circuit around $\Lambda_{2^j}$, and a long crossing of $[2^j,2^{j+2}]\times[0,2^j]$ meets the circuits of the scales $j$ and $j+1$. The failure probabilities are summable in $j$, so by Borel--Cantelli, almost surely, for all large $j$ these circuits exist and are joined; they lie in one infinite component of $\mathcal Z^c$, which surrounds every bounded set. Hence the components $H$ of $\Z^2\setminus\mathcal Z^c_\infty$ are finite. A site of $H$ adjacent to the complement of $H$ lies in $\mathcal Z$, since otherwise it would belong to $\mathcal Z^c_\infty$. The sites of $H$ adjacent to the unbounded component of the complement of $H$ form a star-connected set of at least $\operatorname{diam}H+1$ sites, one of which lies within that number of any site of $H$. So the component of the origin has diameter at least $l$ with probability at most $\sum_{k>l}(2k+1)^264^{k-1}\eta^k\le C2^{-l}$.
+\end{proof}
+
+\emph{The tag system.} Fix integers $M,m\ge1$. A letter is $(\kappa,\eta,f,y)$: a tag $\kappa\in\{\pm1\}$, a sign $\eta\in\{\pm1\}$, $f$ either an active colour in $\{1,\ldots,m\}$ or an old letter of $B_0$, and $y\in G$. The bit is $r=\one_{\{\kappa=-1\}}$ if $f$ is active and $r=r_0(f)$ if $f$ is old. The factors are:
+\begin{enumerate}
+\item $z^M$ on each nearest-neighbour pair with different tags;
+\item $z^{1-\eta_u\eta_{u+(1,0)}}$ on each horizontal pair, and $z^{c_u}$ on each vertical pair $(u,u+(0,1))$, with $c_u=(1+r_0(f_u))(1-\eta_u\eta_{u+(0,1)})$ if $u$ is old and $c_u=3-(1+\one_{\{\kappa_u=1\}})\eta_u\eta_{u+(0,1)}$ if $u$ is active;
+\item for each $F\in\mathcal F_0$, $z$ on each translate of $\operatorname{supp}F$ whose sites are old and carry $F$, and $1$ otherwise;
+\item the hidden factors of Lemma~\ref{lem:soft-machine} for machine $n$, and the one-site factor $R'(1+z)+\one_{\{\kappa_u=1\}}(1-z)X(y_u)$, $R'=4$.
+\end{enumerate}
+Call this system $\mathfrak G(n)$, and $\mathfrak G^\circ$ the system without hidden parts and without the factors in item~4. An active site has $c_u\ge1$, so the hard shift of $\mathfrak G(n)$ consists of the configurations that are entirely old, with constant tags and signs, old letters in $Y(\mathcal T_0)$ and arbitrary hidden parts; its image under $r$ is $r_0(Y(\mathcal T_0))$.
+
+Put $(s_u,t_u)=(\sigma_u,\eta_u)$ if $\kappa_u=1$ and $(s_u,t_u)=(\eta_u,\sigma_u)$ if $\kappa_u=-1$. For an edge $(u,u')$, with $u'=u+(1,0)$ or $u+(0,1)$, let $(a_u,b_u)$ be $(1,1)$ for a horizontal edge, $(1+r_0(f_u),1+r_0(f_u))$ for a vertical edge from an old site, and $(1,2)$ for a vertical edge from an active site. A check of the four tag pairs shows that the logarithm of the product of the spin Boltzmann factor and the factors in items~1--2 on the edge is a constant depending on $f_u$, plus $\beta(a_us_us_{u'}+b_ut_ut_{u'})$ if $\kappa_u=\kappa_{u'}$, and plus $\beta(a_us_ut_{u'}+b_ut_us_{u'}-M)$ otherwise. It is therefore a constant plus $\kappa_u\kappa_{u'}J_{uu'}$, with
+\begin{equation}\label{eq:soft-tagJ}
+ J_{uu'}=\tfrac\beta2\bigl[M+(a_us_u-b_ut_u)(s_{u'}-t_{u'})\bigr]\in\bigl[\tfrac\beta2(M-8),\tfrac\beta2(M+8)\bigr].
+\end{equation}
+Given $s$, $t$ and $f$, the factors in item~3, the multiplicity of active colours and the hidden kernel factors do not involve the tags. Thus, given $s$, $t$ and $f$, the tags of $\mathfrak G^\circ$ form the zero-field Ising model with couplings \eqref{eq:soft-tagJ}, and in $\mathfrak G(n)$ only the one-site factor of item~4 is added.
+
+\begin{proposition}[Tag phases]\label{prop:soft-tag}
+Let $b(1)<\beta_-<\beta_+<b(0)$, $\beta_d=1/10$ and $B_*=1$. One can choose $M$ and $m$, depending only on $\mathcal T_0$ and $\beta_\pm$, such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $\beta\in[\beta_d,\beta_+]$, and let $\mathfrak M$ be obtained from $\mathfrak G(n)$, possibly with an added one-site factor depending on the tag, by multiplying factors by positive functions whose logarithms have modulus at most $\psi_0=\min(10^{-6},\log2/(2k_2))$, $k_2$ being the number of factors whose support contains a given site. Suppose that in every Gibbs measure of $\mathfrak M$ at $\beta$, given $s$, $t$, $f$ and the other tags, the odds of $\kappa_u=1$ against $\kappa_u=-1$ are at least $\exp(2\sum_{u'\sim u}J_{uu'}\kappa_{u'}+2h)$ for some $h>0$. Then $\beta$ is disordered, with constants independent of $n$, $h$ and $\mathfrak M$.
+\item For $\beta\in[\beta_-,B_*]$, $\mathfrak G^\circ$ has a translation-invariant Gibbs measure with $\mu(\sigma_0)>0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Fix a Gibbs measure. Applied conditionally on $(s,t,f)$, Lemma~\ref{lem:soft-field}(a) gives a coupling with independent bond percolation $\omega'$ of parameter $p=\tanh(\beta_d(M-8)/2)$ in which every site of an infinite $\omega'$-cluster has $\kappa=1$; the law of $\omega'$ does not depend on $(s,t,f)$. Add the Edwards--Sokal marks of the measured spins.
+
+Old sites are rare. Replacing an active colour at $u$ by an old letter, with $\kappa_u,\eta_u,\sigma_u$ and everything else fixed, changes the coupling of the bond above $u$ by at most $1$ and the exponent $c_u$ by at most $5$, can only add factors $z$ in item~3, and changes no other factor except through the perturbations. So $u$ is old with conditional probability at most $\epsilon_{\rm old}=2|B_0|e^{6B_*}/m$, and $k$ given sites are all old with probability at most $\epsilon_{\rm old}^k$.
+
+Fix $\delta>0$ with $(3\delta^{1/3})^{1/225}\le1/512$. By Lemma~\ref{lem:soft-homog}(i) choose $L$ so that the wired probability of an arm from $x$ to $\partial\Lambda_L(x)$ in $\Lambda_L(x)$ is at most $\delta/(2L+1)^2$, both in the plane with vertical couplings $1$ at $\beta_+$ and in the planar dual of the plane with vertical couplings $2$ at $\beta_-$; by monotonicity in $\beta$ this holds on $[\beta_d,\beta_+]$, respectively $[\beta_-,B_*]$. Then choose $M$ with $|E(\Lambda_{6L})|(1-p)\le\delta$ and $m$ with $|\Lambda_{6L}|\epsilon_{\rm old}\le\delta$.
+
+For $w\in L\Z^2$ let $V_w=\Lambda_{6L}(w)$, and let $w\in\mathcal Z$ if (1) some edge inside $V_w$ is $\omega'$-closed, or (2) some site of $V_w$ is old, or (3) all sites of $V_w$ are active with $\kappa=1$ and an open path inside $\Lambda_{2L}(w)$ joins $\Lambda_L(w)$ to $\partial\Lambda_{2L}(w)$. For $k$ points of $L\Z^2$ in one residue class modulo $15L$, all have property (1), respectively (2), (3), with probability at most $\delta^k$. For (1) this is independence; for (2) it is the old-site bound summed over one site per box; for (3), condition on all letters and on everything outside the boxes one at a time: given the letters the spins are a frozen Ising model, which on a box where all sites are active with $\kappa=1$ is the plane with vertical couplings $1$, and as in Lemma~\ref{lem:soft-compare}(i) its marks there are dominated by the wired FK measure. Each estimate uses one marginal of the joint law only. For finite $A\subset L\Z^2$ choose a residue class with at least $|A|/225$ points of $A$ and the most frequent property among them; summing over the $3^{|A|}$ assignments of properties gives $\Pr(A\subset\mathcal Z)\le(3\delta^{1/3})^{|A|/225}\le512^{-|A|}$.
+
+Apply Lemma~\ref{lem:soft-holes} on $L\Z^2$. If $w\in\mathcal Z^c_\infty$, the boxes along an infinite mesh path from $w$ overlap and have all edges $\omega'$-open, so every site of $V_w$ lies in an infinite $\omega'$-cluster and has $\kappa=1$; by (2) these sites are active, so by (3) no open path joins $\Lambda_L(w)$ to $\partial\Lambda_{2L}(w)$. An open path between two sites at distance $s>5L$ passes through cells $w+\{0,\ldots,L-1\}^2$ whose corners $w$ form a nearest-neighbour path in $L\Z^2$ of at least $s/L-1$ points, and each of these $w$ has an open path from $\Lambda_L(w)$ to $\partial\Lambda_{2L}(w)$, so it lies outside $\mathcal Z^c_\infty$. By Lemma~\ref{lem:soft-holes} an open path of length $s$ from a given site has probability at most $C2^{-s/L}$. As in the proof of Lemma~\ref{lem:soft-compare}(i), $\beta$ is disordered.
+
+(b) Fix $\beta\in[\beta_-,B_*]$. Let $\mu_k$ be the measure of $\mathfrak G^\circ$ on $\Lambda_k$ with the factors inside $\Lambda_k$ and, in addition, the factors of item~1 between $\Lambda_k$ and the exterior tag configuration $-1$. Given $(s,t,f)$ its tags form the Ising model \eqref{eq:soft-tagJ} with boundary condition $-1$ and coupling $\beta M/2$ on the boundary edges. By Lemma~\ref{lem:soft-field}(b), with signs reversed, there is a coupling with percolation $\omega'$ on $\Z^2$ in which every site of $\Lambda_k$ joined to $\Lambda_k^c$ by an $\omega'$-open path, in particular every site of an infinite $\omega'$-cluster, has $\kappa=-1$. Given all letters, the measured spins form a frozen Ising model with free boundary. Give them their marks, and call a dual edge open if the edge it crosses is closed; by planar duality the dual marks have the wired FK law of the dual graph with weights $2/v$. Average the joint law of letters, spins, marks and $\omega'$ over the translates by $\Lambda_{k-\lfloor\sqrt k\rfloor}$, and let $\hat\mu$ be a subsequential limit. Its marginal on letters and spins is a translation-invariant Gibbs measure of $\mathfrak G^\circ$, invariant under $\sigma\mapsto-\sigma$; $\hat\mu$ is a Gibbs measure for the joint specification of letters, spins and marks; and $\omega'$ is percolation of parameter $p$.
+
+In $\hat\mu$ every site of an infinite $\omega'$-cluster has $\kappa=-1$: the probability that $\kappa_u=1$ and $u$ is $\omega'$-joined to $\partial\Lambda_R(u)$ is at most $\Pr_p[u\leftrightarrow\partial\Lambda_R(u),\,u\not\leftrightarrow\infty]$ under $\mu_k$ away from the boundary, hence under $\hat\mu$, and this tends to $0$ as $R\to\infty$. Define $\mathcal Z$ as in (a), with $\kappa=-1$ in place of $\kappa=1$ and dual-open paths in (3). The bounds of (a) hold in $\mu_k$ for boxes inside $\Lambda_k$: a box where all sites are active with $\kappa=-1$ carries the plane with vertical couplings $2$, whose dual is subcritical on $[\beta_-,B_*]$, and the dual marks in a box are dominated by the wired dual FK measure given the dual marks outside. These bounds pass to $\hat\mu$, and as in (a), in $\hat\mu$ a dual-open path of length $s$ from a given dual vertex has probability at most $C2^{-s/L}$.
+
+If no infinite open cluster meets $\Lambda_h$, a dual-open circuit surrounds $\Lambda_h$, and as in Lemma~\ref{lem:soft-homog}(ii) this has probability at most $\sum_{l\ge h}8(l+1)C2^{-l/L}$, below $1$ for large $h$. Hence $\hat\mu[0\leftrightarrow\infty]>0$. The one-edge conditional opening probabilities of the marks are bounded away from $0$ and $1$ uniformly in the letters, so the marks are insertion and deletion tolerant and have at most one infinite cluster \cite{burton-keane}. Let $\mathcal A$ be the event that some infinite open cluster has positive spins. It is a tail event of the joint configuration, since outside any finite set an infinite cluster keeps an infinite part with the same spins, and an infinite cluster outside that set lies in an infinite cluster. So $\hat\mu(\cdot\mid\mathcal A)$ is a translation-invariant Gibbs measure for the joint specification, and its marginal on letters and spins is a Gibbs measure of $\mathfrak G^\circ$. Since $\sigma\mapsto-\sigma$ preserves $\hat\mu$ and the marks, $\hat\mu(\mathcal A\mid\text{letters, marks})=1/2$ when an infinite cluster exists, while finite clusters keep independent fair signs. Hence the conditioned measure has $\mu(\sigma_0)=\hat\mu[0\leftrightarrow\infty]/\hat\mu[\text{an infinite cluster exists}]>0$.
+\end{proof}
+
+\begin{lemma}[Pressure and the largest mean]\label{lem:soft-pressure}
+For a table at $E=1$ and rationals $\beta$ and $h>0$, let $p(\beta,h)$ be the pressure with the additional weight $e^{h\sum_x\sigma_x}$, let $D(\beta,h)=(p(\beta,h)-p(\beta,0))/h$, and let $m_*(\beta)$ be the largest mean $\mu(\sigma_0)$ of a translation-invariant Gibbs measure at $\beta$. Then $D$ is computable uniformly in the table, $\beta$ and $h$, and $m_*(\beta)=\inf_{h>0}D(\beta,h)$. In particular $m_*(\beta)<g$ is semidecidable for rational $g$.
+\end{lemma}
+
+\begin{proof}
+The interaction has finite range and finite rational energies. Removing the interactions that cross the cuts of a large box into boxes of side $n$ changes $\log Z$ by at most a computable constant times their number, so the free pressures of boxes of side $n$ approximate $p$ within a computable $O(1/n)$. $p$ is convex in $h$, so $D$ is nondecreasing in $h$. By the variational principle, $p(\beta,h)$ is the maximum over translation-invariant measures of entropy minus $\beta$ times energy density plus $h\nu(\sigma_0)$, attained exactly at the translation-invariant Gibbs measures. Testing a zero-field maximizer gives $D\ge m_*$. Testing a maximizer $\nu_h$ at field $h$ in the zero-field problem gives $D(\beta,h)\le\nu_h(\sigma_0)$, and the limit points of $\nu_h$ as $h\downarrow0$ are zero-field maximizers by upper semicontinuity of the entropy. So $D(\beta,h)$ decreases to $m_*(\beta)$ as $h\downarrow0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:soft-uniform}(4)]
+Let $\mathcal U_n$ be the table of $\mathfrak G(n)$ given by Lemma~\ref{lem:soft-realize} at $E=1$, with $M,m$ from Proposition~\ref{prop:soft-tag}. Its hard shift projects onto that of $\mathfrak G(n)$, so $r(Y(\mathcal U_n))=r_0(Y(\mathcal T_0))$. Replacing $(\kappa_u,\sigma_u,\eta_u)=(1,s_u,t_u)$ by $(-1,t_u,s_u)$ keeps $s$, $t$, $f$ and the other tags. By Lemma~\ref{lem:soft-trace}(a) the odds of the first against the second are $\exp(2\sum_{u'\sim u}J_{uu'}\kappa_{u'})$ times $1+\gamma\nu^{(u)}(X_u)$, $\gamma=(1-z)/(R'(1+z))$, and $\nu^{(u)}(X_u)\ge d_n$ if machine $n$ halts (Lemma~\ref{lem:soft-machine}(c)). Then Proposition~\ref{prop:soft-tag}(a) with $h=\tfrac12\log(1+\gamma d_n)$ makes $[\beta_d,\beta_+]$ disordered, and Lemma~\ref{lem:soft-compare}(iii) covers $[0,\beta_d)$. If machine $n$ does not halt, Lemma~\ref{lem:soft-trace}(b) lifts the measure of Proposition~\ref{prop:soft-tag}(b) at $\beta_*$ to a translation-invariant Gibbs measure of $\mathfrak G(n)$ with the same positive mean, which does not depend on $n$; take a rational $g$ between $0$ and that mean. A disordered $\beta_*$ has $m_*(\beta_*)=0$, so by Lemma~\ref{lem:soft-pressure} the first alternative is semidecidable, and $n\mapsto\mathcal U_n$ reduces the nonhalting machines to the second.
+\end{proof}
+
+\emph{An isolated node.} Let $Q$ be a node polynomial with one simple node $\beta_2\in(\beta_-,\beta_+)$ and $Q(0)=1$. Put $L_-(z)=1+Cz(1+z)^k$ and $L_+=L_-+z(1-z)Q^2$, with $k$ and then $C$ large enough for nonnegative integer coefficients. Then $L_\pm(0)=1$, $L_+(1)=L_-(1)$, $L_+=L_-$ at the node, and $\log(L_+/L_-)\ge c_0Q^2$ on $[e^{-\beta_+},e^{-\beta_d}]$ for a computable $c_0>0$. Let $\mathfrak G^L(n)$ be $\mathfrak G(n)$ with the one-site factor $L_{\kappa_u}$ and one-site factors $1$ on $\kappa$, on $\eta$ and on $y$.
+
+\begin{proposition}[Isolated order]\label{prop:soft-isolated}
+There is a computable $\varepsilon_0>0$ such that for every system obtained from $\mathfrak G^L(n)$ by multiplying each factor, in each context, by $e^\psi$ with $|\psi|\le\varepsilon_0Q(z)^2$ for $\beta\in[\beta_d,\beta_+]$: if machine $n$ halts every $\beta\in[0,\beta_+]$ is disordered, and if it does not halt $\beta_2$ is ordered and every other $\beta\in[0,\beta_+]$ is disordered.
+\end{proposition}
+
+\begin{proof}
+Take $\varepsilon_0\max Q^2\le\psi_0$. Let $\beta\in[\beta_d,\beta_+]$, $\beta\ne\beta_2$. By Lemma~\ref{lem:soft-trace}(a), the substitution in the proof of Theorem~\ref{thm:soft-uniform}(4) multiplies the odds by the Ising factor, by $L_+/L_-\ge e^{c_0Q^2}$, by a ratio of hidden means at least $(1+\gamma\nu'^{(u)}(X_u))e^{-2\varepsilon_0Q^2}$, and by the perturbations of the other factors whose support contains $u$, at least $e^{-2k_2\varepsilon_0Q^2}$. These include the factors in items~1--2, so off the node the change of variables behind \eqref{eq:soft-tagJ} holds only up to these perturbations, which the field $L_+/L_-$ absorbs. The perturbed hidden mean $\nu'^{(u)}(X_u)$ is at least the unperturbed one, which is nonnegative by Lemma~\ref{lem:soft-machine}(c), minus $O(\varepsilon_0Q^2)$ by Lemma~\ref{lem:soft-machine}(d). For small $\varepsilon_0$ the total field is at least $c_0Q^2/4>0$, whether or not the machine halts, and Proposition~\ref{prop:soft-tag}(a) applies. At $\beta_2$ the perturbations vanish and $L_+=L_-$, so the system is $\mathfrak G(n)$ up to constant factors: disordered if the machine halts, by the proof of Theorem~\ref{thm:soft-uniform}(4), and ordered otherwise, by Lemma~\ref{lem:soft-trace}(b) and Proposition~\ref{prop:soft-tag}(b), as $\beta_2>\beta_-$. Lemma~\ref{lem:soft-compare}(iii) covers $[0,\beta_d)$.
+\end{proof}
+
+\subsection{Hard lifts at a fixed rational penalty}\label{sec:soft-lift}
+
+\begin{lemma}[Transplanting weights]\label{lem:soft-lift}
+Let $E=p/q$ in lowest terms. Let $\beta_i$ be finitely many distinct numbers $(q/n_i)\log m_i$ in $(b(1),b(0))$, with integers $n_i\ge1$ prime to $p$ and $m_i\ge2$, let $k_i\in\{1,2\}$, and let $Q$ be the node polynomial with these nodes and multiplicities and $Q(0)=1$. Let $\mathfrak M$ be a weighted tile system, possibly with added one-site types whose polynomial is $1$, and give each type a hard predicate $\mathsf b$, a $\{0,1\}$-valued function of its contexts. Let $J\subset(0,\infty)$ be a compact interval and $\varepsilon>0$. One can compute a weighted tile system $\mathfrak M^E$ with the same letters, supports and $r$, with polynomials satisfying $P^E_c(0)=\mathsf b(c)$, and positive functions $\Gamma(\beta)$, one for each type and independent of the context, such that
+\[
+ \Bigl|\log\frac{P^E_c(e^{-E\beta})}{\Gamma(\beta)P_c(e^{-\beta})}\Bigr|\le\varepsilon Q(e^{-\beta})^2\qquad(\beta\in J).
+\]
+The table of $\mathfrak M^E$ given by Lemma~\ref{lem:soft-realize} has a hard shift conjugate, by the letter projection, to the set of configurations on which every predicate equals $1$.
+\end{lemma}
+
+\begin{proof}
+Put $z_i=e^{-\beta_i}=m_i^{-q/n_i}$ and $w_i=e^{-E\beta_i}=m_i^{-p/n_i}$. Let $Q_w(w)=\prod_iA^w_i(w)^{k_i}$, where $A^w_i$ is the irreducible factor of $1-m_i^pw^{n_i}$ vanishing at $w_i$, with constant term $1$ and no other zero in $[0,\infty)$. Choose $h\ge0$ and $\ell$ with $ph=q+n_i\ell$, possible as $p$ is prime to $n_i$; then $z_i=m_i^\ell w_i^h\in\Q(w_i)$. On $J$, $|Q_w(e^{-E\beta})|$ and $|Q(e^{-\beta})|$ are within constant factors of each other, since both vanish exactly at the nodes to the orders $k_i$, and $\beta\mapsto e^{-E\beta}$, $\beta\mapsto e^{-\beta}$ are diffeomorphisms.
+
+\emph{Fractional powers.} Fix a type, and for each context put $f_c(w)=P_c(w^{q/p})$, so that $f_c(e^{-E\beta})=P_c(e^{-\beta})$. Let $s=w/(1+w)$; the image of $J$ lies in $(0,\tfrac12)$, and the primitive polynomial $B_i(s)$ of $s_i=w_i/(1+w_i)$ has no other zero in $[0,1]$. Extend $f_c$, as a function of $s$, to a positive continuous function on $[0,1]$ that equals $1$ near $\tfrac12$ and is smooth near the $s_i$. Its derivatives at $s_i$ lie in $\Q(s_i)=\Q(w_i)$, because the derivatives of $w^{q/p}$ at $w_i$ are rational multiples of $z_iw_i^{-j}$. As in Lemma~\ref{lem:soft-activity}, Hermite interpolation of order $2k_i-1$ at the $s_i$ together with the value $1$ at $\tfrac12$, followed by uniform approximation of the error divided by $H=(s-\tfrac12)\prod_iB_i^{2k_i}$, gives $\pi_c\in\Q[s]$, positive on $[0,1]$, with $\pi_c(\tfrac12)=1$ and $|\pi_c-f_c|\le\eta|H|$; on the image of $J$, $|H|\le C|Q_w|^2$. For large $N$ the polynomials $(1+w)^N\pi_c(w/(1+w))$ have positive rational coefficients in all degrees up to $N$, and a common integer multiple $C'$ turns them into polynomials $A_c\in\Z[w]$ with $A_c(1)=C'2^N$ and $A_c(w)=C'(1+w)^N\pi_c(s)$.
+
+\emph{Hard predicates.} Let $D=(1-w)Q_w^2$, so that $D(0)=1$ and $D(1)=0$, and put $P^E_c=Aw(1+w)^dA_c+\mathsf b(c)D$. For $d\ge\deg D$ the first term has positive coefficients in all degrees from $1$ to $\deg D$, so for large $A$ all coefficients are nonnegative integers. The constant term is $\mathsf b(c)$, and $P^E_c(1)$ does not depend on $c$. With $\Gamma=Aw(1+w)^dC'(1+w)^N$,
+\[
+ \Bigl|\log\frac{P^E_c}{\Gamma P_c(e^{-\beta})}\Bigr|\le\Bigl|\log\frac{\pi_c(s)}{f_c(w)}\Bigr|+\frac{|D|}{Aw(1+w)^dA_c}\le C''(\eta+1/A)\,Q_w^2,
+\]
+using the positive minimum of $f_c$ on $J$; small $\eta$ and large $A$ give the bound. Every context has exactly one label of charge $0$ when its predicate is $1$ and none when it is $0$, so Lemma~\ref{lem:soft-realize}(b) gives the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:soft-uniform}(1)--(3) and Theorem~\ref{thm:soft-phases}(2)]
+Numbers $(q/n)\log m$ with $n$ prime to $p$ are dense in $(0,\infty)$: for $n\equiv1\pmod p$ the integers $m$ with $(q/n)\log m$ in a given interval form a range whose length tends to infinity. Fix $y_0\in G$.
+
+(1) Choose such $\beta_0\in I_0$, $\beta_1\in I_1$, let $Q=A_1A_0^2$, and build $\mathfrak M_1(n)$ of Section~\ref{sec:soft-touch}. Apply Lemma~\ref{lem:soft-lift} with $J$ a compact neighbourhood of $[b(1),b(0)]$, $\varepsilon=\varepsilon_0$ of Proposition~\ref{prop:soft-touch}, and the predicates: the check passes; $y=y_0$ for the factor $1$ on $y$; and $1$ for all other types. The resulting table $\mathcal T_n$ has hard shift conjugate by letter projection to $\{(b,y_0):b\in Y(\mathcal T_0)\}$, so $\mathcal T_n\in\mathcal C(\mathcal T_0)$. By Lemma~\ref{lem:soft-realize}(a) and Lemma~\ref{lem:soft-lift}, its Gibbs measures at penalty $E$ and inverse temperature $\beta$ are those of a system as in Proposition~\ref{prop:soft-touch}, since constant factors do not change Gibbs measures. Hence $C_E(\mathcal T_n)=\beta_1$ or $b(1)\le C_E(\mathcal T_n)\le\beta_0$. An algorithm that halted exactly when $q<C_E(\mathcal T_n)$, run at a rational $q\in(\beta_0,\beta_1)$, would enumerate the machines that do not halt.
+
+(2) Take $\beta_-\in(b(1),a)$ and $\beta_+=a'$, choose such $\beta_2\in(a,a')$, and build $\mathfrak G^L(n)$ with $M,m$ from Proposition~\ref{prop:soft-tag}. Apply Lemma~\ref{lem:soft-lift} with $J\supset[\beta_d,\beta_+]$, $\varepsilon=\varepsilon_0$ of Proposition~\ref{prop:soft-isolated}, and the predicates: zero charge for the factors in items~1--3; $\kappa=1$, $\eta=1$ and $y=y_0$ for the three factors $1$; and $1$ for the remaining types. The hard shift is conjugate by letter projection to the set of configurations that are entirely old, with $\kappa=\eta=1$, $y=y_0$ and old letters in $Y(\mathcal T_0)$, hence to $Y(\mathcal T_0)$, with $r$ preserved; so $\mathcal T'_n\in\mathcal C(\mathcal T_0)$. By Proposition~\ref{prop:soft-isolated}, $C_E(\mathcal T'_n)\ge a'$ if machine $n$ halts and $C_E(\mathcal T'_n)=\beta_2$ otherwise. An algorithm that halted exactly when $q>C_E(\mathcal T'_n)$, run at a rational $q\in(\beta_2,a')$, would enumerate the machines that do not halt.
+
+(3) The midpoint is within $(b(0)-b(1))/2$ of $C_E$ by Lemma~\ref{lem:soft-compare}(iii). Suppose an algorithm is within $r<(b(0)-b(1))/2$ of $C_E$ on $\mathcal C(\mathcal T_0)$. Choose $\eta>0$ with $2r+2\eta<b(0)-b(1)$ and, in (1), $I_0\subset(b(1),b(1)+\eta)$ and $I_1\subset(b(0)-\eta,b(0))$. Its output on $\mathcal T_n$ is below $b(1)+\eta+r$ if machine $n$ halts and above $b(0)-\eta-r$ otherwise, and approximating it within a quarter of the gap decides halting.
+
+Theorem~\ref{thm:soft-phases}(2): apply the construction of (2) at $E=1$, with $\beta_-=1/3$, $\beta_+=2/5$, $\beta_2=\tfrac12\log2$ and a machine that never halts. Here $b(1)<1/3<\tfrac12\log2<2/5<b(0)$, and $1-2z^2$ is the node polynomial of $\tfrac12\log2$; at $z=2^{-1/2}$, $\Pi_0=-z/4<0<\Pi_1=1/8$.
+\end{proof}
+
+\subsection{A jump in the penalty}\label{sec:soft-jump}
+
+\begin{proof}[Proof of Theorem~\ref{thm:soft-phases}(3)]
+Let $s_0=\tfrac12\log2$, $s_1=\tfrac13\log3$ and $Q(w)=(1-3w^3)(1-2w^2)^2$, a node polynomial with the double node $s_0$ and the simple node $s_1$. Indeed at $w=2^{-1/2}$, $\Pi_0=-w/4<0<\Pi_1=1/8$, and at $w=3^{-1/3}$, where $w^3=\tfrac13$ and $0.48<w^2<0.49$, $\Pi_1=\tfrac89-w^2-\tfrac w3>0$ and $\Pi_0=w(1-2w^2-\tfrac w3)<0$. Take $W_b$ from Lemma~\ref{lem:soft-activity} with $W_b(0)=N_b$, and $V_0,V_1$ from Lemma~\ref{lem:soft-checks} with an integer $M'$ chosen below; $V_0(0)=1$. All polynomials of the base system then have $P_c(0)\in\{0,1\}$, so its table $\mathcal T$ from Lemma~\ref{lem:soft-realize} lies in $\mathcal C(\mathcal T_0)$. Neither $W_b$ nor the test below depends on $M'$.
+
+At penalty $E$ and inverse temperature $\beta$ the tile weights are evaluated at $w=e^{-s}$, $s=E\beta$. Let
+\[
+ G(\beta,s)=(e^{2\beta}-1)\Bigl(\frac{e^\beta W_0(e^{-s})+e^{2\beta}W_1(e^{-s})}{e^{-\beta}W_0(e^{-s})+e^{-2\beta}W_1(e^{-s})}-1\Bigr)-2,
+\]
+the test \eqref{eq:soft-test} with spins at $\beta$ and tile weights at $s$. It is analytic, and $\partial_\beta G>0$ because both factors increase in $\beta$. By \eqref{eq:soft-odds-base}, Lemma~\ref{lem:soft-checks} and \eqref{eq:soft-K}, the strong odds of every box and torus give tests between the envelopes
+\[
+ H_\pm(E,s)=G(s/E,s)\pm D_1Q(e^{-s})^2/M',
+\]
+with $D_1$ uniform for $E$ in a compact neighbourhood of $1$ and $s$ in a compact neighbourhood $J$ of $[b(1),b(0)]$. By Lemma~\ref{lem:soft-compare}, $\beta=s/E$ is disordered if $H_+(E,s)<0$ and ordered if $H_-(E,s)>0$.
+
+Put $\Phi(s)=G(s,s)$, the test of Lemma~\ref{lem:soft-activity} at $z=e^{-s}$. It has the sign of $Q(e^{-s})$, with $|\Phi|\ge c|Q|$, on $[b(1),b(0)]$. The quotient $\Phi/Q(e^{-s})$ is continuous, since both vanish at the nodes to the same orders, so taking $J$ small we may assume $\Phi/Q(e^{-s})\ge c/2$ on $J$. Near $s_0$, $\Phi\le0$, $\Phi(s_0)=0$ and $|\Phi|\ge c'(s-s_0)^2$, so $a_2:=-\Phi''(s_0)/2>0$; near $s_1$, $\Phi$ changes sign upwards and $\Phi'(s_1)>0$. Choose $M'$ with $D_1\max_J|Q|/M'<c/4$. Then at $E=1$, $H_+<0$ at every $s\in J$ below $s_1$ other than $s_0$, $H_->0$ at every $s\in J$ above $s_1$, and at $s_0$ the base system is the homogeneous critical model. With Lemma~\ref{lem:soft-compare}(iii) this gives $C_1(\mathcal T)=s_1$.
+
+Let $E=1-\epsilon$ with $\epsilon>0$ small, and $s=s_0+u$. Since $\partial_E[G(s/E,s)]$ at $E=1$ is $-s\,\partial_\beta G(s,s)$, and $Q(e^{-s})^2=O(u^4)$,
+\[
+ H_\pm(1-\epsilon,s_0+u)=a_1\epsilon-a_2u^2+O(|u|^3+\epsilon|u|+\epsilon^2),\qquad a_1=s_0\,\partial_\beta G(s_0,s_0)>0 .
+\]
+On a fixed neighbourhood of $s_0$ both envelopes are strictly concave for small $\epsilon$, negative at its ends and positive at $s_0$; substituting $u=-\sqrt{a_1\epsilon/a_2}\pm C_4\epsilon$ with a large constant $C_4$ shows that the smaller zero of each is $-\sqrt{a_1\epsilon/a_2}+O(\epsilon)$. Outside this neighbourhood and below a neighbourhood of $s_1$, $H_+<0$ for small $\epsilon$ by compactness and continuity, and the pure comparison covers smaller $s$. So every $\beta$ with $E\beta$ below the smaller zero of $H_+$ is disordered, every $\beta$ with $E\beta$ just above the smaller zero of $H_-$ is ordered, and
+\[
+ C_E(\mathcal T)=\frac{s_0-\sqrt{a_1\epsilon/a_2}+O(\epsilon)}{1-\epsilon}=\tfrac12\log2-c_*\sqrt{1-E}+O(1-E),\qquad c_*=\sqrt{a_1/a_2}.
+\]
+For $E>1$, $G(s/E,s)<\Phi(s)$ because $\partial_\beta G>0$, so $H_+(E,s)<\Phi(s)+D_1Q^2/M'\le0$ at every $s\in J$ below a neighbourhood of $s_1$, including $s_0$. At $(1,s_1)$ both envelopes vanish with $\partial_sH_\pm=\Phi'(s_1)>0$, as $Q^2$ has a double zero there. By the implicit function theorem their zeros near $s_1$ are $s_1+O(E-1)$; $H_+$ is negative below its zero and $H_-$ positive above its zero, so $C_E(\mathcal T)=\tfrac13\log3+O(E-1)$.
+\end{proof}
