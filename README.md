@@ -2,7 +2,7 @@
 
 ## Uncomputable in long-range chains and with hard constraints, computable for finite-range Ising ferromagnets
 
-Seth Douglas and Nidhal Mghirbi. Preprint, version 2.0.0, November 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24613542) (all versions); version 1.0.0: [10.5281/zenodo.24613543](https://doi.org/10.5281/zenodo.24613543)
+Seth Douglas and Nidhal Mghirbi. Preprint, version 2.0.0, November 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24613542) (all versions); version 2.0.0: [10.5281/zenodo.24665146](https://doi.org/10.5281/zenodo.24665146); version 1.0.0: [10.5281/zenodo.24613543](https://doi.org/10.5281/zenodo.24613543)
 
 Version 1.0.0 was titled *Which critical temperatures are computable? Ising pair ferromagnets and ideal Bose gases*.
 
